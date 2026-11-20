@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "candidate": {"scene": "outputs/task5/scale-desk/candidate-000/room.blend", "revision": "000"},
+  "verifier": {"name": "mock-bbox", "version": "0"},
+  "objects": [
+    {
+      "object_id": "furniture/desk",
+      "status": "fail",
+      "score": 0.71,
+      "metrics": {"extent_ratio_x": 1.08, "extent_ratio_y": 1.08, "center_error_m": 0.01},
+      "views": ["f0012", "f0340"],
+      "diagnoses": [
+        {"type": "scale_mismatch", "confidence": 0.8, "factor": [0.926, 0.926, 1.0], "note": "model footprint 8% larger than source"}
+      ]
+    },
+    {
+      "object_id": "furniture/chair",
+      "status": "fail",
+      "score": 0.64,
+      "metrics": {"center_error_m": 0.06},
+      "views": ["f0012"],
+      "diagnoses": [
+        {"type": "position_mismatch", "confidence": 0.6, "delta_m": [0.06, 0.0, 0.0]}
+      ]
+    },
+    {
+      "object_id": "furniture/cabinet",
+      "status": "fail",
+      "score": 0.68,
+      "views": ["f0012", "f0340"],
+      "diagnoses": [
+        {"type": "scale_mismatch", "confidence": 0.7, "note": "rendered mask larger in every view; size not estimated"}
+      ]
+    },
+    {
+      "object_id": "furniture/shelf",
+      "status": "fail",
+      "score": 0.52,
+      "views": ["f0340"],
+      "diagnoses": [
+        {"type": "silhouette_mismatch", "confidence": 0.9, "note": "heavily occluded; cannot separate scale from offset"}
+      ]
+    },
+    {
+      "object_id": "architecture/floor",
+      "status": "pass",
+      "score": 0.97,
+      "diagnoses": []
+    }
+  ]
+}
