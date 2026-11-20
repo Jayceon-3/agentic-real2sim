@@ -4,6 +4,11 @@ Pure Python, no Blender. The Blender side only applies the returned actions.
 Per object and iteration, at most one correction is applied (the most confident
 actionable diagnosis), so a score change can be attributed to a single action.
 
+A diagnosis with a correction size (factor / delta_m) is applied directly. One
+without a size, or whose suggested size did not help, is probed: take a small
+step in one candidate direction, keep it if the score improves, otherwise undo
+it and try the next direction or a smaller step.
+
 Use per iteration:
     result = plan(feedback, states)          # actions to apply, objects skipped
     state = advance(state, action)           # after applying an action
@@ -22,6 +27,21 @@ class Limits:
     max_total_translate_m: float = 0.20  # norm of cumulative offset vs. original
     min_confidence: float = 0.5
     gain: float = 1.0                    # fraction of a suggested correction to apply
+    probe_scale_step: float = 0.05       # first probing step, uniform scale
+    probe_translate_step_m: float = 0.025
+    min_probe_scale_step: float = 0.01   # stop probing below this step
+    min_probe_translate_step_m: float = 0.005
+
+
+@dataclass(frozen=True)
+class Probe:
+    """Search state for one object while probing an unsized diagnosis."""
+    kind: str                # "scale" or "translate"
+    step: float
+    locked: int = None       # direction index that improved last time
+    prefer: int = None       # direction to try first after a step reduction
+    failed: tuple = ()       # direction indices that did not help at this step
+    exhausted: bool = False
 
 
 @dataclass(frozen=True)
@@ -29,13 +49,17 @@ class ObjectState:
     """Correction already applied to an object, relative to its original transform."""
     scale: tuple = (1.0, 1.0, 1.0)
     offset_m: tuple = (0.0, 0.0, 0.0)
-    direct_rejected: bool = False  # a suggested correction was applied and did not help
+    direct_rejected: tuple = ()  # kinds whose suggested correction did not help
+    probe: Probe = None
 
 
 EPS = 1e-9
 KIND = {"scale_mismatch": "scale", "position_mismatch": "translate"}
 SIZE_FIELD = {"scale": "factor", "translate": "delta_m"}
 PRIORITY = {"scale": 0, "translate": 1}  # tie-break on equal confidence
+# Probing directions. Scale is uniform; translation stays in the floor plane.
+DIRECTIONS = {"scale": (1, -1),
+              "translate": ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0))}
 
 
 def _clamp(x, lo, hi):
@@ -104,6 +128,51 @@ def _direct(diag, kind, state, limits):
     return {"mode": "direct", "requested": requested, "applied": applied, "limited_by": notes}, is_noop
 
 
+def _probe_steps(kind, limits):
+    if kind == "scale":
+        return limits.probe_scale_step, limits.min_probe_scale_step
+    return limits.probe_translate_step_m, limits.min_probe_translate_step_m
+
+
+def _probe_order(probe, suggestion):
+    """Direction indices still worth trying, best guess first.
+
+    `suggestion` is the size of a rejected direct correction, if any: its
+    direction is tried first, since it may only have overshot.
+    """
+    if probe.locked is not None:
+        return [probe.locked]
+    n = len(DIRECTIONS[probe.kind])
+    order = list(range(n))
+    if suggestion and probe.kind == "scale":
+        order = [1, 0] if sum(suggestion) < len(suggestion) else [0, 1]
+    elif suggestion:
+        dot = [sum(a * b for a, b in zip(DIRECTIONS["translate"][i], suggestion)) for i in range(n)]
+        order.sort(key=lambda i: -dot[i])
+    if probe.prefer is not None:
+        order.sort(key=lambda i: i != probe.prefer)
+    return [i for i in order if i not in probe.failed]
+
+
+def _probe(suggestion, kind, state, limits):
+    """Next probing step, or the reason there is none."""
+    probe = state.probe
+    if probe is None or probe.kind != kind:
+        probe = Probe(kind, _probe_steps(kind, limits)[0])
+    if probe.exhausted:
+        return None, "probe_exhausted"
+    for i in _probe_order(probe, suggestion):
+        if kind == "scale":
+            step = [1 + DIRECTIONS[kind][i] * probe.step] * 3
+        else:
+            step = [c * probe.step for c in DIRECTIONS[kind][i]]
+        applied, notes, is_noop = BOUNDED[kind](step, state, limits)
+        if not is_noop:
+            return {"mode": "probe", "requested": None, "applied": applied, "limited_by": notes,
+                    "probe": {"direction": i, "step": probe.step}}, None
+    return None, "budget_exhausted"
+
+
 def plan(feedback, states=None, limits=Limits()):
     """Return {"actions": [...], "skipped": [...]} for one validated feedback document."""
     states = states or {}
@@ -123,15 +192,14 @@ def plan(feedback, states=None, limits=Limits()):
             continue
         kind = KIND[diag["type"]]
         state = states.get(oid, ObjectState())
-        if SIZE_FIELD[kind] not in diag:
-            skip(oid, "unsized")
-            continue
-        if state.direct_rejected:
-            skip(oid, "direct_rejected")
-            continue
-        body, is_noop = _direct(diag, kind, state, limits)
-        if is_noop:
-            skip(oid, "budget_exhausted")
+        suggestion = diag.get(SIZE_FIELD[kind])
+        if suggestion is None or kind in state.direct_rejected:
+            body, reason = _probe(suggestion, kind, state, limits)
+        else:
+            body, is_noop = _direct(diag, kind, state, limits)
+            reason = "budget_exhausted" if is_noop else None
+        if reason:
+            skip(oid, reason)
             continue
         actions.append({"object_id": oid, "type": kind, "diagnosis": diag["type"],
                         "confidence": diag["confidence"], **body})
@@ -140,6 +208,8 @@ def plan(feedback, states=None, limits=Limits()):
 
 def advance(state, action):
     """Cumulative state after applying one action."""
+    if action["mode"] == "probe" and (state.probe is None or state.probe.kind != action["type"]):
+        state = replace(state, probe=Probe(action["type"], action["probe"]["step"]))
     if action["type"] == "scale":
         return replace(state, scale=tuple(c * a for c, a in zip(state.scale, action["applied"])))
     return replace(state, offset_m=tuple(c + a for c, a in zip(state.offset_m, action["applied"])))
@@ -156,8 +226,23 @@ def resolve(state, action, improved, limits=Limits()):
     """State after re-verifying an applied action.
 
     If the score did not improve, the action is undone (the caller restores the
-    previous scene) and the suggestion is not tried again.
+    previous scene). A rejected suggestion is not applied again: later plans
+    probe that kind of correction instead. A rejected probe moves on to the next
+    direction, or halves the step once every direction has failed or a
+    previously good direction stops helping.
     """
+    if action["mode"] == "direct":
+        if improved:
+            return state
+        rejected = state.direct_rejected + (action["type"],)
+        return replace(revert(state, action), direct_rejected=rejected)
+    probe, i = state.probe, action["probe"]["direction"]
     if improved:
-        return state
-    return replace(revert(state, action), direct_rejected=True)
+        return replace(state, probe=replace(probe, locked=i, prefer=i, failed=()))
+    failed = probe.failed + (i,)
+    if probe.locked == i or len(failed) == len(DIRECTIONS[probe.kind]):
+        probe = replace(probe, locked=None, step=probe.step / 2, failed=())
+    else:
+        probe = replace(probe, failed=failed)
+    probe = replace(probe, exhausted=probe.step < _probe_steps(probe.kind, limits)[1] - EPS)
+    return replace(revert(state, action), probe=probe)
