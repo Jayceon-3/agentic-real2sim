@@ -13,7 +13,8 @@ Use per iteration:
     result = plan(feedback, states)          # actions to apply, objects skipped
     state = advance(state, action)           # after applying an action
     ... re-verify ...
-    state = resolve(state, action, improved) # keep it, or undo it and remember
+    state = resolve(state, action, improved(old, new))  # keep it, or undo it
+    decide(verifications, status)            # "pass", "budget" or "continue"
 """
 from dataclasses import dataclass, replace
 import math
@@ -51,6 +52,12 @@ class ObjectState:
     offset_m: tuple = (0.0, 0.0, 0.0)
     direct_rejected: tuple = ()  # kinds whose suggested correction did not help
     probe: Probe = None
+
+
+@dataclass(frozen=True)
+class StopRule:
+    max_verifications: int = 8  # verifier calls per object, including the first
+    min_gain: float = 0.005     # smaller score change does not count as improvement
 
 
 EPS = 1e-9
@@ -246,3 +253,21 @@ def resolve(state, action, improved, limits=Limits()):
         probe = replace(probe, failed=failed)
     probe = replace(probe, exhausted=probe.step < _probe_steps(probe.kind, limits)[1] - EPS)
     return replace(revert(state, action), probe=probe)
+
+
+def improved(old_score, new_score, rule=StopRule()):
+    """Whether a re-verified action helped enough to keep."""
+    return new_score - old_score >= rule.min_gain
+
+
+def decide(verifications, status, rule=StopRule()):
+    """Whether to keep repairing an object after `verifications` verifier calls.
+
+    Returns "pass", "budget" or "continue". plan() reports the other reasons an
+    object stops (nothing left to try) in its skipped list.
+    """
+    if status == "pass":
+        return "pass"
+    if verifications >= rule.max_verifications:
+        return "budget"
+    return "continue"

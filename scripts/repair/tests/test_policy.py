@@ -6,7 +6,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import feedback  # noqa: E402
 import policy  # noqa: E402
-from policy import Limits, ObjectState  # noqa: E402
+from policy import Limits, ObjectState, StopRule  # noqa: E402
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples/feedback_mock.json"
 
@@ -234,10 +234,10 @@ class ProbeTest(PolicyCase):
     def test_sized_diagnosis_is_not_probed(self):
         self.assertEqual(self.only_action(one([scale([0.9] * 3)]))["mode"], "direct")
 
-    def run_search(self, fb, score_of, max_verifications=8, min_gain=0.005):
+    def run_search(self, fb, score_of):
         """Minimal loop against a fake verifier; returns (state, verifications)."""
         s, prev, calls = ObjectState(), score_of(ObjectState()), 1
-        while calls < max_verifications:
+        while policy.decide(calls, "fail") == "continue":
             result = policy.plan(fb, {"obj": s})
             if not result["actions"]:
                 break
@@ -245,9 +245,9 @@ class ProbeTest(PolicyCase):
             s = policy.advance(s, a)
             new = score_of(s)
             calls += 1
-            improved = new - prev >= min_gain
-            s = policy.resolve(s, a, improved)
-            prev = new if improved else prev
+            kept = policy.improved(prev, new)
+            s = policy.resolve(s, a, kept)
+            prev = new if kept else prev
         return s, calls
 
     def test_scale_search_converges_on_injected_error(self):
@@ -271,6 +271,22 @@ class ProbeTest(PolicyCase):
         self.assertLessEqual(calls, 8)
         self.assertLess(1 - score(s), 0.02)
         self.assertEqual(s.offset_m[2], 0.0)
+
+
+class StopRuleTest(unittest.TestCase):
+    def test_decide(self):
+        cases = [(1, "fail", "continue"), (7, "fail", "continue"), (8, "fail", "budget"),
+                 (3, "pass", "pass"), (8, "pass", "pass"), (2, "unknown", "continue")]
+        for calls, status, want in cases:
+            with self.subTest(calls=calls, status=status):
+                self.assertEqual(policy.decide(calls, status), want)
+        self.assertEqual(policy.decide(3, "fail", StopRule(max_verifications=3)), "budget")
+
+    def test_improved_needs_min_gain(self):
+        self.assertTrue(policy.improved(0.60, 0.61))
+        self.assertFalse(policy.improved(0.60, 0.602))
+        self.assertFalse(policy.improved(0.60, 0.55))
+        self.assertTrue(policy.improved(0.60, 0.602, StopRule(min_gain=0.001)))
 
 
 if __name__ == "__main__":
