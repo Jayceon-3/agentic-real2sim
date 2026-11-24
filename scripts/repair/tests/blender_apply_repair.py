@@ -20,11 +20,14 @@ import apply_repair  # noqa: E402
 from apply_repair import RepairError, bottom_center, world_bbox  # noqa: E402
 
 
-def add_object(instance_id, size, location=(0, 0, 0), rot_z=0.0, mesh_offset=(0, 0, 0)):
+def add_object(instance_id, size, location=(0, 0, 0), rot_z=0.0, mesh_offset=(0, 0, 0),
+               semantic_class=None):
     """An empty placement root with one box child whose bottom sits at the root's z."""
     scene = bpy.context.scene
     root = bpy.data.objects.new(instance_id, None)
     root["instance_id"] = instance_id
+    if semantic_class:
+        root["semantic_class"] = semantic_class
     root.location = location
     root.rotation_euler[2] = rot_z
     scene.collection.objects.link(root)
@@ -65,6 +68,7 @@ class ScaleTest(SceneCase):
         root = add_object("desk", (1.0, 0.6, 0.7), location=(3, -2, 0), mesh_offset=(-1.5, 0.9, 0))
         pivot = bottom_center(world_bbox(root))
         [entry] = apply_repair.apply_plan(plan(("desk", "scale", (0.9, 0.9, 0.9))), bpy.context.scene)
+        self.assertEqual(entry["role"], "target")
         self.assertVec(bottom_center(world_bbox(root)), pivot)
         self.assertVec(self.size(root), (0.9, 0.54, 0.63))
         self.assertVec(entry["pivot"], pivot)
@@ -107,6 +111,66 @@ class TranslateTest(SceneCase):
         self.assertVec(new_hi - hi, (0.05, -0.02, 0.0))
         self.assertVec(root.matrix_world.to_scale(), (1, 1, 1))
         self.assertNotIn("pivot", entry)
+
+
+class CarryTest(SceneCase):
+    def setUp(self):
+        super().setUp()
+        self.floor = add_object("floor", (6, 6, 0.07), location=(0, 0, -0.07),
+                                semantic_class="structure/floor")
+        self.desk = add_object("desk", (1.2, 0.6, 0.7), location=(2, 1, 0), mesh_offset=(-2, -1, 0))
+        self.monitor = add_object("monitor", (0.4, 0.2, 0.4), location=(0.3, 0.1, 0.7), rot_z=0.3)
+        self.cup = add_object("cup", (0.1, 0.1, 0.1), location=(0.35, 0.1, 1.1))
+        self.chair = add_object("chair", (0.4, 0.4, 0.8), location=(0, -0.8, 0))
+
+    def foot(self, obj):
+        return bottom_center(world_bbox(obj))
+
+    def apply(self, *actions, **kwargs):
+        entries = apply_repair.apply_plan(plan(*actions), bpy.context.scene, **kwargs)
+        return {e["object_id"]: e for e in entries}
+
+    def test_translate_carries_everything_on_top(self):
+        before = {o: self.foot(o) for o in (self.monitor, self.cup, self.chair, self.floor)}
+        entries = self.apply(("desk", "translate", (0.05, -0.02, 0)))
+        for obj in (self.monitor, self.cup):
+            self.assertVec(self.foot(obj) - before[obj], (0.05, -0.02, 0))
+        for obj in (self.chair, self.floor):
+            self.assertVec(self.foot(obj) - before[obj], (0, 0, 0))
+        self.assertEqual(list(entries), ["desk", "monitor", "cup"])
+        self.assertEqual((entries["monitor"]["role"], entries["monitor"]["carried_by"]),
+                         ("carried", "desk"))
+        self.assertEqual(entries["cup"]["carried_by"], "monitor")
+        self.assertVec(entries["cup"]["offset"], (0.05, -0.02, 0))
+
+    def test_scale_keeps_carried_objects_on_top_at_the_same_relative_spot(self):
+        monitor_size = world_bbox(self.monitor)[1] - world_bbox(self.monitor)[0]
+        cup_on_monitor = self.foot(self.cup) - self.foot(self.monitor)
+        self.apply(("desk", "scale", (0.9, 0.8, 0.9)))
+        desk_top = world_bbox(self.desk)[1].z
+        self.assertAlmostEqual(desk_top, 0.63, places=5)
+        self.assertVec(self.foot(self.monitor), (0.27, 0.08, 0.63))
+        self.assertVec(world_bbox(self.monitor)[1] - world_bbox(self.monitor)[0], monitor_size)
+        self.assertVec(self.monitor.matrix_world.to_scale(), (1, 1, 1))
+        self.assertVec(self.foot(self.cup) - self.foot(self.monitor), cup_on_monitor)
+
+    def test_moving_the_carried_object_leaves_its_support(self):
+        desk = self.foot(self.desk)
+        entries = self.apply(("monitor", "translate", (0.05, 0, 0)))
+        self.assertVec(self.foot(self.desk), desk)
+        self.assertEqual(list(entries), ["monitor", "cup"])
+
+    def test_hovering_or_off_footprint_objects_are_not_carried(self):
+        add_object("lamp", (0.1, 0.1, 0.3), location=(-0.3, 0, 0.75))     # 5 cm above the top
+        add_object("shelf", (0.3, 0.3, 0.3), location=(0.7, 0, 0.7))      # centre past the edge
+        entries = self.apply(("desk", "translate", (0.05, 0, 0)))
+        self.assertEqual(sorted(entries), ["cup", "desk", "monitor"])
+        entries = self.apply(("desk", "translate", (0.05, 0, 0)), tolerance=0.06)
+        self.assertIn("lamp", entries)
+
+    def test_structure_carries_nothing(self):
+        entries = self.apply(("floor", "translate", (0.1, 0, 0)))
+        self.assertEqual(list(entries), ["floor"])
 
 
 class ValidationTest(SceneCase):
@@ -163,6 +227,7 @@ class RunTest(SceneCase):
         self.assertEqual(log["source"], {"path": str(self.source), "sha256": source_hash})
         self.assertEqual(log["output"]["sha256"], apply_repair.sha256(out / "room.blend"))
         self.assertEqual([o["object_id"] for o in log["objects"]], ["desk"])
+        self.assertEqual(log["support_tolerance_m"], 0.02)
         self.assertEqual(apply_repair.sha256(self.source), source_hash)
         self.assertEqual(bpy.data.filepath, str(self.source))
         self.assertAlmostEqual(self.desk_x(out / "room.blend"), 1.05, places=6)
