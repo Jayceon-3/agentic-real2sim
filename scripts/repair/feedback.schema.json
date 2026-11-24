@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:agentic-real2sim:repair-feedback:v1",
   "title": "Verifier feedback for one scene candidate",
-  "description": "Per-object scores and diagnoses produced by a verifier and consumed by the repair policy. Translations are in the Blender scene world frame (Z up, scene metres). Scale factors are multiplicative and relative to the object's current scale.",
+  "description": "Per-object scores and diagnoses produced by a verifier and consumed by the repair policy. Translations are in the Blender scene world frame (Z up, scene metres). Scale factors are multiplicative, relative to the object's current size, and given along the object's own axes.",
   "type": "object",
   "required": ["schema_version", "candidate", "verifier", "objects"],
   "additionalProperties": false,
@@ -62,7 +62,7 @@
       "properties": {
         "type": {"enum": ["scale_mismatch", "position_mismatch", "silhouette_mismatch"]},
         "confidence": {"type": "number", "minimum": 0, "maximum": 1},
-        "factor": {"$ref": "#/$defs/vec3", "description": "scale_mismatch only: suggested per-axis multiplicative factor."},
+        "factor": {"$ref": "#/$defs/vec3", "description": "scale_mismatch only: suggested multiplicative factor along the object's own axes (the axes of its placement root), not the world axes. The bottom centre of its world bounding box stays fixed."},
         "delta_m": {"$ref": "#/$defs/vec3", "description": "position_mismatch only: suggested world-frame offset in metres."},
         "note": {"type": "string"}
       },
