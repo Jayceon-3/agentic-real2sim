@@ -81,27 +81,46 @@ def _related(a, b):
     return a == b or a in b.children_recursive or b in a.children_recursive
 
 
+def is_structure(root):
+    return str(root.get("semantic_class", "")).startswith("structure")
+
+
+def root_bounds(scene):
+    """World bounds of every placement root that has geometry: {root: (min, max)}."""
+    bounds = {}
+    for matches in placement_roots(scene).values():
+        for obj in matches:
+            try:
+                bounds[obj] = world_bbox(obj)
+            except RepairError:
+                pass  # a root without geometry neither carries nor is carried
+    return bounds
+
+
+def riders(carrier, bounds, tolerance):
+    """Roots resting directly on top of `carrier`."""
+    lo, hi = bounds[carrier]
+    found = []
+    for obj, obj_bounds in bounds.items():
+        if _related(obj, carrier):
+            continue
+        foot = bottom_center(obj_bounds)
+        on_top = abs(foot.z - hi.z) <= tolerance
+        if on_top and lo.x <= foot.x <= hi.x and lo.y <= foot.y <= hi.y:
+            found.append(obj)
+    return found
+
+
 def support_tree(root, scene, tolerance):
     """Roots resting on `root`, directly or through each other: {carrier: [carried]}."""
-    if str(root.get("semantic_class", "")).startswith("structure"):
+    bounds = root_bounds(scene)
+    if is_structure(root) or root not in bounds:
         return {}
-    candidates = [obj for matches in placement_roots(scene).values() for obj in matches]
-    bounds = {}
-    for obj in candidates:
-        try:
-            bounds[obj] = world_bbox(obj)
-        except RepairError:
-            pass  # a root without geometry neither carries nor is carried
     tree, seen, queue = {}, {root}, [root]
     while queue:
         carrier = queue.pop(0)
-        lo, hi = bounds.get(carrier) or world_bbox(carrier)
-        for obj, obj_bounds in bounds.items():
-            if obj in seen or _related(obj, carrier):
-                continue
-            foot = bottom_center(obj_bounds)
-            on_top = abs(foot.z - hi.z) <= tolerance
-            if on_top and lo.x <= foot.x <= hi.x and lo.y <= foot.y <= hi.y:
+        for obj in riders(carrier, bounds, tolerance):
+            if obj not in seen:
                 tree.setdefault(carrier, []).append(obj)
                 seen.add(obj)
                 queue.append(obj)
