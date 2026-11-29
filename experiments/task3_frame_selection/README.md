@@ -37,3 +37,23 @@ seed to 442 for each five-frame pool. The replay exits with a nonzero status on
 a mismatch. It uses temporary output directories and requires only CPU inference
 dependencies for image measurement. Mesh reconstruction and held-out evaluation
 are separate experiments.
+
+## Ranking masks from Direction 1
+
+For each candidate frame of the same physical object, select a SAM3 variant with
+Direction 1's `review-mask` command. Supply the selected stage directory from
+each case (containing `source.json`, `review.json` and `mask.png`). Keep the
+same object ID across cases and include candidate views only. From this
+experiment directory, for example:
+
+```sh
+python import_reviews.py /data/videos/tum_fr3_office_1350_2100_frames.json rear-wooden-chair chair.csv /data/case-A/stages/review-mask-001 /data/case-B/stages/review-mask-001
+python select_frames.py /data/rgbd_dataset_freiburg3_long_office_household chair-ranking --manifest chair.csv
+```
+
+Replace the example ID and directories with the actual reviewed cases. The
+importer checks the review receipt and uses the original frame map and video
+identity from the team's videos.zip. Clip frame 0 maps to TUM frame 1350.
+Scores use the original TUM RGB pixels with the reviewed masks in native image
+coordinates. Keep review folders in place while using the manifest. The
+published pilot used the masks supplied in this experiment.
