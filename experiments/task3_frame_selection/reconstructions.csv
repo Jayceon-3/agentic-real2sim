@@ -1,0 +1,7 @@
+"object","frame_id","seed","gpu","status","mesh_sha256"
+"rear_chair","1350","42","NVIDIA A40","completed","a5baf520649b14a600ab21a7a25dfa0559f43b5bfc5bd1b8f4f252b102a3015d"
+"rear_chair","1530","42","NVIDIA A40","completed","e832828725207adef16eb2c0429a998482e8d17e20c8b1fc6031d42c4fd3fd1a"
+"monitor_2","1410","42","NVIDIA A40","completed","e4b36fb4de9d4cba7e39e60e72b3865a3b9855ef6d9cf6d5929816253ede9f39"
+"monitor_2","1440","42","NVIDIA A40","completed","ca3810916d0f9be2b7a599cb2fe1ab6a8721dfba2a17ee400e85e4fdd678143e"
+"divider","1470","42","NVIDIA A40","completed","2323e68a9b7214742de090029f7693c44bfdb87d082e633a9ce198c9f425dfa1"
+"divider","1590","42","NVIDIA A40","completed","1ef04c45be1ffea913cc20a5db45db6939013b483da1d09bda77ffabd94eaf83"
