@@ -1,0 +1,86 @@
+"""End-to-end runs of run_loop.py through real Blender on a synthetic scene."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+BLENDER = os.environ.get("BLENDER_BIN") or shutil.which("blender")
+TESTS = Path(__file__).resolve().parent
+SCRIPT = TESTS.parent / "run_loop.py"
+
+
+@unittest.skipUnless(BLENDER, "Blender not found; set BLENDER_BIN")
+class RunLoopTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.dir = Path(cls.tmp.name)
+        cls.source = cls.dir / "clean.blend"
+        subprocess.run([BLENDER, "-b", "--factory-startup", "--python",
+                        str(TESTS / "build_fixture_scene.py"), "--", str(cls.source)],
+                       check=True, capture_output=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def run_loop(self, name, actions, *extra):
+        inject = self.dir / f"{name}.json"
+        inject.write_text(json.dumps({"actions": actions}))
+        out = self.dir / name
+        done = subprocess.run([sys.executable, str(SCRIPT), "--source", str(self.source),
+                               "--inject", str(inject), "--out", str(out), "--blender", BLENDER,
+                               *extra], capture_output=True, text=True)
+        return done, out
+
+    def test_sized_feedback_repairs_two_errors_in_one_round(self):
+        source_hash = hashlib.sha256(self.source.read_bytes()).hexdigest()
+        done, out = self.run_loop("sized", [
+            {"object_id": "chair", "type": "scale", "applied": [1.08, 1.08, 1.08]},
+            {"object_id": "desk", "type": "translate", "applied": [0.04, 0.03, 0.0]}])
+        self.assertEqual(done.returncode, 0, done.stderr)
+        log = json.loads((out / "loop_log.json").read_text())
+        self.assertEqual({o: e["outcome"] for o, e in log["objects"].items()},
+                         {"chair": "pass", "desk": "pass", "monitor": "pass"})
+        self.assertLess(log["objects"]["chair"]["initial_score"], 0.8)
+        self.assertGreater(log["objects"]["chair"]["final_score"], 0.999)
+        self.assertEqual(log["rounds"][0]["deferred"], ["monitor"])
+        self.assertEqual((log["totals"]["rounds"], log["totals"]["verifier_calls"]), (1, 2))
+        self.assertEqual(log["final_candidate"], "trial-001/room.blend")
+        self.assertEqual(log["run"]["source_sha256"], source_hash)
+        self.assertEqual(hashlib.sha256(self.source.read_bytes()).hexdigest(), source_hash)
+        for name in ("source/room.blend", "truth.json", "candidate-000/repair_log.json",
+                     "plans/trial-001.json", "trial-001/room.blend",
+                     "verify-000/feedback.json", "verify-001/boxes.json"):
+            self.assertTrue((out / name).is_file(), name)
+        self.assertIn("still failing 0", done.stdout)
+
+        again, _ = self.run_loop("sized", [])
+        self.assertEqual(again.returncode, 1)
+        self.assertIn("already exists", again.stderr)
+
+    def test_typed_feedback_repairs_by_probing(self):
+        done, out = self.run_loop(
+            "typed", [{"object_id": "chair", "type": "scale", "applied": [1.08, 1.08, 1.08]}],
+            "--mode", "typed")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        log = json.loads((out / "loop_log.json").read_text())
+        chair = log["objects"]["chair"]
+        self.assertEqual(chair["outcome"], "pass")
+        self.assertGreater(chair["verifications"], 2)
+        self.assertTrue(all(a["mode"] == "probe" for r in log["rounds"] for a in r["actions"]))
+        self.assertTrue((out / log["final_candidate"]).is_file())
+
+    def test_bad_injection_plan_fails_cleanly(self):
+        done, _ = self.run_loop("bad", [{"object_id": "ghost", "type": "scale", "applied": [1, 1, 1]}])
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("instance_id 'ghost'", done.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
