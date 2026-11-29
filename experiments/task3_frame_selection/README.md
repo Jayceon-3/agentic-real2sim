@@ -1,5 +1,9 @@
 # Reproducing the Task 3 frame selections
 
+[select_frames.py](select_frames.py) ranks candidate RGB/mask pairs for one
+object and writes their scores and ranked previews. [replay.py](replay.py)
+runs that selector for the three study objects and checks the policy choices.
+
 See the [experiment report](REPORT.md) for the reconstruction comparisons and
 [run inventory](reconstructions.csv) for the six mesh checksums. Each object's
 `heldout/manifest.csv` lists the timestamps and reference masks reserved for evaluation.

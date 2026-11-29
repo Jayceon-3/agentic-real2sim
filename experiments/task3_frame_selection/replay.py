@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 
 HERE = Path(__file__).resolve().parent
-SELECTOR = HERE.parents[1] / "scripts" / "select_frames.py"
+SELECTOR = HERE / "select_frames.py"
 # Values recorded for the six completed reconstructions, in policy order.
 EXPECTED = {
     "rear_chair": (1350, 1530, 1530),
