@@ -1,0 +1,167 @@
+[
+  {
+    "case": "desk",
+    "paired_views": [
+      {
+        "frame": 15,
+        "mask_iou_B_minus_A": -0.030690680859963793,
+        "boundary_iou_B_minus_A": -0.02290736660608303
+      },
+      {
+        "frame": 240,
+        "mask_iou_B_minus_A": 0.1081622732734604,
+        "boundary_iou_B_minus_A": 9.969060783887596e-05
+      },
+      {
+        "frame": 302,
+        "mask_iou_B_minus_A": -0.05146550350532353,
+        "boundary_iou_B_minus_A": -0.05573763038417451
+      }
+    ],
+    "B_mask_iou_higher_views": 1,
+    "A_mask_iou_higher_views": 2,
+    "reference_boundary_fraction_of_valid_target": [
+      {
+        "frame": 15,
+        "condition": "A",
+        "fraction": 0.46579869405956364
+      },
+      {
+        "frame": 240,
+        "condition": "A",
+        "fraction": 0.3808538769939435
+      },
+      {
+        "frame": 302,
+        "condition": "A",
+        "fraction": 0.27666034928980454
+      },
+      {
+        "frame": 15,
+        "condition": "B",
+        "fraction": 0.46579869405956364
+      },
+      {
+        "frame": 240,
+        "condition": "B",
+        "fraction": 0.3808538769939435
+      },
+      {
+        "frame": 302,
+        "condition": "B",
+        "fraction": 0.27666034928980454
+      }
+    ],
+    "scope": "View counts describe repeated cameras of one object, not independent experimental replicates."
+  },
+  {
+    "case": "operator-chair",
+    "paired_views": [
+      {
+        "frame": 45,
+        "mask_iou_B_minus_A": 0.10280779085091618,
+        "boundary_iou_B_minus_A": 0.08695516611117082
+      },
+      {
+        "frame": 240,
+        "mask_iou_B_minus_A": 0.029859994069383666,
+        "boundary_iou_B_minus_A": 0.016628981258083764
+      },
+      {
+        "frame": 302,
+        "mask_iou_B_minus_A": 0.036018985458223574,
+        "boundary_iou_B_minus_A": -0.0017928110186853363
+      }
+    ],
+    "B_mask_iou_higher_views": 3,
+    "A_mask_iou_higher_views": 0,
+    "reference_boundary_fraction_of_valid_target": [
+      {
+        "frame": 45,
+        "condition": "A",
+        "fraction": 0.25238123064337054
+      },
+      {
+        "frame": 240,
+        "condition": "A",
+        "fraction": 0.5140875596012137
+      },
+      {
+        "frame": 302,
+        "condition": "A",
+        "fraction": 0.47523510971786836
+      },
+      {
+        "frame": 45,
+        "condition": "B",
+        "fraction": 0.25238123064337054
+      },
+      {
+        "frame": 240,
+        "condition": "B",
+        "fraction": 0.5140875596012137
+      },
+      {
+        "frame": 302,
+        "condition": "B",
+        "fraction": 0.47523510971786836
+      }
+    ],
+    "scope": "View counts describe repeated cameras of one object, not independent experimental replicates."
+  },
+  {
+    "case": "chandelier",
+    "paired_views": [
+      {
+        "frame": 30,
+        "mask_iou_B_minus_A": -0.05143663505017865,
+        "boundary_iou_B_minus_A": -0.05330543690686679
+      },
+      {
+        "frame": 90,
+        "mask_iou_B_minus_A": -0.05461141910363432,
+        "boundary_iou_B_minus_A": -0.05510987321334901
+      },
+      {
+        "frame": 146,
+        "mask_iou_B_minus_A": -0.030033113637087272,
+        "boundary_iou_B_minus_A": -0.030516248939538165
+      }
+    ],
+    "B_mask_iou_higher_views": 0,
+    "A_mask_iou_higher_views": 3,
+    "reference_boundary_fraction_of_valid_target": [
+      {
+        "frame": 30,
+        "condition": "A",
+        "fraction": 1.0
+      },
+      {
+        "frame": 90,
+        "condition": "A",
+        "fraction": 1.0
+      },
+      {
+        "frame": 146,
+        "condition": "A",
+        "fraction": 1.0
+      },
+      {
+        "frame": 30,
+        "condition": "B",
+        "fraction": 1.0
+      },
+      {
+        "frame": 90,
+        "condition": "B",
+        "fraction": 1.0
+      },
+      {
+        "frame": 146,
+        "condition": "B",
+        "fraction": 1.0
+      }
+    ],
+    "scope": "View counts describe repeated cameras of one object, not independent experimental replicates."
+  }
+]

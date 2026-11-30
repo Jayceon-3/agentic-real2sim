@@ -1,0 +1,17 @@
+{
+  "summary": {
+    "status": "no_issues_detected",
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "unverified": 0
+    },
+    "objects": 37,
+    "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+    "accepted": false
+  },
+  "target": "furniture/cabinet",
+  "target_issues": [],
+  "scene_sha256": "c6b8caf5355408f71733edc2fd54d1b1fbcc299bb780f622a5201df10eaafbec",
+  "scope": "Static diagnostics only; unresolved issues require recorded review."
+}

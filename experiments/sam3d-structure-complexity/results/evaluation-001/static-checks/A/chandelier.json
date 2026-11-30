@@ -1,0 +1,46 @@
+{
+  "target_id": "lighting/chandelier",
+  "summary": {
+    "status": "needs_attention",
+    "counts": {
+      "error": 1,
+      "warning": 0,
+      "unverified": 1
+    },
+    "objects": 37,
+    "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+    "accepted": false
+  },
+  "target_issues": [
+    {
+      "severity": "error",
+      "code": "penetration",
+      "objects": [
+        "architecture/ridge-beam",
+        "lighting/chandelier"
+      ],
+      "message": "Interior geometry sample is 0.0445 m inside the other object.",
+      "next_action": "Inspect this pair in the report and source views; correct the offending complete root or geometry and rerun.",
+      "evidence": {
+        "sampled_interior_depth_m": 0.04454657435417175,
+        "witness_m": [
+          -0.367126922369029,
+          2.6104664098411514,
+          3.9699999269983266
+        ]
+      }
+    },
+    {
+      "severity": "unverified",
+      "code": "facing",
+      "objects": [
+        "lighting/chandelier"
+      ],
+      "message": "Frame known; no scene facing intent declared",
+      "next_action": "Use the existing facing contract and source-view evidence; rerun after correcting the complete root.",
+      "evidence": {}
+    }
+  ],
+  "scene_sha256": "73442e7f5a9842eec68f22d5be09572c20723199531780689c210af356e93209",
+  "scope": "Static placement diagnostics; no dynamics or quality acceptance."
+}

@@ -343,3 +343,20 @@ Compact [B results](results/agent-run-001/README.md) and historical
 Large artifacts and raw operation/console logs remain in the original ignored
 run directory and are distributed separately. Archive scripts require the
 original directory layout; they are not a portable command-line package.
+
+## Fixed-original A continuation
+
+See [the A workflow](A_WORKFLOW.md) for original-geometry extraction, matched
+placement search, two-scene development/review/freeze, and shared evaluation.
+`a.py` logs each explicit stage and preserves failures. The fixed A condition
+has one asset per object; summary accounting defaults to A=1 and B=3.
+The completed [compact A/B result archive](results/a-run-001/README.md) includes
+numeric comparisons, frozen identities, policy audit and operation log; large
+runtime assets remain separately distributed.
+
+## Post-hoc secondary metrics
+
+[Secondary metric instructions](SECONDARY_METRICS.md) describe the standalone
+`supplement.py` scorer: Boundary IoU, mask precision/recall, original-IoU identity
+checks, and visible-area/error diagnostics for the cabinet. It reads frozen A/B
+results and writes a new output directory without generation or alignment.

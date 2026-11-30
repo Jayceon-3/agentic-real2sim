@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "coordinate_space": "normalized_original_to_scene_world",
+  "translation_m": [
+    -1.7867665683504317,
+    3.9133244568609253,
+    0.33161969815867615
+  ],
+  "rotation_euler_xyz_deg": [
+    0.0,
+    0.0,
+    0.577099304953004
+  ],
+  "scale": [
+    0.975352043148663,
+    0.975352043148663,
+    0.975352043148663
+  ],
+  "semantic_class": "furniture/storage",
+  "note": "Agent placement from two alignment views only; uniform scale; original geometry and materials retained."
+}

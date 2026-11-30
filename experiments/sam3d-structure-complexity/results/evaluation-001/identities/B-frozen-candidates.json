@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "condition": "B",
+  "seed": 42,
+  "frozen_at": "2026-11-30T02:25:58.282880+00:00",
+  "source_freeze_sha256": "f2b4f75503edf67ac9b5a05a932d60417f6061931a494dd0fb5b646d9a33a771",
+  "candidates": [
+    {
+      "case": "desk",
+      "scene": "scenes/desk/scene.blend",
+      "scene_sha256": "08eb5977e6b4842b14669ae91e8e8b3f111ac5f635915dac9d0b60c5f9b3adcd",
+      "placement_sha256": "25b668fe85a36443dc6b71794bb831b828bdd72ceb1a7cc1772516dab619ee15",
+      "raw_glb_sha256": "ce495794634392ecafca5302420918440189cf8ee714b9e830d6f607e0a8175f"
+    },
+    {
+      "case": "operator-chair",
+      "scene": "scenes/operator-chair/scene.blend",
+      "scene_sha256": "c8f26b3b73de8d7857a5cd020a6d4af3a865839c123b8d70aca09fa133fee15f",
+      "placement_sha256": "638b2b3164672d94d2a20339642b4bc3fad10989fb586c0d2495ab26e2b8e776",
+      "raw_glb_sha256": "9e6b190b7d4243f974e975bd87c5ec1f55f9503764209f41269b9cae1a814179"
+    },
+    {
+      "case": "chandelier",
+      "scene": "scenes/chandelier/scene.blend",
+      "scene_sha256": "969f83f2e70cb2c725e4dc3376b271a0f35d78fcddfe2bcce42ce70cfbd7035e",
+      "placement_sha256": "4135d899bce0bd3a91902df02002f20852a3d4b597e62e140a73b2b2b10c1acc",
+      "raw_glb_sha256": "4e15f93e00d7115aed8e4cede760f4b5cbf56562c3415bb7b23cf6a87d569ab7"
+    }
+  ],
+  "visual_review_sha256": "b60de4d35b81ebabcdbda497dc07138feee3cdda38d06450de2266c5fd5b44d0",
+  "summary_sha256": "731d62e0cf0714dda55b556450ea291fbe27b71a65929e6bd0ac037d9cea9545",
+  "scope": "Freeze after alignment review and before future evaluation; known defects retained."
+}

@@ -1,0 +1,78 @@
+{
+  "status": "completed",
+  "mode": "resident_reuse",
+  "started_at": "2026-11-30T00:27:48.101623+00:00",
+  "pid": 1647416,
+  "session_object_id": 23376170832080,
+  "bundle_manifest_sha256": "01b611f0e112f1fb762f0f20b6568c7790440db1636e94d3342559c86aab07df",
+  "source_freeze_sha256": "f2b4f75503edf67ac9b5a05a932d60417f6061931a494dd0fb5b646d9a33a771",
+  "slurm_job_id": "66998716",
+  "planned_attempts": 3,
+  "quality_acceptance": "not_assessed",
+  "requests": [
+    {
+      "case": "desk",
+      "object_id": "furniture/desk",
+      "seed": 42,
+      "status": "completed",
+      "session_object_id": 23376170832080,
+      "reused": false,
+      "model_instance_id": 23369069035216,
+      "torch_allocated_after_cleanup_bytes": 13761550336,
+      "torch_reserved_after_cleanup_bytes": 22846373888,
+      "wall_with_cleanup_seconds": 435.8931738678366,
+      "timings_seconds": {
+        "preparation": 12.037857675924897,
+        "runtime_import": 187.6319576986134,
+        "model_init": 192.7697120103985,
+        "inference": 42.59749868884683,
+        "export": 0.1468092855066061,
+        "end_to_end": 435.4659186080098
+      }
+    },
+    {
+      "case": "operator-chair",
+      "object_id": "furniture/chair-operator",
+      "seed": 42,
+      "status": "completed",
+      "session_object_id": 23376170832080,
+      "reused": true,
+      "model_instance_id": 23369069035216,
+      "torch_allocated_after_cleanup_bytes": 13761550336,
+      "torch_reserved_after_cleanup_bytes": 24190648320,
+      "wall_with_cleanup_seconds": 26.46943178959191,
+      "timings_seconds": {
+        "preparation": 9.66424909606576,
+        "runtime_import": 0.00022936426103115082,
+        "model_init": 8.350051939487457e-05,
+        "inference": 16.247144820168614,
+        "export": 0.08567856438457966,
+        "end_to_end": 26.04862237162888
+      }
+    },
+    {
+      "case": "chandelier",
+      "object_id": "lighting/chandelier",
+      "seed": 42,
+      "status": "completed",
+      "session_object_id": 23376170832080,
+      "reused": true,
+      "model_instance_id": 23369069035216,
+      "torch_allocated_after_cleanup_bytes": 13761550336,
+      "torch_reserved_after_cleanup_bytes": 24199036928,
+      "wall_with_cleanup_seconds": 13.338210674002767,
+      "timings_seconds": {
+        "preparation": 1.7414268609136343,
+        "runtime_import": 0.0002300795167684555,
+        "model_init": 8.568726480007172e-05,
+        "inference": 11.267591243609786,
+        "export": 0.007098840549588203,
+        "end_to_end": 13.02504856698215
+      }
+    }
+  ],
+  "finished_at": "2026-11-30T00:35:44.352745+00:00",
+  "total_wall_seconds": 476.24719542451203,
+  "timing_scope": "Batch after immutable-bundle preflight through request cleanup; includes first runtime import/model load, excludes queue/interpreter startup. Do not sum nested phases.",
+  "startup_accounting": "Shared startup belongs to this actual three-request batch; do not divide by deferred monitor or historical targets."
+}

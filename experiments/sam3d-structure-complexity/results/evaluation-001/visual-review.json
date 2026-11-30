@@ -1,0 +1,37 @@
+{
+  "reviewed": true,
+  "reviewer": "Codex",
+  "reviewed_at": "2026-11-30T03:09:44.302936+00:00",
+  "evidence": [
+    "review/desk/contact.jpg",
+    "review/desk/focus.jpg",
+    "review/operator-chair/contact.jpg",
+    "review/operator-chair/focus.jpg",
+    "review/chandelier/contact.jpg",
+    "review/chandelier/focus.jpg"
+  ],
+  "scope": "All nine paired evaluation views: actual source/A/B RGB and full-frame/focus projected-mask overlays, without changing inputs.",
+  "findings": [
+    {
+      "case": "desk",
+      "observation": "Both routes retain tabletop/trestle projection and fixed-room occlusion mismatch. B improves frame 240 but worsens 15 and 302; mean Mask IoU gain is small and Boundary IoU drops."
+    },
+    {
+      "case": "operator-chair",
+      "observation": "B covers the missing left/lower upper-back contour better at frame 45 and captures more visible source area across all three views. Residual back/arm/caster projection mismatch and fixed-desk occlusion remain. Increased recall trades against some extra predicted area."
+    },
+    {
+      "case": "chandelier",
+      "observation": "Both routes misregister thin stays/candle stations. B predicts visibly larger/thicker candle bodies and extra foreground area, consistent with lower precision despite higher recall. Shape, selected placement and calibration are coupled; geometry alone is not isolated."
+    }
+  ],
+  "limitations": [
+    "One physical scene and one new B seed per object; no seed variance or independent-view significance test.",
+    "A was authored by a parent agent previously exposed to B/development evidence; unblinded exploratory comparison.",
+    "Fixed preregistered views, not a claim of strictly unseen source content.",
+    "Hand-reviewed source masks, occlusion/calibration and thin/emissive edge uncertainty remain.",
+    "Desk is borderline, monitor deferred; binary 3+3 H1 enrollment and complete H3 cost are unavailable."
+  ],
+  "changes_after_evaluation": "None: no pose/mesh/material/annotation/bounds edits and no quality-driven rerender.",
+  "acceptance": "Visible-projection comparison only; static scene/physical acceptance is not granted."
+}

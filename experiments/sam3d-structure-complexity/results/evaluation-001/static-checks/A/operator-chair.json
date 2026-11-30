@@ -1,0 +1,38 @@
+{
+  "target_id": "furniture/chair-operator",
+  "summary": {
+    "status": "incomplete",
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "unverified": 2
+    },
+    "objects": 37,
+    "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+    "accepted": false
+  },
+  "target_issues": [
+    {
+      "severity": "unverified",
+      "code": "facing",
+      "objects": [
+        "furniture/chair-operator"
+      ],
+      "message": "Frame known; no scene facing intent declared",
+      "next_action": "Use the existing facing contract and source-view evidence; rerun after correcting the complete root.",
+      "evidence": {}
+    },
+    {
+      "severity": "unverified",
+      "code": "open_geometry",
+      "objects": [
+        "furniture/chair-operator"
+      ],
+      "message": "Some components are not closed two-manifold surfaces; inside/outside tests are unavailable for them.",
+      "next_action": "Review surface-overlap warnings; use closed collision geometry for volume certification.",
+      "evidence": {}
+    }
+  ],
+  "scene_sha256": "8b400cb5131eeb73e227382a4b70252ab460214aa03068d0afa3bc873f37cbfa",
+  "scope": "Static placement diagnostics; no dynamics or quality acceptance."
+}
