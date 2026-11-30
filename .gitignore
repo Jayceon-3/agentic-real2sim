@@ -251,3 +251,7 @@ __marimo__/
 experiments/EXP-*/
 experiments/index.csv
 experiments/shim.log
+
+# Task 2 verifier machine configuration and temporary synthetic test fixtures
+/configs/geometric_verifier.local.sh
+/scripts/geometric_verifier/.test-*/

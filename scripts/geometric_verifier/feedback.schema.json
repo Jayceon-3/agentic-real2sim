@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Development-only geometric verification feedback",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "analysis_scope", "object_id", "records"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "analysis_scope": {"const": "development_only"},
+    "object_id": {"type": "string"},
+    "records": {"type": "array", "items": {"$ref": "#/$defs/record"}}
+  },
+  "$defs": {
+    "nullableNumber": {"type": ["number", "null"]},
+    "unitInterval": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "view": {
+      "type": "object", "additionalProperties": false,
+      "required": ["frame_id", "valid", "intersection_pixels", "union_pixels", "silhouette_iou", "area_ratio", "centroid_displacement_pixels", "precision", "recall", "source_foreground_pixels", "rendered_foreground_pixels"],
+      "properties": {
+        "frame_id": {"enum": [0, 193]}, "valid": {"type": "boolean"},
+        "intersection_pixels": {"type": "integer", "minimum": 0},
+        "union_pixels": {"type": "integer", "minimum": 0},
+        "silhouette_iou": {"$ref": "#/$defs/unitInterval"},
+        "area_ratio": {"$ref": "#/$defs/nullableNumber"},
+        "centroid_displacement_pixels": {"$ref": "#/$defs/nullableNumber"},
+        "precision": {"$ref": "#/$defs/unitInterval"}, "recall": {"$ref": "#/$defs/unitInterval"},
+        "source_foreground_pixels": {"type": "integer", "minimum": 0},
+        "rendered_foreground_pixels": {"type": "integer", "minimum": 0}
+      }
+    },
+    "aggregate": {
+      "type": ["object", "null"],
+      "properties": {
+        "equal_view_mean_iou": {"$ref": "#/$defs/unitInterval"},
+        "pooled_intersection_over_union": {"$ref": "#/$defs/unitInterval"},
+        "minimum_view_iou": {"$ref": "#/$defs/unitInterval"},
+        "mean_area_ratio": {"$ref": "#/$defs/nullableNumber"},
+        "mean_absolute_area_ratio_error": {"$ref": "#/$defs/nullableNumber"},
+        "mean_centroid_displacement_pixels": {"$ref": "#/$defs/nullableNumber"},
+        "mean_precision": {"$ref": "#/$defs/unitInterval"}, "mean_recall": {"$ref": "#/$defs/unitInterval"},
+        "valid_view_count": {"type": "integer", "minimum": 0}, "invalid_view_count": {"type": "integer", "minimum": 0}
+      },
+      "required": ["equal_view_mean_iou", "pooled_intersection_over_union", "minimum_view_iou", "mean_area_ratio", "mean_absolute_area_ratio_error", "mean_centroid_displacement_pixels", "mean_precision", "mean_recall", "valid_view_count", "invalid_view_count"],
+      "additionalProperties": false
+    },
+    "record": {
+      "type": "object", "additionalProperties": false,
+      "required": ["case_id", "source_experiment_ids", "evaluation_target", "reference_kind", "failure_status", "status_meaning", "input_validity", "metrics", "decision_policy", "mismatch_evidence", "causal_attribution", "reliability"],
+      "properties": {
+        "case_id": {"type": "string"},
+        "source_experiment_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "evaluation_target": {"enum": ["synthetic_geometry_difference", "real_source_acceptability"]},
+        "reference_kind": {"enum": ["synthetic_rendered_baseline", "independent_manual_source"]},
+        "failure_status": {"enum": ["pass", "fail", "uncertain"]},
+        "status_meaning": {"type": "string"},
+        "input_validity": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "provenance_verified", "dimensions_and_binary_values_verified", "errors"],
+          "properties": {"status": {"enum": ["valid", "invalid"]}, "provenance_verified": {"type": "boolean"}, "dimensions_and_binary_values_verified": {"type": "boolean"}, "errors": {"type": "array", "items": {"type": "string"}}}
+        },
+        "metrics": {"type": "object", "additionalProperties": false, "required": ["per_view", "aggregate"], "properties": {"per_view": {"type": "array", "items": {"$ref": "#/$defs/view"}}, "aggregate": {"$ref": "#/$defs/aggregate"}}},
+        "decision_policy": {
+          "type": "object", "additionalProperties": false, "required": ["rule_id", "deployable", "quality_criteria_defined", "quality_ground_truth_available", "threshold"],
+          "properties": {"rule_id": {"type": "string"}, "deployable": {"const": false}, "quality_criteria_defined": {"const": false}, "quality_ground_truth_available": {"const": false}, "threshold": {"type": ["number", "null"]}}
+        },
+        "mismatch_evidence": {
+          "type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["code", "frame_id", "value", "unit"],
+            "properties": {"code": {"enum": ["silhouette_disagreement", "projected_area_excess", "projected_area_deficit", "centroid_separation", "input_invalid"]}, "frame_id": {"enum": [0, 193, null]}, "value": {"$ref": "#/$defs/nullableNumber"}, "unit": {"type": "string"}}}
+        },
+        "causal_attribution": {"type": "object", "additionalProperties": false, "required": ["status", "error_type", "reason"], "properties": {"status": {"const": "not_inferred"}, "error_type": {"type": "null"}, "reason": {"type": "string"}}},
+        "reliability": {
+          "type": "object", "additionalProperties": false,
+          "required": ["calibration_status", "confidence_probability", "deterministic_repeat_verified", "view_count", "independent_scene_object_pairs", "held_out_evaluated", "annotation_reliability", "limitations"],
+          "properties": {"calibration_status": {"const": "not_calibrated"}, "confidence_probability": {"type": "null"}, "deterministic_repeat_verified": {"type": "boolean"}, "view_count": {"type": "integer", "minimum": 0}, "independent_scene_object_pairs": {"const": 1}, "held_out_evaluated": {"const": false}, "annotation_reliability": {"const": "not_quantified"}, "limitations": {"type": "array", "items": {"type": "string"}}}
+        }
+      },
+      "allOf": [
+        {"if": {"properties": {"evaluation_target": {"const": "real_source_acceptability"}}}, "then": {"properties": {"failure_status": {"const": "uncertain"}, "reference_kind": {"const": "independent_manual_source"}, "decision_policy": {"properties": {"threshold": {"type": "null"}}}}}},
+        {"if": {"properties": {"evaluation_target": {"const": "synthetic_geometry_difference"}}}, "then": {"properties": {"reference_kind": {"const": "synthetic_rendered_baseline"}}}},
+        {"if": {"properties": {"input_validity": {"properties": {"status": {"const": "invalid"}}}}}, "then": {"properties": {"failure_status": {"const": "uncertain"}}}}
+      ]
+    }
+  }
+}
