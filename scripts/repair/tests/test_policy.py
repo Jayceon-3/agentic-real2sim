@@ -183,7 +183,7 @@ class ProbeTest(PolicyCase):
         fb = one([scale()])
         a, s = self.step(fb, ObjectState(), improved=False)
         self.assertVec(s.scale, [1.0] * 3)
-        self.assertEqual(s.probe.failed, (0,))
+        self.assertEqual(s.probe_for("scale").failed, (0,))
         self.assertVec(self.only_action(fb, s)["applied"], [0.95] * 3)
 
     def test_good_direction_is_locked(self):
@@ -201,7 +201,7 @@ class ProbeTest(PolicyCase):
         _, s = self.step(fb, s, improved=True)    # shrink helps
         _, s = self.step(fb, s, improved=False)   # shrinking again overshoots
         self.assertVec(s.scale, [0.95] * 3)
-        self.assertAlmostEqual(s.probe.step, 0.025)
+        self.assertAlmostEqual(s.probe_for("scale").step, 0.025)
         self.assertVec(self.only_action(fb, s)["applied"], [0.975] * 3)
 
     def test_all_directions_failing_halves_step_until_exhausted(self):
@@ -225,11 +225,52 @@ class ProbeTest(PolicyCase):
         a = self.only_action(fb, ObjectState(scale=(1.25,) * 3))
         self.assertVec(a["applied"], [0.95] * 3)  # growing is a no-op, so shrink is tried
 
-    def test_switching_diagnosis_kind_restarts_probe(self):
+    def test_each_kind_keeps_its_own_probe(self):
         _, s = self.step(one([scale()]), ObjectState(), improved=False)
-        a = self.only_action(one([move()]), s)
+        a, s = self.step(one([move()]), s, improved=True)
         self.assertEqual((a["type"], a["probe"]["direction"]), ("translate", 0))
-        self.assertEqual(policy.advance(s, a).probe.kind, "translate")
+        self.assertEqual(s.probe_for("scale").failed, (0,))  # not forgotten
+        self.assertEqual(s.probe_for("translate").locked, 0)
+        self.assertVec(self.only_action(one([scale()]), s)["applied"], [0.95] * 3)
+
+    def exhaust(self, fb, state=None):
+        s = state or ObjectState()
+        for _ in range(20):
+            result = policy.plan(fb, {"obj": s})
+            if not result["actions"] or result["actions"][0]["type"] != "scale":
+                return s
+            a = result["actions"][0]
+            s = policy.resolve(policy.advance(s, a), a, improved=False)
+        self.fail("scale probing did not end")
+
+    def test_falls_through_to_the_next_diagnosis_when_one_is_exhausted(self):
+        fb = one([scale(conf=0.8), move(conf=0.6)])
+        self.assertEqual(self.only_action(fb)["type"], "scale")
+        s = self.exhaust(fb)
+        self.assertTrue(s.probe_for("scale").exhausted)
+        a = self.only_action(fb, s)
+        self.assertEqual((a["type"], a["mode"], a["confidence"]), ("translate", "probe", 0.6))
+        # Scale stays exhausted while position probing goes on.
+        _, s = self.step(fb, s, improved=True)
+        self.assertEqual(self.only_action(fb, s)["type"], "translate")
+
+    def test_falls_through_when_the_budget_of_one_kind_is_spent(self):
+        fb = one([scale([1.1] * 3, conf=0.8), move([0.01, 0, 0], conf=0.6)])
+        a = self.only_action(fb, ObjectState(scale=(1.25,) * 3))
+        self.assertEqual((a["type"], a["mode"]), ("translate", "direct"))
+
+    def test_skip_reason_is_that_of_the_most_confident_diagnosis(self):
+        fb = one([scale(conf=0.8), move(conf=0.6)])
+        s = self.exhaust(fb)
+        for _ in range(40):
+            result = policy.plan(fb, {"obj": s})
+            if not result["actions"]:
+                break
+            a = result["actions"][0]
+            s = policy.resolve(policy.advance(s, a), a, improved=False)
+        self.assertEqual(result["skipped"], [{"object_id": "obj", "reason": "probe_exhausted"}])
+        self.assertVec(s.scale, [1.0] * 3)
+        self.assertVec(s.offset_m, [0.0] * 3)
 
     def test_sized_diagnosis_is_not_probed(self):
         self.assertEqual(self.only_action(one([scale([0.9] * 3)]))["mode"], "direct")

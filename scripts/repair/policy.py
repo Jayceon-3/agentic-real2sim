@@ -1,8 +1,10 @@
 """Bounded rule-based repair policy: verifier feedback -> per-object transform actions.
 
 Pure Python, no Blender. The Blender side only applies the returned actions.
-Per object and iteration, at most one correction is applied (the most confident
-actionable diagnosis), so a score change can be attributed to a single action.
+Per object and iteration, at most one correction is applied, so a score change
+can be attributed to a single action. Diagnoses are tried from the most
+confident down: when one has nothing left to try (its probe ran out of steps,
+or its budget is spent), the next one is used.
 
 A diagnosis with a correction size (factor / delta_m) is applied directly. One
 without a size, or whose suggested size did not help, is probed: take a small
@@ -51,7 +53,14 @@ class ObjectState:
     scale: tuple = (1.0, 1.0, 1.0)
     offset_m: tuple = (0.0, 0.0, 0.0)
     direct_rejected: tuple = ()  # kinds whose suggested correction did not help
-    probe: Probe = None
+    probes: tuple = ()           # at most one Probe per kind; each keeps its own search state
+
+    def probe_for(self, kind):
+        return next((p for p in self.probes if p.kind == kind), None)
+
+    def with_probe(self, probe):
+        others = tuple(p for p in self.probes if p.kind != probe.kind)
+        return replace(self, probes=others + (probe,))
 
 
 @dataclass(frozen=True)
@@ -114,15 +123,15 @@ def _bounded_translate(step, state, limits):
 BOUNDED = {"scale": _bounded_scale, "translate": _bounded_translate}
 
 
-def _select(obj, limits):
-    """Most confident actionable diagnosis, or the reason there is none."""
+def _candidates(obj, limits):
+    """Actionable diagnoses, most confident first, or the reason there are none."""
     diags = obj["diagnoses"]
     usable = [d for d in diags if d["type"] in KIND and d["confidence"] >= limits.min_confidence]
     if usable:
-        return min(usable, key=lambda d: (-d["confidence"], PRIORITY[KIND[d["type"]]])), None
+        return sorted(usable, key=lambda d: (-d["confidence"], PRIORITY[KIND[d["type"]]])), None
     if any(d["type"] in KIND for d in diags):
-        return None, "low_confidence"
-    return None, "silhouette_only" if diags else "no_diagnosis"
+        return [], "low_confidence"
+    return [], "silhouette_only" if diags else "no_diagnosis"
 
 
 def _direct(diag, kind, state, limits):
@@ -163,9 +172,7 @@ def _probe_order(probe, suggestion):
 
 def _probe(suggestion, kind, state, limits):
     """Next probing step, or the reason there is none."""
-    probe = state.probe
-    if probe is None or probe.kind != kind:
-        probe = Probe(kind, _probe_steps(kind, limits)[0])
+    probe = state.probe_for(kind) or Probe(kind, _probe_steps(kind, limits)[0])
     if probe.exhausted:
         return None, "probe_exhausted"
     for i in _probe_order(probe, suggestion):
@@ -193,30 +200,30 @@ def plan(feedback, states=None, limits=Limits()):
         if obj["status"] != "fail":
             skip(oid, f"status_{obj['status']}")
             continue
-        diag, reason = _select(obj, limits)
-        if diag is None:
-            skip(oid, reason)
-            continue
-        kind = KIND[diag["type"]]
+        candidates, reason = _candidates(obj, limits)
         state = states.get(oid, ObjectState())
-        suggestion = diag.get(SIZE_FIELD[kind])
-        if suggestion is None or kind in state.direct_rejected:
-            body, reason = _probe(suggestion, kind, state, limits)
+        for diag in candidates:
+            kind = KIND[diag["type"]]
+            suggestion = diag.get(SIZE_FIELD[kind])
+            if suggestion is None or kind in state.direct_rejected:
+                body, why = _probe(suggestion, kind, state, limits)
+            else:
+                body, is_noop = _direct(diag, kind, state, limits)
+                why = "budget_exhausted" if is_noop else None
+            if body and not why:
+                actions.append({"object_id": oid, "type": kind, "diagnosis": diag["type"],
+                                "confidence": diag["confidence"], **body})
+                break
+            reason = reason or why  # report why the most confident diagnosis gave nothing
         else:
-            body, is_noop = _direct(diag, kind, state, limits)
-            reason = "budget_exhausted" if is_noop else None
-        if reason:
             skip(oid, reason)
-            continue
-        actions.append({"object_id": oid, "type": kind, "diagnosis": diag["type"],
-                        "confidence": diag["confidence"], **body})
     return {"actions": actions, "skipped": skipped}
 
 
 def advance(state, action):
     """Cumulative state after applying one action."""
-    if action["mode"] == "probe" and (state.probe is None or state.probe.kind != action["type"]):
-        state = replace(state, probe=Probe(action["type"], action["probe"]["step"]))
+    if action["mode"] == "probe" and state.probe_for(action["type"]) is None:
+        state = state.with_probe(Probe(action["type"], action["probe"]["step"]))
     if action["type"] == "scale":
         return replace(state, scale=tuple(c * a for c, a in zip(state.scale, action["applied"])))
     return replace(state, offset_m=tuple(c + a for c, a in zip(state.offset_m, action["applied"])))
@@ -243,16 +250,16 @@ def resolve(state, action, improved, limits=Limits()):
             return state
         rejected = state.direct_rejected + (action["type"],)
         return replace(revert(state, action), direct_rejected=rejected)
-    probe, i = state.probe, action["probe"]["direction"]
+    probe, i = state.probe_for(action["type"]), action["probe"]["direction"]
     if improved:
-        return replace(state, probe=replace(probe, locked=i, prefer=i, failed=()))
+        return state.with_probe(replace(probe, locked=i, prefer=i, failed=()))
     failed = probe.failed + (i,)
     if probe.locked == i or len(failed) == len(DIRECTIONS[probe.kind]):
         probe = replace(probe, locked=None, step=probe.step / 2, failed=())
     else:
         probe = replace(probe, failed=failed)
     probe = replace(probe, exhausted=probe.step < _probe_steps(probe.kind, limits)[1] - EPS)
-    return replace(revert(state, action), probe=probe)
+    return revert(state, action).with_probe(probe)
 
 
 def improved(old_score, new_score, rule=StopRule()):
