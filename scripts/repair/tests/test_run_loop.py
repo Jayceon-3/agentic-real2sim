@@ -76,16 +76,15 @@ class RunLoopTest(unittest.TestCase):
         self.assertTrue(all(a["mode"] == "probe" for r in log["rounds"] for a in r["actions"]))
         self.assertTrue((out / log["final_candidate"]).is_file())
 
-    def test_without_injection_the_given_scene_is_the_first_candidate(self):
-        out = self.dir / "as-given"
-        done = subprocess.run([sys.executable, str(SCRIPT), "--source", str(self.source),
-                               "--out", str(out), "--blender", BLENDER], capture_output=True, text=True)
-        self.assertEqual(done.returncode, 0, done.stderr)
-        log = json.loads((out / "loop_log.json").read_text())
-        self.assertEqual(log["run"]["injected"], [])
-        self.assertEqual(log["final_candidate"], "source/room.blend")
-        self.assertEqual(log["totals"]["verifier_calls"], 1)
-        self.assertFalse((out / "candidate-000").exists())
+    def test_needs_an_injection_or_a_reference(self):
+        for extra, message in (((), "nothing to repair"),
+                               (("--reference", str(self.dir)), "needs --verifier silhouette")):
+            done = subprocess.run([sys.executable, str(SCRIPT), "--source", str(self.source),
+                                   "--out", str(self.dir / "refused"), "--blender", BLENDER, *extra],
+                                  capture_output=True, text=True)
+            self.assertEqual(done.returncode, 1)
+            self.assertIn(message, done.stderr)
+            self.assertFalse((self.dir / "refused").exists())
 
     def test_bad_injection_plan_fails_cleanly(self):
         done, _ = self.run_loop("bad", [{"object_id": "ghost", "type": "scale", "applied": [1, 1, 1]}])
@@ -122,6 +121,31 @@ class SilhouetteLoopTest(unittest.TestCase):
             for name in ("reference/rendered_masks/000000.png", "verify-000/feedback.json",
                          "verify-000/silhouette/rendered_masks/000193.png"):
                 self.assertTrue((tmp / "run" / name).is_file(), name)
+
+    def test_given_scene_is_repaired_towards_external_reference_masks(self):
+        """No injection: the reference is the masks of a desk 8% smaller than the scene's."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            inject = tmp / "inject.json"
+            inject.write_text(json.dumps({"actions": [
+                {"object_id": "desk_front_1", "type": "scale", "applied": [0.92, 0.92, 0.92]}]}))
+            base = [sys.executable, str(SCRIPT), "--verifier", "silhouette", "--blender", BLENDER]
+            first = subprocess.run([*base, "--inject", str(inject), "--mode", "score-only",
+                                    "--out", str(tmp / "small")], capture_output=True, text=True)
+            self.assertEqual(first.returncode, 0, first.stderr)
+            masks = tmp / "small/verify-000/silhouette/rendered_masks"
+            done = subprocess.run([*base, "--reference", str(masks), "--out", str(tmp / "run")],
+                                  capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            log = json.loads((tmp / "run" / "loop_log.json").read_text())
+            desk = log["objects"]["desk_front_1"]
+            self.assertEqual((log["run"]["injected"], log["run"]["reference"]), ([], str(masks.resolve())))
+            self.assertLess(desk["initial_score"], 0.8)
+            self.assertEqual(desk["outcome"], "pass")
+            self.assertFalse((tmp / "run/candidate-000").exists())
+            self.assertFalse((tmp / "run/reference/rendered_masks").exists())
+            self.assertEqual((tmp / "run/reference/000193.png").read_bytes(),
+                             (masks / "000193.png").read_bytes())
 
 
 if __name__ == "__main__":

@@ -17,6 +17,8 @@ scene as given. Needs Blender: pass --blender, set BLENDER_BIN, or have
                 scene. Only EXP-002 v6 is supported; set
                 GEOMETRIC_VERIFIER_BASELINE_ROOT (see silhouette_verifier.py).
                 --source defaults to the archived whitebox_v6.blend.
+                --reference DIR scores against the masks in DIR (000000.png,
+                000193.png) instead, for example manual source masks.
 
 --mode sets how much of the diagnosis reaches the policy: `sized` (error type
 and correction size), `typed` (type only) or `score-only`.
@@ -25,7 +27,8 @@ NEW_DIR must not exist. It receives:
 
     source/room.blend        copy of the clean scene
     truth.json               its boxes (mock verifier)
-    reference/               its rendered masks (silhouette verifier)
+    reference/               its rendered masks, or a copy of the --reference
+                             masks (silhouette verifier)
     candidate-000/           the corrupted scene and the injection log (--inject)
     trial-NNN/               all corrections planned in round NNN
     candidate-NNN/           only the kept ones, written when some were dropped
@@ -98,20 +101,27 @@ def find_blender(explicit=None):
     return blender
 
 
-def mock_judge(backend, mode, pass_iou):
+def mock_judge(backend, mode, pass_iou, reference=None):
     truth = backend.boxes("source/room.blend", "truth.json")
     return (lambda scene, verify_dir, boxes: mock_verifier.verify(truth, boxes, mode, pass_iou),
             mock_verifier.NAME)
 
 
-def silhouette_judge(backend, mode, pass_iou):
+def silhouette_judge(backend, mode, pass_iou, reference=None):
     diagnose = {"sized": diagnose_metrics.diagnose,
                 "typed": lambda views: diagnose_metrics.diagnose(views, sizes=False),
                 "score-only": silhouette_verifier.no_diagnosis}[mode]
     verifier = silhouette_verifier.SilhouetteVerifier(
         backend.blender, backend.run_dir / "prepared", pass_iou=pass_iou, diagnose=diagnose)
-    verifier.reference_dir = verifier.render(backend.run_dir / "source/room.blend",
-                                             backend.run_dir / "reference")
+    if reference:
+        verifier.reference_dir = backend.run_dir / "reference"
+        verifier.reference_dir.mkdir()
+        for frame in silhouette_verifier.FRAMES:
+            name = silhouette_verifier.mask_name(frame)
+            shutil.copyfile(Path(reference) / name, verifier.reference_dir / name)
+    else:
+        verifier.reference_dir = verifier.render(backend.run_dir / "source/room.blend",
+                                                 backend.run_dir / "reference")
     return (lambda scene, verify_dir, boxes: verifier.verify(
                 scene, verify_dir / "silhouette", revision=boxes["sha256"][:12]),
             silhouette_verifier.NAME)
@@ -125,10 +135,14 @@ def default_source():
 
 
 def run(source, inject, out, mode="sized", blender=None, pass_iou=None,
-        limits=policy.Limits(), rule=policy.StopRule(), verifier="mock"):
+        limits=policy.Limits(), rule=policy.StopRule(), verifier="mock", reference=None):
     """Inject (if a plan is given), repair and log one run. Returns the log dictionary."""
     if verifier not in VERIFIERS:
         raise ValueError(f"verifier must be one of {VERIFIERS}")
+    if reference and verifier != "silhouette":
+        raise ValueError("--reference needs --verifier silhouette")
+    if not inject and not reference:
+        raise ValueError("nothing to repair: pass --inject, --reference or both")
     source = Path(source or default_source()).resolve()
     out = Path(out).resolve()
     if out.exists():
@@ -142,13 +156,14 @@ def run(source, inject, out, mode="sized", blender=None, pass_iou=None,
 
     backend = BlenderBackend(blender, out, verifier=None)
     judge = mock_judge if verifier == "mock" else silhouette_judge
-    backend.verifier, verifier_name = judge(backend, mode, pass_iou)
+    backend.verifier, verifier_name = judge(backend, mode, pass_iou, reference)
     start = backend.apply("source/room.blend", plan, "candidate-000") if plan else "source/room.blend"
     log = loop.run_loop(backend, start, limits, rule)
 
     log["run"] = {"source": str(source),
                   "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
                   "injected": plan["actions"] if plan else [],
+                  "reference": str(Path(reference).resolve()) if reference else "source",
                   "verifier": {"name": verifier_name, "mode": mode, "pass_iou": pass_iou},
                   "blender": blender}
     log["totals"]["wall_s"] = round(time.perf_counter() - started, 3)
@@ -172,6 +187,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--source", type=Path, help="clean scene (the reference)")
     parser.add_argument("--inject", type=Path, help="plan that corrupts the scene first")
+    parser.add_argument("--reference", type=Path,
+                        help="directory of reference masks (silhouette verifier)")
     parser.add_argument("--out", type=Path, required=True, help="new run directory")
     parser.add_argument("--verifier", choices=VERIFIERS, default="mock")
     parser.add_argument("--mode", choices=mock_verifier.MODES, default="sized")
@@ -183,7 +200,7 @@ def main(argv=None):
     try:
         log = run(args.source, args.inject, args.out, args.mode, args.blender, args.pass_iou,
                   rule=policy.StopRule(max_verifications=args.max_verifications),
-                  verifier=args.verifier)
+                  verifier=args.verifier, reference=args.reference)
     except (RuntimeError, OSError, ValueError) as error:
         print(f"run_loop: {error}", file=sys.stderr)
         return 1
