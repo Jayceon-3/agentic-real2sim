@@ -82,5 +82,36 @@ class RunLoopTest(unittest.TestCase):
         self.assertIn("instance_id 'ghost'", done.stderr)
 
 
+BASELINE = os.environ.get("GEOMETRIC_VERIFIER_BASELINE_ROOT")
+
+
+@unittest.skipUnless(BLENDER and BASELINE and (Path(BASELINE) / "scenes/tum_office/blender/whitebox_v6.blend").is_file(),
+                     "needs Blender (BLENDER_BIN) and GEOMETRIC_VERIFIER_BASELINE_ROOT")
+class SilhouetteLoopTest(unittest.TestCase):
+    def test_enlarged_desk_is_repaired_from_silhouettes_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            inject = tmp / "inject.json"
+            inject.write_text(json.dumps({"actions": [
+                {"object_id": "desk_front_1", "type": "scale", "applied": [1.08, 1.08, 1.08]}]}))
+            done = subprocess.run([sys.executable, str(SCRIPT), "--verifier", "silhouette",
+                                   "--inject", str(inject), "--out", str(tmp / "run"),
+                                   "--blender", BLENDER], capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            log = json.loads((tmp / "run" / "loop_log.json").read_text())
+            desk = log["objects"]["desk_front_1"]
+            self.assertEqual(log["run"]["verifier"],
+                             {"name": "task2-silhouette", "mode": "sized", "pass_iou": 0.9})
+            self.assertLess(desk["initial_score"], 0.8)
+            self.assertEqual(desk["outcome"], "pass")
+            self.assertGreaterEqual(desk["final_score"], 0.9)
+            first = log["rounds"][0]["actions"][0]
+            self.assertEqual((first["type"], first["mode"], first["kept"]), ("scale", "direct", True))
+            self.assertEqual(list(log["objects"]), ["desk_front_1"])
+            for name in ("reference/rendered_masks/000000.png", "verify-000/feedback.json",
+                         "verify-000/silhouette/rendered_masks/000193.png"):
+                self.assertTrue((tmp / "run" / name).is_file(), name)
+
+
 if __name__ == "__main__":
     unittest.main()

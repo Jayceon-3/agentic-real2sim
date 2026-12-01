@@ -1,21 +1,35 @@
-"""Run the repair loop on a Blender scene with injected errors and the mock verifier.
+"""Run the repair loop on a Blender scene with injected errors.
 
     python3 scripts/repair/run_loop.py --source CLEAN.blend --inject inject.json \\
         --mode sized --out NEW_DIR
 
-The clean scene is the ground truth. `inject.json` is a plan in apply_repair's
+The clean scene is the reference. `inject.json` is a plan in apply_repair's
 format that corrupts it (for example scales one object by 1.08); the loop then
 tries to repair the corrupted copy. Needs Blender: pass --blender, set
 BLENDER_BIN, or have `blender` on PATH. Blender runs in the background on the CPU.
 
+--verifier selects who judges a candidate:
+
+    mock        object boxes against the clean scene's boxes (knows the answer)
+    silhouette  the Task 2 geometric verifier: rendered masks of desk_front_1 in
+                source frames 0 and 193 against masks rendered from the clean
+                scene. Only EXP-002 v6 is supported; set
+                GEOMETRIC_VERIFIER_BASELINE_ROOT (see silhouette_verifier.py).
+                --source defaults to the archived whitebox_v6.blend.
+
+--mode sets how much of the diagnosis reaches the policy: `sized` (error type
+and correction size), `typed` (type only) or `score-only`.
+
 NEW_DIR must not exist. It receives:
 
     source/room.blend        copy of the clean scene
-    truth.json               its boxes (scene_boxes)
+    truth.json               its boxes (mock verifier)
+    reference/               its rendered masks (silhouette verifier)
     candidate-000/           the corrupted scene and the injection log
     trial-NNN/               all corrections planned in round NNN
     candidate-NNN/           only the kept ones, written when some were dropped
-    verify-*/                boxes.json and feedback.json of each verification
+    verify-*/                boxes.json and feedback.json of each verification,
+                             plus silhouette/ with the rendered masks
     plans/                   every plan that was applied
     loop_log.json            rounds, per-object outcome, call counts and timings
 """
@@ -31,13 +45,21 @@ import time
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import diagnose_metrics  # noqa: E402
 import loop  # noqa: E402
 import mock_verifier  # noqa: E402
 import policy  # noqa: E402
+import silhouette_verifier  # noqa: E402
+
+VERIFIERS = ("mock", "silhouette")
+DEFAULT_PASS_IOU = {"mock": 0.95, "silhouette": silhouette_verifier.PASS_IOU}
 
 
 class BlenderBackend(loop.Backend):
-    """Candidates are .blend paths relative to the run directory."""
+    """Candidates are .blend paths relative to the run directory.
+
+    `verifier(scene_path, verify_dir, boxes)` returns a feedback document.
+    """
 
     def __init__(self, blender, run_dir, verifier):
         self.blender, self.run_dir, self.verifier = blender, Path(run_dir), verifier
@@ -63,7 +85,7 @@ class BlenderBackend(loop.Backend):
 
     def verify(self, candidate, label):
         boxes = self.boxes(candidate, f"{label}/boxes.json")
-        feedback = self.verifier(boxes)
+        feedback = self.verifier(self.run_dir / candidate, self.run_dir / label, boxes)
         (self.run_dir / label / "feedback.json").write_text(json.dumps(feedback, indent=1) + "\n")
         return feedback, boxes["objects"]
 
@@ -75,12 +97,42 @@ def find_blender(explicit=None):
     return blender
 
 
-def run(source, inject, out, mode="sized", blender=None, pass_iou=0.95,
-        limits=policy.Limits(), rule=policy.StopRule()):
+def mock_judge(backend, mode, pass_iou):
+    truth = backend.boxes("source/room.blend", "truth.json")
+    return (lambda scene, verify_dir, boxes: mock_verifier.verify(truth, boxes, mode, pass_iou),
+            mock_verifier.NAME)
+
+
+def silhouette_judge(backend, mode, pass_iou):
+    diagnose = {"sized": diagnose_metrics.diagnose,
+                "typed": lambda views: diagnose_metrics.diagnose(views, sizes=False),
+                "score-only": silhouette_verifier.no_diagnosis}[mode]
+    verifier = silhouette_verifier.SilhouetteVerifier(
+        backend.blender, backend.run_dir / "prepared", pass_iou=pass_iou, diagnose=diagnose)
+    verifier.reference_dir = verifier.render(backend.run_dir / "source/room.blend",
+                                             backend.run_dir / "reference")
+    return (lambda scene, verify_dir, boxes: verifier.verify(
+                scene, verify_dir / "silhouette", revision=boxes["sha256"][:12]),
+            silhouette_verifier.NAME)
+
+
+def default_source():
+    root = os.environ.get("GEOMETRIC_VERIFIER_BASELINE_ROOT")
+    if not root:
+        raise SystemExit("run_loop: pass --source or set GEOMETRIC_VERIFIER_BASELINE_ROOT")
+    return Path(root) / "scenes/tum_office/blender/whitebox_v6.blend"
+
+
+def run(source, inject, out, mode="sized", blender=None, pass_iou=None,
+        limits=policy.Limits(), rule=policy.StopRule(), verifier="mock"):
     """Inject, repair and log one run. Returns the log dictionary."""
-    source, out = Path(source).resolve(), Path(out).resolve()
+    if verifier not in VERIFIERS:
+        raise ValueError(f"verifier must be one of {VERIFIERS}")
+    source = Path(source or default_source()).resolve()
+    out = Path(out).resolve()
     if out.exists():
         raise SystemExit(f"run_loop: output already exists: {out}")
+    pass_iou = DEFAULT_PASS_IOU[verifier] if pass_iou is None else pass_iou
     plan = json.loads(Path(inject).read_text())
     blender = find_blender(blender)
     started = time.perf_counter()
@@ -88,15 +140,15 @@ def run(source, inject, out, mode="sized", blender=None, pass_iou=0.95,
     shutil.copyfile(source, out / "source" / "room.blend")
 
     backend = BlenderBackend(blender, out, verifier=None)
-    truth = backend.boxes("source/room.blend", "truth.json")
-    backend.verifier = lambda boxes: mock_verifier.verify(truth, boxes, mode, pass_iou)
+    judge = mock_judge if verifier == "mock" else silhouette_judge
+    backend.verifier, verifier_name = judge(backend, mode, pass_iou)
     corrupted = backend.apply("source/room.blend", plan, "candidate-000")
     log = loop.run_loop(backend, corrupted, limits, rule)
 
     log["run"] = {"source": str(source),
                   "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
                   "injected": plan["actions"],
-                  "verifier": {"name": mock_verifier.NAME, "mode": mode, "pass_iou": pass_iou},
+                  "verifier": {"name": verifier_name, "mode": mode, "pass_iou": pass_iou},
                   "blender": blender}
     log["totals"]["wall_s"] = round(time.perf_counter() - started, 3)
     (out / "loop_log.json").write_text(json.dumps(log, indent=1) + "\n")
@@ -117,17 +169,20 @@ def summary(log):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--source", type=Path, required=True, help="clean scene (ground truth)")
+    parser.add_argument("--source", type=Path, help="clean scene (the reference)")
     parser.add_argument("--inject", type=Path, required=True, help="plan that corrupts the scene")
     parser.add_argument("--out", type=Path, required=True, help="new run directory")
+    parser.add_argument("--verifier", choices=VERIFIERS, default="mock")
     parser.add_argument("--mode", choices=mock_verifier.MODES, default="sized")
-    parser.add_argument("--pass-iou", type=float, default=0.95)
+    parser.add_argument("--pass-iou", type=float,
+                        help="pass score; default 0.95 (mock) or 0.90 (silhouette)")
     parser.add_argument("--max-verifications", type=int, default=policy.StopRule().max_verifications)
     parser.add_argument("--blender")
     args = parser.parse_args(argv)
     try:
         log = run(args.source, args.inject, args.out, args.mode, args.blender, args.pass_iou,
-                  rule=policy.StopRule(max_verifications=args.max_verifications))
+                  rule=policy.StopRule(max_verifications=args.max_verifications),
+                  verifier=args.verifier)
     except (RuntimeError, OSError, ValueError) as error:
         print(f"run_loop: {error}", file=sys.stderr)
         return 1
