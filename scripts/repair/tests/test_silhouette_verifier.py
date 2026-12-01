@@ -121,6 +121,9 @@ class RealSceneTest(unittest.TestCase):
             self.assertLess(big["score"], 0.8)
             for frame in sv.FRAMES:
                 self.assertGreater(big["metrics"][f"area_ratio_f{frame}"], 1.08)
+            scale = big["diagnoses"][0]
+            self.assertEqual(scale["type"], "scale_mismatch")
+            self.assertAlmostEqual(scale["factor"][0], 1 / 1.08, delta=0.02)
             with self.assertRaises(RuntimeError):
                 verifier.verify(SCENE, tmp / "clean")  # outputs are never replaced
 

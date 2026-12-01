@@ -3,6 +3,7 @@
 Renders the visible mask of one object with scripts/geometric_verifier (CPU
 ray casting, fixed source cameras), scores it against reference masks with that
 component's `score_masks`, and writes verifier feedback (feedback.schema.json).
+Task 2 reports measurements only; the diagnoses come from diagnose_metrics.py.
 
     python3 scripts/repair/silhouette_verifier.py --scene CANDIDATE.blend \\
         --reference REFERENCE_DIR --out NEW_DIR
@@ -27,6 +28,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 TASK2 = HERE.parent / "geometric_verifier"
 sys.path.insert(0, str(HERE))
+import diagnose_metrics  # noqa: E402
 import feedback as feedback_schema  # noqa: E402
 
 NAME, VERSION = "task2-silhouette", "1"
@@ -102,7 +104,7 @@ class SilhouetteVerifier:
     """Runs the Task 2 renderer on candidate scenes and scores them."""
 
     def __init__(self, blender, prepared_dir, reference_dir=None, pass_iou=PASS_IOU,
-                 diagnose=no_diagnosis, baseline_root=None):
+                 diagnose=diagnose_metrics.diagnose, baseline_root=None):
         self.blender = str(blender)
         self.prepared_dir = Path(prepared_dir).resolve()
         self.reference_dir = Path(reference_dir).resolve() if reference_dir else None
