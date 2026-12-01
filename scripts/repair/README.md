@@ -110,6 +110,37 @@ Task 2 reports measurements and attributes no cause.
 
 `silhouette_verifier.py` can also be run on its own; see its `--help`.
 
+### Against manual source masks
+
+Without `--inject` the loop repairs the scene as given, and `--reference DIR`
+replaces the rendered reference with the masks in `DIR` (`000000.png`,
+`000193.png`). Together they run the loop on a real reconstruction against
+independent masks:
+
+```bash
+python3 scripts/repair/run_loop.py --verifier silhouette \
+    --reference /path/to/source_masks --out outputs/task5/manual-demo
+```
+
+No pass score is defined for real masks, so the default 0.90 is not expected to
+be reached: the loop keeps each correction that gains at least 0.005 and stops
+at the verification budget or when nothing is left to try.
+
+On the delivered EXP-002 v6 scene with the two Task 2 manual masks of
+`desk_front_1` (masks are kept outside Git):
+
+| | Frame 0 IoU | Frame 193 IoU | Mean IoU |
+| --- | ---: | ---: | ---: |
+| As delivered | 0.749 | 0.766 | 0.757 |
+| After repair | 0.768 | 0.822 | 0.795 |
+
+The loop moved the desk 2.5 cm along -X and 1.25 cm along +Y, keeping two of
+seven probes within the default 8 verifications (20 s). With a budget of 24 it
+tried finer shifts and scale changes in both directions, kept none, and stopped
+at the same scene after 18 verifications (50 s). The diagnosis was "position":
+the model is 18% larger than the mask in frame 0 and 15% smaller in frame 193,
+which no uniform scale explains.
+
 Single steps can be run by hand:
 
 ```bash
@@ -190,12 +221,14 @@ tested on the archived EXP-002 scene (about twenty seconds more).
 
 - The mock verifier needs the clean scene and reports exact corrections, which
   no image-based verifier can. Treat its numbers as a functional check.
-- Silhouette runs use masks rendered from the clean scene as the reference, so
-  the target is known to be reachable and free of annotation noise. Against
-  independent manual masks the unedited desk scores 0.757 (Task 2 record), and
-  no acceptance threshold is defined there. Repair against real source masks
-  has not been run: those masks are not in the repository.
-- Both available views guide the repair. There is no held-out evaluation view.
+- Injected-error runs use masks rendered from the clean scene as the reference,
+  so the target is known to be reachable and free of annotation noise.
+- The manual-mask result is one object in one scene, with no acceptance
+  threshold. Most of the gap remains (0.795): the teddy bear occludes the desk
+  in frame 0, the masks include tabletop clutter, and the cameras are estimated
+  (Task 2 record). Scale and translation cannot remove those.
+- Both available views guide the repair. There is no held-out evaluation view,
+  so a higher score may partly be a fit to these two masks.
 - The scale/position rules were set from one object in two views and are not
   validated elsewhere. Rotation is not diagnosed.
 - A pass at mean IoU 0.90 still leaves a residual error: in the controlled runs
@@ -219,11 +252,9 @@ tested on the archived EXP-002 scene (about twenty seconds more).
 
 Done: feedback format, policy, Blender apply step, mock verifier, automatic
 loop, Task 2 silhouette verifier adapter with diagnosis rules, controlled
-silhouette runs on `desk_front_1`.
+silhouette runs on `desk_front_1`, one repair run against manual source masks.
 
 Open:
 
-- Repair against independent source masks (needs the Task 2 manual masks and a
-  decision on what counts as acceptable there).
 - Held-out evaluation views, more objects, and a size estimate for position
   errors (back-projecting the centroid displacement with the source cameras).
