@@ -278,6 +278,17 @@ git -C third_party/aha-3d tag ours-v1
 scripts/make_exp_worktree.sh exp-ours-v1 ours-v1
 ```
 
+One trial has been run (record EXP-004, kept outside Git). The worktree held
+the finished EXP-002 run and the two manual masks, and the prompt asked for the
+layout review of `desk_front_1` in the delivered v6 scene without naming the
+tool. Codex read the skill, ran the command once as written, reported the
+scores (mean IoU 0.757 to 0.795, shift -2.5 cm X and +1.25 cm Y), rendered its
+own before/after views, and named `repaired.blend` as the candidate to carry
+forward "not as a fully accepted layout". The run took 2.4 minutes and 13 shell
+commands with no human input. It shows that the agent can use the tool from the
+skill text alone. It is a review-only run from an existing scene, so it says
+nothing about a full reconstruction and is not comparable with EXP-002/003.
+
 The skill applies only to objects with masks under
 `references/object_masks/<scene_id>/<object_id>/`; these masks are a given
 input of the experiment. The Task 2 renderer accepts only `desk_front_1` with
