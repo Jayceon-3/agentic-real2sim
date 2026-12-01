@@ -248,6 +248,42 @@ tested on the archived EXP-002 scene (about twenty seconds more).
   occlusion can violate. The final candidate is always verified directly.
 - Movement of carried objects does not count toward their own correction budget.
 
+## Use by the reconstruction agent
+
+[repair_object.py](repair_object.py) is the one command meant for the agent:
+scene, object ID and reference masks in; `report.json` and, when the score
+improved, `repaired.blend` out. It runs the loop above on the scene as given.
+
+```bash
+source kimodo_blender/env.local.sh   # in an exp-* worktree; sets BLENDER_BIN, PI3X_MESH_PY
+"$PI3X_MESH_PY" ../scripts/repair/repair_object.py \
+    --scene scenes/tum_office/blender/tum_office_whitebox_v6.blend \
+    --object-id desk_front_1 \
+    --reference references/object_masks/tum_office/desk_front_1 \
+    --out runs/tum_office/repair/desk_front_1_v6
+```
+
+The experiment container mounts this repository's `scripts/` read-only, so the
+tool is not copied into AHa-3D. What reaches the agent is a 17-line addition to
+the `blender-roomkit` skill, kept here as
+[agent/skill-ours-v1.patch](agent/skill-ours-v1.patch) because the AHa-3D
+submodule points at an upstream we cannot push to. Condition `ours-v1` is
+AHa-3D `82f4b11` plus that patch:
+
+```bash
+git -C third_party/aha-3d switch -c task5/repair-tool 82f4b11
+git -C third_party/aha-3d apply ../../scripts/repair/agent/skill-ours-v1.patch
+git -C third_party/aha-3d commit -am "feat: call the repair tool in layout review"
+git -C third_party/aha-3d tag ours-v1
+scripts/make_exp_worktree.sh exp-ours-v1 ours-v1
+```
+
+The skill applies only to objects with masks under
+`references/object_masks/<scene_id>/<object_id>/`; these masks are a given
+input of the experiment. The Task 2 renderer accepts only `desk_front_1` with
+its EXP-002 part names, so the tool works on EXP-002 scenes, not yet on a fresh
+reconstruction where the agent names objects itself.
+
 ## Status
 
 Done: feedback format, policy, Blender apply step, mock verifier, automatic
