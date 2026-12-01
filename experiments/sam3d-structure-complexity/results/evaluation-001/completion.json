@@ -1,0 +1,25 @@
+{
+  "status": "completed_fixed_view_comparison",
+  "views": 18,
+  "paired_views": 9,
+  "objects": 3,
+  "conditions": [
+    "A",
+    "B"
+  ],
+  "input_contract_sha256": "113db259b995140affa9e3cbae4796ba3ee55d92598a01fcbc3aac29526c2dc1",
+  "source_and_candidates_unchanged": true,
+  "technical_validation": "passed",
+  "cpu_tests_passed": 17,
+  "direct_primary_iou_checks_passed": 18,
+  "actual_visual_review": true,
+  "quality_result": "Object-dependent: operator chair improves, desk mixed, chandelier worse.",
+  "quality_eligible_pairs": 1,
+  "quality_gate_attempted_pairs": 3,
+  "quality_qualified_cost_wins": null,
+  "full_H3_cost_measured": false,
+  "seed_variance_estimated": false,
+  "full_scene_acceptance": false,
+  "finished_at": "2026-11-30T03:12:20.751237+00:00",
+  "results_freeze": "results-freeze.json"
+}

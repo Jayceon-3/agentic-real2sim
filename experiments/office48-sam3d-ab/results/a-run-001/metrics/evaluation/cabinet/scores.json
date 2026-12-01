@@ -1,0 +1,29 @@
+{
+  "object": "cabinet",
+  "role": "evaluation",
+  "label": "A-run-1",
+  "scene_sha256": "c6b8caf5355408f71733edc2fd54d1b1fbcc299bb780f622a5201df10eaafbec",
+  "render_sha256": "38afd5c6ffb3ab0b0c063b88401e7668546f83ad3bb8579380aa0b2dc9d84d87",
+  "lock_sha256": "3ddca3bfe840d75e1c01369fe19ac9b5ad139feacd134df3a4f84268d01aa36f",
+  "mean_iou": 0.2571975618134496,
+  "views": [
+    {
+      "frame": 210,
+      "intersection": 230,
+      "union": 3739,
+      "iou": 0.061513773736293124
+    },
+    {
+      "frame": 255,
+      "intersection": 2648,
+      "union": 8476,
+      "iou": 0.3124115148655026
+    },
+    {
+      "frame": 285,
+      "intersection": 6717,
+      "union": 16891,
+      "iou": 0.39766739683855307
+    }
+  ]
+}

@@ -6,6 +6,7 @@ baseline or automatically replace furniture in an accepted scene.
 
 | Location | Purpose | Runtime |
 | --- | --- | --- |
+| [geometric_verifier/](geometric_verifier/README.md) | Task 2 manual instance masks, visible-mask rendering, multi-view metrics, controlled perturbations and exploratory feedback | CPU Python and Blender; external baseline archives, no model inference |
 | [sam3d_objects/infer.py](sam3d_objects/infer.py) | Single-image/mask generation, provenance and profiling | Dedicated SAM 3D Objects GPU environment; validation only needs NumPy/Pillow |
 | [Office48 A/B experiment](../experiments/office48-sam3d-ab/README.md) | Frozen views/masks, six mixed-input reuse requests, single-object replacement, visible-mask rendering and IoU | CPU Python, ffmpeg, SAM 3D GPU environment and Blender |
 | [sam3d_objects/import_blender.py](sam3d_objects/import_blender.py) | Import a generated static GLB into a saved room with explicit placement and AHa-3D semantics | Background Blender; no model inference |

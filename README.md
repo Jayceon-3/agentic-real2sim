@@ -60,6 +60,12 @@ third_party/aha-3d/  Upstream baseline pinned as a Git submodule
 
 ## Experiment records
 
+Task 2's CPU silhouette verifier reuses existing AHa-3D scenes without running
+reconstruction or GPU inference. See the [geometric verifier guide](scripts/geometric_verifier/README.md)
+and [EXP-002 v6 development results](experiments/geometric-verifier/exp002-v6/README.md).
+Its code, portable configuration and compact evidence are tracked; source archives
+and generated outputs remain in ignored local storage.
+
 For the SAM 3D Objects integration timeline, measured performance, limitations
 and report/presentation material, see the
 [SAM 3D Objects progress summary](docs/SAM3D_OBJECTS_PROGRESS.md).

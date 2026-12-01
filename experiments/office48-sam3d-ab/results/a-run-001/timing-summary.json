@@ -1,0 +1,242 @@
+{
+  "selected_search_seconds": {
+    "cabinet": 1.3358183880009165,
+    "chair": 2.797513493000224
+  },
+  "command_wall_seconds": [
+    {
+      "command": [
+        "g++",
+        "-O3",
+        "-shared",
+        "-fPIC",
+        "-o",
+        "/home/jason/EECS442/project/agentic-real2sim/outputs/office48-sam3d-ab/a-run-001/raster.so",
+        "/home/jason/EECS442/project/agentic-real2sim/experiments/office48-sam3d-ab/reproduction/agent-run-001/raster.cpp"
+      ],
+      "wall_seconds": 0.5996470530008082,
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/mnt/e/Blender Foundation/Blender 5.2/blender.exe",
+        "--background",
+        "--factory-startup",
+        "--threads",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\experiments\\office48-sam3d-ab\\a_blender.py",
+        "--",
+        "--run",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\outputs\\office48-sam3d-ab\\a-run-001",
+        "--stage",
+        "prepare"
+      ],
+      "wall_seconds": 15.175839969999288,
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/home/jason/miniconda3/bin/python3",
+        "/home/jason/EECS442/project/agentic-real2sim/experiments/office48-sam3d-ab/a_align.py",
+        "--run",
+        "/home/jason/EECS442/project/agentic-real2sim/outputs/office48-sam3d-ab/a-run-001",
+        "--object",
+        "cabinet"
+      ],
+      "wall_seconds": 2.3915463579996867,
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/home/jason/miniconda3/bin/python3",
+        "/home/jason/EECS442/project/agentic-real2sim/experiments/office48-sam3d-ab/a_align.py",
+        "--run",
+        "/home/jason/EECS442/project/agentic-real2sim/outputs/office48-sam3d-ab/a-run-001",
+        "--object",
+        "chair"
+      ],
+      "wall_seconds": 3.535571317999711,
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/mnt/e/Blender Foundation/Blender 5.2/blender.exe",
+        "--background",
+        "--factory-startup",
+        "--threads",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\experiments\\office48-sam3d-ab\\a_blender.py",
+        "--",
+        "--run",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\outputs\\office48-sam3d-ab\\a-run-001",
+        "--stage",
+        "build",
+        "--object",
+        "cabinet"
+      ],
+      "wall_seconds": 7.558621154999855,
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/mnt/e/Blender Foundation/Blender 5.2/blender.exe",
+        "--background",
+        "--factory-startup",
+        "--threads",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\experiments\\office48-sam3d-ab\\a_blender.py",
+        "--",
+        "--run",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\outputs\\office48-sam3d-ab\\a-run-001",
+        "--stage",
+        "build",
+        "--object",
+        "chair"
+      ],
+      "wall_seconds": 6.845517982999809,
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/mnt/e/Blender Foundation/Blender 5.2/blender.exe",
+        "--background",
+        "--factory-startup",
+        "--threads",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\experiments\\office48-sam3d-ab\\a_blender.py",
+        "--",
+        "--run",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\outputs\\office48-sam3d-ab\\a-run-001",
+        "--stage",
+        "inspection",
+        "--object",
+        "cabinet"
+      ],
+      "wall_seconds": 5.568159989999913,
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/mnt/e/Blender Foundation/Blender 5.2/blender.exe",
+        "--background",
+        "--factory-startup",
+        "--threads",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\experiments\\office48-sam3d-ab\\a_blender.py",
+        "--",
+        "--run",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\outputs\\office48-sam3d-ab\\a-run-001",
+        "--stage",
+        "alignment",
+        "--object",
+        "cabinet"
+      ],
+      "wall_seconds": 23.957856752000225,
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/mnt/e/Blender Foundation/Blender 5.2/blender.exe",
+        "--background",
+        "--factory-startup",
+        "--threads",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\experiments\\office48-sam3d-ab\\a_blender.py",
+        "--",
+        "--run",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\outputs\\office48-sam3d-ab\\a-run-001",
+        "--stage",
+        "inspection",
+        "--object",
+        "chair"
+      ],
+      "wall_seconds": 3.8674782870002673,
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/mnt/e/Blender Foundation/Blender 5.2/blender.exe",
+        "--background",
+        "--factory-startup",
+        "--threads",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\experiments\\office48-sam3d-ab\\a_blender.py",
+        "--",
+        "--run",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\outputs\\office48-sam3d-ab\\a-run-001",
+        "--stage",
+        "alignment",
+        "--object",
+        "chair"
+      ],
+      "wall_seconds": 21.235485090999646,
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/mnt/e/Blender Foundation/Blender 5.2/blender.exe",
+        "--background",
+        "--factory-startup",
+        "--threads",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\experiments\\office48-sam3d-ab\\a_blender.py",
+        "--",
+        "--run",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\outputs\\office48-sam3d-ab\\a-run-001",
+        "--stage",
+        "evaluation",
+        "--object",
+        "cabinet"
+      ],
+      "wall_seconds": 33.519028398000955,
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/mnt/e/Blender Foundation/Blender 5.2/blender.exe",
+        "--background",
+        "--factory-startup",
+        "--threads",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\experiments\\office48-sam3d-ab\\a_blender.py",
+        "--",
+        "--run",
+        "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\outputs\\office48-sam3d-ab\\a-run-001",
+        "--stage",
+        "evaluation",
+        "--object",
+        "chair"
+      ],
+      "wall_seconds": 33.801662907999344,
+      "returncode": 0
+    }
+  ],
+  "limitation": "Stage times overlap. Original A authoring time is unavailable; these are not end-to-end A/B costs."
+}

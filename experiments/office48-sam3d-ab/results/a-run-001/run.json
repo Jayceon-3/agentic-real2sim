@@ -1,0 +1,20 @@
+{
+  "condition": "A",
+  "assets": "fixed original authored geometry",
+  "lock": "outputs/office48-sam3d-ab/frozen-v1/lock.json",
+  "lock_sha256": "3ddca3bfe840d75e1c01369fe19ac9b5ad139feacd134df3a4f84268d01aa36f",
+  "device": "CUDA",
+  "samples": 32,
+  "planned_runs": 1,
+  "source_code_sha256": {
+    "a.py": "dc5888b7dde4b74c7e395cd60cd7a07236a33d6e6db9cf7374c2fca7c5222c43",
+    "a_common.py": "f77ec989390f794da3a2abd07899ee65e68dd5e8146e3a1c204b91a42866d233",
+    "a_align.py": "adae5106decb774e157c50af6434241af56b47614464f834d5b81417d20094bd",
+    "a_blender.py": "c5d7b5fcc58de79e6ba758400802c53620fef1df9a248cfaa9c85a36a9bd7863",
+    "scene.py": "10e40027a733570b0aebb9cee7e3c420d865aad0db239ac095c35ad7b8a6af98",
+    "run.py": "7a27033807c7b2997fd280d353871bd7693833d280b5fb3b1e0903ffdb0fc306",
+    "reproduction/agent-run-001/raster.cpp": "551e3427ade260ced32f26ef6c80fc05a6ed3d2d6ab70fd3f603f771279ad9db"
+  },
+  "placement_config_sha256": "c11e6e2623bbb93afc11ac355d91a464980d3675e63abe66e55edb4bbd6b2567",
+  "evaluation_policy": "Fixed views, not strictly unseen; no evaluation feedback for placement"
+}

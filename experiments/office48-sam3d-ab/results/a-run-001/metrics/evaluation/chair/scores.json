@@ -1,0 +1,29 @@
+{
+  "object": "chair",
+  "role": "evaluation",
+  "label": "A-run-1",
+  "scene_sha256": "a1b1bb2b8b5a25aa8fc3733d218feaff272d7de0184f5b013d26b568b0629b98",
+  "render_sha256": "8d0947b113954e6b3415c52d32f27dccbc192afa1da1f91afb2a00a2b7dce45a",
+  "lock_sha256": "3ddca3bfe840d75e1c01369fe19ac9b5ad139feacd134df3a4f84268d01aa36f",
+  "mean_iou": 0.685508348376498,
+  "views": [
+    {
+      "frame": 30,
+      "intersection": 12475,
+      "union": 17253,
+      "iou": 0.723062655770011
+    },
+    {
+      "frame": 195,
+      "intersection": 24136,
+      "union": 38616,
+      "iou": 0.6250258960016574
+    },
+    {
+      "frame": 240,
+      "intersection": 53222,
+      "union": 75126,
+      "iou": 0.7084364933578255
+    }
+  ]
+}

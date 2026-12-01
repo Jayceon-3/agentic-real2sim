@@ -221,6 +221,7 @@ def main():
     parser.add_argument("--scene", type=Path)
     parser.add_argument("--role", choices=["alignment", "evaluation"], default="evaluation")
     parser.add_argument("--label", help="B-seed-42/43/44 or A-run-1/2/3")
+    parser.add_argument("--a-run", type=Path, help="Frozen A run directory, required for A evaluation")
     parser.add_argument("--samples", type=int, default=32)
     parser.add_argument("--device", choices=["CPU", "CUDA"], default="CPU")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
@@ -253,6 +254,16 @@ def main():
                     or args.label != f"B-seed-{lineage['seed']}"
                     or imported["output"]["sha256"] != digest(args.scene)):
                 raise ValueError("B evaluation requires an unchanged final import for this object, seed and lock")
+        if args.role == "evaluation" and args.label.startswith("A-"):
+            if args.a_run is None:
+                parser.error("A evaluation requires --a-run with a frozen two-target selection")
+            from a_common import validate_freeze
+            config, bound_lock, _, frozen = validate_freeze(args.a_run.resolve())
+            record = next(r for r in frozen["candidates"] if r["object"] == obj["id"])
+            if (digest(bound_lock) != digest(args.lock) or args.label != "A-run-1"
+                    or digest(args.scene) != record["scene_sha256"]
+                    or args.samples != 32 or args.device != config["device"]):
+                raise ValueError("A render differs from the frozen candidate or render policy")
         render(args, lock, obj)
 
 

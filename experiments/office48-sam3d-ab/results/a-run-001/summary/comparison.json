@@ -1,0 +1,45 @@
+{
+  "objects": [
+    {
+      "object": "cabinet",
+      "A": {
+        "object": "cabinet",
+        "method": "A",
+        "scored_runs": 1,
+        "planned_runs": 1,
+        "mean_iou": 0.2571975618134496,
+        "sample_std_iou": null
+      },
+      "B": {
+        "object": "cabinet",
+        "method": "B",
+        "scored_runs": 3,
+        "planned_runs": 3,
+        "mean_iou": 0.2586280861359606,
+        "sample_std_iou": 0.004557322616837734
+      },
+      "delta_B_minus_A": 0.0014305243225110065
+    },
+    {
+      "object": "chair",
+      "A": {
+        "object": "chair",
+        "method": "A",
+        "scored_runs": 1,
+        "planned_runs": 1,
+        "mean_iou": 0.685508348376498,
+        "sample_std_iou": null
+      },
+      "B": {
+        "object": "chair",
+        "method": "B",
+        "scored_runs": 3,
+        "planned_runs": 3,
+        "mean_iou": 0.8668701635889503,
+        "sample_std_iou": 0.010135408691110005
+      },
+      "delta_B_minus_A": 0.18136181521245232
+    }
+  ],
+  "scope": "One fixed A asset per target versus SAM asset seeds; no independent agent-run or significance claim."
+}

@@ -1,0 +1,77 @@
+{
+  "policy": "Selected evidence copied byte-for-byte; summary.json is explicitly derived, not an overwritten historical record",
+  "artifacts": [
+    {
+      "path": "per_view_metrics.csv",
+      "source_artifact": "evaluation/per_view_metrics.csv",
+      "sha256": "cd8abf8cbcc404aa83ad7c72d0681b3ea8bbdefb214969a3c260cd9d8c1da8df",
+      "bytes": 1517
+    },
+    {
+      "path": "sensitivity_results.csv",
+      "source_artifact": "sensitivity/experiment_results.csv",
+      "sha256": "e2a37fa49bb7df93134317a64f2f34113d4d344bda3aa4346a9fd66f2abaa3b9",
+      "bytes": 21929
+    },
+    {
+      "path": "development_thresholds.csv",
+      "source_artifact": "failure_analysis/threshold_candidates.csv",
+      "sha256": "fb63efd3a7d682d4e4e7158188d581e4e82c2f254b4cf9eafe2432e9c47c30a8",
+      "bytes": 43718
+    },
+    {
+      "path": "metric_profiles.csv",
+      "source_artifact": "failure_analysis/metric_profiles.csv",
+      "sha256": "12e9bf2b42d4996ed4e148219a59b20aa01fff77c66804d5917072e84b3f3c09",
+      "bytes": 24205
+    },
+    {
+      "path": "feedback.json",
+      "source_artifact": "failure_analysis/feedback.json",
+      "sha256": "1a5ab6f3a54ca4f2359dff9cbf5d67717dc9974d32cb9bd221bf695beeb21487",
+      "bytes": 125871
+    },
+    {
+      "path": "figures/comparison_000000.png",
+      "source_artifact": "evaluation/comparison_000000.png",
+      "sha256": "cd2ea50b6fda0e09d39e0c37e562409790e366635ba017742762d3e7c655b938",
+      "bytes": 530577
+    },
+    {
+      "path": "figures/comparison_000193.png",
+      "source_artifact": "evaluation/comparison_000193.png",
+      "sha256": "fdc6db8fb66625c5361e90fb908c013f608caa95cdf356acc48db92e20fb7b94",
+      "bytes": 652362
+    },
+    {
+      "path": "figures/scale_vs_iou.png",
+      "source_artifact": "sensitivity/scale_vs_iou.png",
+      "sha256": "0603504186f8b8a9b4e73ef0b4153d3ff07bfbc662209ec949ad0b8f4cfebb0d",
+      "bytes": 195913
+    },
+    {
+      "path": "figures/translation_vs_iou.png",
+      "source_artifact": "sensitivity/translation_vs_iou.png",
+      "sha256": "28074b4fe7ba44fa66469c98380aa03e45c05d459600aa0e6c736dfbf8737805",
+      "bytes": 184218
+    },
+    {
+      "path": "figures/rotation_vs_iou.png",
+      "source_artifact": "sensitivity/rotation_vs_iou.png",
+      "sha256": "c1ebd584f70f654c38b0a6db315dd3003c16a38b7c5753ea985cb770d4ee8db7",
+      "bytes": 182309
+    },
+    {
+      "path": "figures/development_thresholds.png",
+      "source_artifact": "failure_analysis/threshold_tradeoffs.png",
+      "sha256": "cd6f2be360ea134bd258e75fc2ba83c02f228428f6091109955a8953be674420",
+      "bytes": 150580
+    },
+    {
+      "path": "figures/feature_overlap.png",
+      "source_artifact": "failure_analysis/feature_overlap.png",
+      "sha256": "278d579c32d3958924367be44616f60f9f2a91c60d3300c1fbcbb235c6e1f025",
+      "bytes": 80853
+    }
+  ]
+}

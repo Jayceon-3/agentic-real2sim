@@ -1,0 +1,65 @@
+{
+  "scope": "Unmodified historical source-annotation/template/packet preparation scripts; raw input data not included.",
+  "files": [
+    {
+      "archive": "annotations.py",
+      "source": "outputs/sam3d-structure-complexity/preparation-001/source/annotations.py",
+      "sha256": "31fbc4477994ce2ae5beb9aca38be8a84ff78c0d4520c21804735a1a9c5274a2"
+    },
+    {
+      "archive": "build_lamp_masks.py",
+      "source": "outputs/sam3d-structure-complexity/preparation-001/source/build_lamp_masks.py",
+      "sha256": "d3aa6ba9646b603d463bf75089e794b05c8ca47a93115d042d5db87a7ed445d8"
+    },
+    {
+      "archive": "build_manifest.py",
+      "source": "outputs/sam3d-structure-complexity/preparation-001/source/build_manifest.py",
+      "sha256": "39bf9875ad5e098b2fb8705e54291e9b7195a51914a40b1bcfac8ccf23b6f015"
+    },
+    {
+      "archive": "build_packets.py",
+      "source": "outputs/sam3d-structure-complexity/preparation-001/source/build_packets.py",
+      "sha256": "0d665e428f8f98eed4bbd06c1d54312805b13278f2b8c6a13756b1eddeaa94cd"
+    },
+    {
+      "archive": "build_source_masks.py",
+      "source": "outputs/sam3d-structure-complexity/preparation-001/source/build_source_masks.py",
+      "sha256": "f94fb5b7b336acf279e5dbda3a3cc88b787285c3ed2e13ad35626834f3e8e2e3"
+    },
+    {
+      "archive": "desk_annotations.py",
+      "source": "outputs/sam3d-structure-complexity/preparation-001/source/desk_annotations.py",
+      "sha256": "a56e197b6961793072080542b3a7d8395a278c12c922662e427d439812d8c741"
+    },
+    {
+      "archive": "frame-selection.json",
+      "source": "outputs/sam3d-structure-complexity/preparation-001/source/frame-selection.json",
+      "sha256": "e9cecf3ea4d00b9ef2a65f39d2e632457fcac196c1b5e352d5c2e5eed80098d0"
+    },
+    {
+      "archive": "lamp_annotations.py",
+      "source": "outputs/sam3d-structure-complexity/preparation-001/source/lamp_annotations.py",
+      "sha256": "9424aefdf5ba3a869d2375173b90410825728395b577b47870c052fdefef3785"
+    },
+    {
+      "archive": "prepare_common_snapshot.py",
+      "source": "outputs/sam3d-structure-complexity/preparation-001/source/prepare_common_snapshot.py",
+      "sha256": "bee5ad883ddfa017c4e43e6c5df8787f846d4497106dd5be5a94c9add22319c6"
+    },
+    {
+      "archive": "source-rois.json",
+      "source": "outputs/sam3d-structure-complexity/preparation-001/source/source-rois.json",
+      "sha256": "6a2883c70a46fe68c15c98f9c2095d366ba012c0f98cd151cad67f0faf764abc"
+    },
+    {
+      "archive": "templates.py",
+      "source": "outputs/sam3d-structure-complexity/preparation-001/source/templates.py",
+      "sha256": "7d303c72c2a3e05bce589f252e066a6daa12d5c3c4c3ea6c17aae84bf74c967a"
+    },
+    {
+      "archive": "validate_and_report.py",
+      "source": "outputs/sam3d-structure-complexity/preparation-001/source/validate_and_report.py",
+      "sha256": "08c7353ddd080aa004d45ee1e6140bc7f5764cdac4a45d301aa729f18c4f0153"
+    }
+  ]
+}

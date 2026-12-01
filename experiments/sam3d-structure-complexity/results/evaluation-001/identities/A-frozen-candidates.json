@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "condition": "A",
+  "seed": null,
+  "frozen_at": "2026-11-30T02:53:22.698723+00:00",
+  "source_freeze_sha256": "f2b4f75503edf67ac9b5a05a932d60417f6061931a494dd0fb5b646d9a33a771",
+  "candidates": [
+    {
+      "case": "desk",
+      "scene": "scenes/desk/scene.blend",
+      "scene_sha256": "0fb96b157cf1183e5f3f968801953df4f58886f67160f98ae51d7c044b733e6c",
+      "placement_sha256": "8848c2e70ea7778548510829e43de530a4e4da7c61dc572300a036aee95f5409",
+      "raw_glb_sha256": "39bc2e90edfcbea15c2f93dc530a1a852e991312a5c3db74393cebe7f797ed00",
+      "native_asset_sha256": "5b306e4a58a32ff8fe0a777cf861c39691b65c25f9ddf9979a7d9bfb073e1285"
+    },
+    {
+      "case": "operator-chair",
+      "scene": "scenes/operator-chair/scene.blend",
+      "scene_sha256": "8b400cb5131eeb73e227382a4b70252ab460214aa03068d0afa3bc873f37cbfa",
+      "placement_sha256": "ccaad68d89c76d37fce38c902b7c27d980b8bedcfca48f0ebcddabf4312b77db",
+      "raw_glb_sha256": "eb1e92862da43d6501f2d8a16352a9f11de4dbfda8ac5a0e4bdd97ed8ee11add",
+      "native_asset_sha256": "f3f9370700fe017ff26fbfc8504580047a3a99640d413cec4cc028012996d321"
+    },
+    {
+      "case": "chandelier",
+      "scene": "scenes/chandelier/scene.blend",
+      "scene_sha256": "73442e7f5a9842eec68f22d5be09572c20723199531780689c210af356e93209",
+      "placement_sha256": "09d48bd4786821318ecd4c27ee80680f2e1968165a5635cf7689c4e8b41ee725",
+      "raw_glb_sha256": "d75104fec273491a541e0d6a2c4d543ed17117fcd3f89c71d23e453b15936a16",
+      "native_asset_sha256": "113d5cf0d6129061b4ecd14a1d03dfdc493e9e1eeb19d109f4c0bd9c4a4b8ba8"
+    }
+  ],
+  "visual_review_sha256": "d1f2c03398773b19d0c983cfff1708ef9f175a6fe50b10418761367f359a8c65",
+  "summary_sha256": "673cad8903d28abb25167140186833a9a1a496c02f19c47afac00e9528fa32cf",
+  "scope": "Freeze after alignment review and before future evaluation; known defects retained.",
+  "native_asset_freeze_sha256": "7b18d9645d8974dff4b4ae884f43bc9e3d0af949c66b365b43332a26555f5bb1",
+  "paired_B_freeze_sha256": "6a2910e1fce2f70eeff6cf2d3b8db872bd9f42038860679045e554f87d2ece3b",
+  "policy_equivalence_audit_sha256": "1a5ff12126cd110499fc4ea80cafe976dd065af9197178e66dc8f1efb1ce5a11"
+}

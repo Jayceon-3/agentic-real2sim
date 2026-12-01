@@ -1,0 +1,124 @@
+{
+  "condition": "A",
+  "lock_sha256": "3ddca3bfe840d75e1c01369fe19ac9b5ad139feacd134df3a4f84268d01aa36f",
+  "frozen_at": "2026-11-29T16:58:45.123464+00:00",
+  "candidates": [
+    {
+      "object": "cabinet",
+      "evidence": [
+        {
+          "path": "review/cabinet/plan.png",
+          "sha256": "7a3a27060e077dd42dc13e91c089e97e9423b2359172cfd065cd477cc14db935"
+        },
+        {
+          "path": "review/cabinet/front.png",
+          "sha256": "e9ee04bca8ada39521d1acc4a74822e663930e2f565b98bfc84337ad99b48f43"
+        },
+        {
+          "path": "review/cabinet/side.png",
+          "sha256": "a8f6c0b071490d08d56c0b7a1c7b981c93ba52fad55866b2160a6c31ff983b2a"
+        },
+        {
+          "path": "renders/alignment/cabinet/source-000240-rgb.png",
+          "sha256": "362ae6488c4e60aae908c9222c5d43083b9564c7a623cbcb85ed2b65a9d9a704"
+        },
+        {
+          "path": "renders/alignment/cabinet/source-000270-rgb.png",
+          "sha256": "92644ac45798a10657d2b9137285e01224626abebcea513002ad0261c12f2941"
+        },
+        {
+          "path": "review/alignment-cabinet.jpg",
+          "sha256": "645cab5503678d3e0d014ea8a231855c7306eda3268c39251a5fb532e4977caa"
+        },
+        {
+          "path": "scenes/cabinet/target_placement_summary.json",
+          "sha256": "c4f8cb5a0112d715971a5df253a9e904ac4074ee824a4909a704f0ceb8713707"
+        }
+      ],
+      "static_diagnostics": {
+        "summary": {
+          "status": "no_issues_detected",
+          "counts": {
+            "error": 0,
+            "warning": 0,
+            "unverified": 0
+          },
+          "objects": 37,
+          "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+          "accepted": false
+        },
+        "target": "furniture/cabinet",
+        "target_issues": [],
+        "scene_sha256": "c6b8caf5355408f71733edc2fd54d1b1fbcc299bb780f622a5201df10eaafbec",
+        "scope": "Static diagnostics only; unresolved issues require recorded review."
+      },
+      "scene": "scenes/cabinet/scene.blend",
+      "scene_sha256": "c6b8caf5355408f71733edc2fd54d1b1fbcc299bb780f622a5201df10eaafbec",
+      "placement": "placements/cabinet.json",
+      "placement_sha256": "c2fb05f5eb467954473a98f04dfb0c0d03728de6c248011f1c5782a47a93ffeb",
+      "build_report": "scenes/cabinet/build.json",
+      "build_report_sha256": "da40e87891b94e9173b290a023c2b8f57f3e3306617f86acebc3f2634f1ab3d1",
+      "review": "review/review.json",
+      "review_sha256": "da21615df4f56b9cf1ba78185101817d79a0c1937a35c11068d5244deeeafb29"
+    },
+    {
+      "object": "chair",
+      "evidence": [
+        {
+          "path": "review/chair/plan.png",
+          "sha256": "07229e7771d9fa4ab514975d7b46c0e1566b4cd778ea2090c019c8cb29c37c54"
+        },
+        {
+          "path": "review/chair/front.png",
+          "sha256": "0b50e6d3abc998cd9cf925d17b7ad9d0f111e6f9c3dce2b6ac13cbabffd1beea"
+        },
+        {
+          "path": "review/chair/side.png",
+          "sha256": "82e8dba47c8b51c5fac0904a691810fdb8cc71630dd8a0b767b1ce319c17f663"
+        },
+        {
+          "path": "renders/alignment/chair/source-000000-rgb.png",
+          "sha256": "bcadd1f9fee865696faaf53dd5a65ec4730053b36cea97910996b6b2769a9026"
+        },
+        {
+          "path": "renders/alignment/chair/source-000270-rgb.png",
+          "sha256": "7e094cdc8203c51520700df614a491e85d417050f080aa9362670fba916938f0"
+        },
+        {
+          "path": "review/alignment-chair.jpg",
+          "sha256": "5a5cc1e9f1da9ca61f5a78724276f5b3e932cbf7ba267612d7604694478eb1aa"
+        },
+        {
+          "path": "scenes/chair/target_placement_summary.json",
+          "sha256": "d659f9b0b54f63a48154a6b9ebf22e18c55022322447243e7547b8d910ddf294"
+        }
+      ],
+      "static_diagnostics": {
+        "summary": {
+          "status": "no_issues_detected",
+          "counts": {
+            "error": 0,
+            "warning": 0,
+            "unverified": 0
+          },
+          "objects": 37,
+          "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+          "accepted": false
+        },
+        "target": "furniture/chair-guest-1",
+        "target_issues": [],
+        "scene_sha256": "a1b1bb2b8b5a25aa8fc3733d218feaff272d7de0184f5b013d26b568b0629b98",
+        "scope": "Static diagnostics only; unresolved issues require recorded review."
+      },
+      "scene": "scenes/chair/scene.blend",
+      "scene_sha256": "a1b1bb2b8b5a25aa8fc3733d218feaff272d7de0184f5b013d26b568b0629b98",
+      "placement": "placements/chair.json",
+      "placement_sha256": "8b5df414abd6b7d1849d5be718ef4428a47851bce142c3043856f07ffb302e71",
+      "build_report": "scenes/chair/build.json",
+      "build_report_sha256": "bba61f60a26723448070b4c532a64076b2cc76c5412f09a1be99e621708f9f10",
+      "review": "review/review.json",
+      "review_sha256": "da21615df4f56b9cf1ba78185101817d79a0c1937a35c11068d5244deeeafb29"
+    }
+  ],
+  "evaluation_feedback_used_for_alignment": false
+}

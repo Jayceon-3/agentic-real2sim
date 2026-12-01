@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "phase": "shared_pre_asset_inputs",
+  "frozen_at": "2026-11-29T22:33:48.758691+00:00",
+  "files": {
+    "desk/camera.npz": "3848ea776ff5a61d5fedf50d5f6a7829e27e8519efcd4f80a6fdcf6220f8666c",
+    "desk/common-room.blend": "cfdbe80411eff595d6d304168fa68472a1ed0eb23f81c569a0cd986bbc8c38a5",
+    "desk/source-review.json": "7609124891342fc0c7cd9a665c3542399318b3c61d9238bce930362983310626",
+    "desk/template-report.json": "16f5e1dcfff1702707acc8e8ada96c4890f6f8d412293497b976be65002dcc30",
+    "desk/inputs/00-image.png": "03784d2ac2de358b37761a17c07b16c128c8a8204607263333ce78d8d262a1fc",
+    "desk/inputs/00-mask.png": "4a649039586fbe4725dae659d2cf20128e809822c227eccd2d2f66ecad9432cb",
+    "desk/inputs/01-image.png": "ac7565e1a2aa7a3e59689337c0c5dc6a7fc0e735b1bac4437f5eb3c57e173c81",
+    "desk/inputs/01-mask.png": "db52954db58a722f99f9a6a02f47c7b4dec801f70c9bc5d0028f9defcdd2e9fd",
+    "desk/inputs/02-image.png": "b7cf779cf892bc4fb91e31b7b4e1e1df5e4c09d8100d627bed4b154936693867",
+    "desk/inputs/02-mask.png": "ac9273e51e5b090dd2ed9b3327f37823e2576b958c4b620cde57f2d4dd9cc99a",
+    "desk/inputs/03-image.png": "a59ce6e74bc04a89b635b9004fe97ec03e73e5a124be711016921800e144b3c2",
+    "desk/inputs/03-mask.png": "c83c1bdc63acaba392f935fc17d4f7224e54e12b76f0981f3c261f392d15dd1b",
+    "desk/inputs/04-image.png": "db88ff66ee53188e3602e1265f15ac84b18df652c94384749bf3f6cb84f8247a",
+    "desk/inputs/04-mask.png": "7722b3e82d46c727a91f31922edea033d1f8d97f3d49488342425d2da5f3ae37",
+    "desk/inputs/05-image.png": "2c7aa9c797ff41b9f35b711a4092ed3e089c738a41960b03715f64982c84df81",
+    "desk/inputs/05-mask.png": "fe8ba42a456aad0b4271640a297365cc12390ff6221831ae9eb4696bdea62323",
+    "operator-chair/camera.npz": "3848ea776ff5a61d5fedf50d5f6a7829e27e8519efcd4f80a6fdcf6220f8666c",
+    "operator-chair/common-room.blend": "78787d2062645ad6485d6d985d6851b4a8017f079a1c5fc1042458d65eec5a96",
+    "operator-chair/source-review.json": "841c610bac113697d1de2fa0145c449c104e7afda9f5b38cd6c309eb9c87bc04",
+    "operator-chair/template-report.json": "38f3c5f0636facd3a8c8d911437c3fc816af94e8d2f2722ca8d66b4f27bb549b",
+    "operator-chair/inputs/00-image.png": "03784d2ac2de358b37761a17c07b16c128c8a8204607263333ce78d8d262a1fc",
+    "operator-chair/inputs/00-mask.png": "2121b95f5ddadec59fbe822518742353473f2fe44fe424c0b423ee5f0318d99e",
+    "operator-chair/inputs/01-image.png": "cd688699431ce09121f2b611add05a5314dae5385c300272008435ee6af8dad3",
+    "operator-chair/inputs/01-mask.png": "9f1c254ccaabc91754a401501fe16e8676921b1857c20239da8d4d8a49b0e03a",
+    "operator-chair/inputs/01-ignore.png": "8f624bef6ff890b0720987cad10332f17ce725215da2383ec420b5a101657652",
+    "operator-chair/inputs/02-image.png": "b7cf779cf892bc4fb91e31b7b4e1e1df5e4c09d8100d627bed4b154936693867",
+    "operator-chair/inputs/02-mask.png": "726fb9f8cf74cf180f8dc0012b1a13ef4045bb5de9a69ed58082aaa6dc060609",
+    "operator-chair/inputs/03-image.png": "ac7565e1a2aa7a3e59689337c0c5dc6a7fc0e735b1bac4437f5eb3c57e173c81",
+    "operator-chair/inputs/03-mask.png": "33b8f91b50e700e9539983b19f7c9699acd962b7d52aaa4834d218b29d98df7e",
+    "operator-chair/inputs/03-ignore.png": "13f4cd3b8f46ae2f595cdd230584fc3ae23147a105d81a97cdf376d3e2bf901f",
+    "operator-chair/inputs/04-image.png": "db88ff66ee53188e3602e1265f15ac84b18df652c94384749bf3f6cb84f8247a",
+    "operator-chair/inputs/04-mask.png": "d723c11bae560258ada99f5edc5e78e6c7748a80049a4f41d00cd719815e6eba",
+    "operator-chair/inputs/05-image.png": "2c7aa9c797ff41b9f35b711a4092ed3e089c738a41960b03715f64982c84df81",
+    "operator-chair/inputs/05-mask.png": "255713e182d25d6e7a5d14e3b5ca08039d074686ade6a86e893425d54317db68",
+    "chandelier/camera.npz": "3848ea776ff5a61d5fedf50d5f6a7829e27e8519efcd4f80a6fdcf6220f8666c",
+    "chandelier/common-room.blend": "1a3cf2748e666eab42f4d9149b3a1d29dc348481528aecb3176f5d30cb7e80d3",
+    "chandelier/source-review.json": "01e5118ed89fa325dd5635a0be304cec5e9fb1d27ff48a5467d60a8e7d197858",
+    "chandelier/template-report.json": "2d565dcefe0f5e0dc162fdcf7bb07a1af84d6e0e10347a5f18b10d1d0e456a4a",
+    "chandelier/inputs/00-image.png": "c7be2d567cd2e3a9a59248c7c96ec80c5ab8bef3a43b9bea568fa43022b6ca7b",
+    "chandelier/inputs/00-mask.png": "1ae60b2256845b294ca2734081ba810b0022bebec57aaef9c491b46cc880c648",
+    "chandelier/inputs/01-image.png": "ac7565e1a2aa7a3e59689337c0c5dc6a7fc0e735b1bac4437f5eb3c57e173c81",
+    "chandelier/inputs/01-mask.png": "7d0a12bf9e5d54c781407d54ec553c84a13800b9062737b1f011ed11b0d23716",
+    "chandelier/inputs/02-image.png": "b240808247f138b46d911998beb8d79eebf5a47f2439bfc4d32af3fd05c4de93",
+    "chandelier/inputs/02-mask.png": "63915f99a9544f2e582d08dc37adef344f8febcc9ca2ef7082565780f032733c",
+    "chandelier/inputs/03-image.png": "cd688699431ce09121f2b611add05a5314dae5385c300272008435ee6af8dad3",
+    "chandelier/inputs/03-mask.png": "434bfac0010a62ea76c9eda4f5f6c2c679a8127fc7f47f02e80a9f2e5f3bbdec",
+    "chandelier/inputs/04-image.png": "8135c4aac7ee5c5e24ee5dc33d0c8d4a118b40e50e61409387ef0ae2e16ae182",
+    "chandelier/inputs/04-mask.png": "a43f3ecd16383ba221d4752ca3f3a71acbfe8d9a9fb82093f8f43ad0ab5b8896",
+    "chandelier/inputs/05-image.png": "9e0cbe034eee68cbb5f3477474515dc566ca540026a12401dd76c02c15dbaf42",
+    "chandelier/inputs/05-mask.png": "415e0a89ac5abde9456bf7c49373d2107bfaccd917fbcff5013d8c86c5a4016d",
+    "source-manifest.json": "5aea2810f4b0f92e0a858c53dd10c3d69e7e53fb1717bc142d4af5531a3f7d10"
+  },
+  "cases": [
+    {
+      "id": "desk",
+      "target_id": "furniture/desk",
+      "identity_review": "The dark trestle desk in Office48, excluding all loose tabletop objects, guest/operator chairs and the separate floor cabinet.",
+      "frame_count": 303,
+      "image_size": [
+        1280,
+        720
+      ],
+      "candidate_group": "unassigned_borderline",
+      "group_status": "not_enrolled_binary_H1",
+      "complexity_review": {
+        "scores": [
+          1,
+          1,
+          1
+        ],
+        "total": 3,
+        "rationale": "Mostly planar top but clearly curved cutout trestles plus assembly and openings; score 3 is borderline under the frozen draft rubric. Do not call it low to fill a quota.",
+        "texture": "Low-pattern surfaces; emission caveat for chandelier"
+      },
+      "support_policy": {
+        "kind": "floor_or_rug_contact",
+        "whole_object_only": true
+      },
+      "limitations": [
+        "Ornamental trestle cutouts make the original low-complexity proposal borderline.",
+        "Several views are clipped by the image border; guest chairs obscure the underside.",
+        "Source-only desk masks exclude props and reuse reviewed foreground-chair source masks where available; no projected baseline mask is used."
+      ],
+      "resources": {
+        "video": {
+          "path": "data/local/office48/source.mp4",
+          "sha256": "993af1f9c6a58d9df39a0d95309e4ed5fec489cce3d25a5d8c7b503827d0a724"
+        },
+        "camera": {
+          "path": "outputs/office48-baseline-001/inputs/camera-v001/camera.npz",
+          "sha256": "3848ea776ff5a61d5fedf50d5f6a7829e27e8519efcd4f80a6fdcf6220f8666c"
+        },
+        "template": {
+          "path": "outputs/sam3d-structure-complexity/preparation-001/templates/desk/common-room.blend",
+          "sha256": "cfdbe80411eff595d6d304168fa68472a1ed0eb23f81c569a0cd986bbc8c38a5"
+        },
+        "source_scene": {
+          "path": "outputs/office48-baseline-001/blender/furnished-v006/room.blend",
+          "sha256": "0e4972419b0374b7f07e57be64f0a670f0f05f36f9e5f8e62f1e1b395210bf47"
+        }
+      },
+      "camera": "desk/camera.npz",
+      "template": "desk/common-room.blend",
+      "review_report": "desk/source-review.json",
+      "shared_priors": {
+        "source": "Historical common-scene target bounds; shared layout prior, not measured geometry truth",
+        "world_bbox_min": [
+          -1.4000000655651093,
+          1.9800000190734863,
+          0.013999998569488525
+        ],
+        "world_bbox_max": [
+          -0.7400000393390656,
+          3.4800000190734863,
+          0.7439999803900719
+        ],
+        "world_bbox_center": [
+          -1.0700000524520874,
+          2.7300000190734863,
+          0.3789999894797802
+        ],
+        "world_bbox_dimensions": [
+          0.6600000262260437,
+          1.5,
+          0.7299999818205833
+        ],
+        "root_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -1.0700000524520874
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.7300000190734863
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.014000000432133675
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "support_id": null,
+        "front_contract": null
+      },
+      "evaluation_view_span_degrees": 63.949295313338794,
+      "template_report": "desk/template-report.json",
+      "views": [
+        {
+          "frame": 225,
+          "role": "generation",
+          "reviewed": true,
+          "image": "desk/inputs/00-image.png",
+          "mask": "desk/inputs/00-mask.png"
+        },
+        {
+          "frame": 45,
+          "role": "alignment",
+          "reviewed": true,
+          "image": "desk/inputs/01-image.png",
+          "mask": "desk/inputs/01-mask.png"
+        },
+        {
+          "frame": 270,
+          "role": "alignment",
+          "reviewed": true,
+          "image": "desk/inputs/02-image.png",
+          "mask": "desk/inputs/02-mask.png"
+        },
+        {
+          "frame": 15,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "desk/inputs/03-image.png",
+          "mask": "desk/inputs/03-mask.png"
+        },
+        {
+          "frame": 240,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "desk/inputs/04-image.png",
+          "mask": "desk/inputs/04-mask.png"
+        },
+        {
+          "frame": 302,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "desk/inputs/05-image.png",
+          "mask": "desk/inputs/05-mask.png"
+        }
+      ]
+    },
+    {
+      "id": "operator-chair",
+      "target_id": "furniture/chair-operator",
+      "identity_review": "The dark swivel/operator chair behind the desk, distinct from both light upholstered guest chairs.",
+      "frame_count": 303,
+      "image_size": [
+        1280,
+        720
+      ],
+      "candidate_group": "high",
+      "group_status": "source_review_high_with_occlusion_limit",
+      "complexity_review": {
+        "scores": [
+          1,
+          2,
+          1
+        ],
+        "total": 4,
+        "rationale": "Curved back, central seat/base connection and branching caster structure visible below the desk; the complete base is not observed in every frame. Structural label has moderate confidence.",
+        "texture": "Low-pattern surfaces; emission caveat for chandelier"
+      },
+      "support_policy": {
+        "kind": "floor_or_rug_contact",
+        "front_direction": [
+          1,
+          0,
+          0
+        ],
+        "whole_object_only": true
+      },
+      "limitations": [
+        "Desk hides substantial seat/base structure; early views mainly constrain the back silhouette.",
+        "Two early views exclude an explicitly source-ambiguous bottom region using frozen ignore masks, identically for A/B.",
+        "Source blur, shadows and dark overlapping parts create annotation uncertainty; source annotations are not a measured physical silhouette."
+      ],
+      "resources": {
+        "video": {
+          "path": "data/local/office48/source.mp4",
+          "sha256": "993af1f9c6a58d9df39a0d95309e4ed5fec489cce3d25a5d8c7b503827d0a724"
+        },
+        "camera": {
+          "path": "outputs/office48-baseline-001/inputs/camera-v001/camera.npz",
+          "sha256": "3848ea776ff5a61d5fedf50d5f6a7829e27e8519efcd4f80a6fdcf6220f8666c"
+        },
+        "template": {
+          "path": "outputs/sam3d-structure-complexity/preparation-001/templates/operator-chair/common-room.blend",
+          "sha256": "78787d2062645ad6485d6d985d6851b4a8017f079a1c5fc1042458d65eec5a96"
+        },
+        "source_scene": {
+          "path": "outputs/office48-baseline-001/blender/furnished-v006/room.blend",
+          "sha256": "0e4972419b0374b7f07e57be64f0a670f0f05f36f9e5f8e62f1e1b395210bf47"
+        }
+      },
+      "camera": "operator-chair/camera.npz",
+      "template": "operator-chair/common-room.blend",
+      "review_report": "operator-chair/source-review.json",
+      "shared_priors": {
+        "source": "Historical common-scene target bounds; shared layout prior, not measured geometry truth",
+        "world_bbox_min": [
+          -2.0707169473171234,
+          2.6850000968673613,
+          0.017999999225139618
+        ],
+        "world_bbox_max": [
+          -1.4357252791523938,
+          3.2370000444352622,
+          0.9900000095367432
+        ],
+        "world_bbox_center": [
+          -1.7532211132347586,
+          2.9610000706513118,
+          0.5040000043809414
+        ],
+        "world_bbox_dimensions": [
+          0.6349916681647296,
+          0.5519999475679009,
+          0.9720000103116035
+        ],
+        "root_matrix": [
+          [
+            1.9470718370939721e-07,
+            -1.0,
+            0.0,
+            -1.7200000286102295
+          ],
+          [
+            1.0,
+            1.9470718370939721e-07,
+            0.0,
+            2.940000057220459
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "support_id": null,
+        "front_contract": null
+      },
+      "evaluation_view_span_degrees": 47.03895867143363,
+      "template_report": "operator-chair/template-report.json",
+      "views": [
+        {
+          "frame": 225,
+          "role": "generation",
+          "reviewed": true,
+          "image": "operator-chair/inputs/00-image.png",
+          "mask": "operator-chair/inputs/00-mask.png"
+        },
+        {
+          "frame": 30,
+          "role": "alignment",
+          "reviewed": true,
+          "image": "operator-chair/inputs/01-image.png",
+          "mask": "operator-chair/inputs/01-mask.png",
+          "ignore": "operator-chair/inputs/01-ignore.png",
+          "ignore_reason": "Dark, blurred interleaving of operator base and desk at the lower image edge cannot be assigned confidently from source. Frozen before A/B creation; never a model-error exclusion."
+        },
+        {
+          "frame": 270,
+          "role": "alignment",
+          "reviewed": true,
+          "image": "operator-chair/inputs/02-image.png",
+          "mask": "operator-chair/inputs/02-mask.png"
+        },
+        {
+          "frame": 45,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "operator-chair/inputs/03-image.png",
+          "mask": "operator-chair/inputs/03-mask.png",
+          "ignore": "operator-chair/inputs/03-ignore.png",
+          "ignore_reason": "Dark, blurred interleaving of operator base and desk at the lower image edge cannot be assigned confidently from source. Frozen before A/B creation; never a model-error exclusion."
+        },
+        {
+          "frame": 240,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "operator-chair/inputs/04-image.png",
+          "mask": "operator-chair/inputs/04-mask.png"
+        },
+        {
+          "frame": 302,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "operator-chair/inputs/05-image.png",
+          "mask": "operator-chair/inputs/05-mask.png"
+        }
+      ]
+    },
+    {
+      "id": "chandelier",
+      "target_id": "lighting/chandelier",
+      "identity_review": "The suspended ring chandelier above the desk, including visible ceiling mount/chain, suspension rods, ring, holders and emitting bulb cores; excluding beams and glow halo.",
+      "frame_count": 303,
+      "image_size": [
+        1280,
+        720
+      ],
+      "candidate_group": "high",
+      "group_status": "source_review_high",
+      "complexity_review": {
+        "scores": [
+          1,
+          2,
+          2
+        ],
+        "total": 5,
+        "rationale": "Ring curvature plus multiple connected holders/emitters and slender suspended structures; unlike furniture it is ceiling supported.",
+        "texture": "Low-pattern surfaces; emission caveat for chandelier"
+      },
+      "support_policy": {
+        "kind": "fixed_ceiling_attachment",
+        "floor_snap_allowed": false,
+        "front_direction": null,
+        "whole_object_only": true
+      },
+      "limitations": [
+        "Evaluation azimuth/view-direction span is only about 12 degrees; no broad multiview or hidden-surface claim.",
+        "Chain/canopy is clipped in some evaluation views.",
+        "Thin dark structures and emissive bulb edges are manually source-traced approximations; emitting cores are included, surrounding glow is excluded.",
+        "Source-light appearance is not standardized by these masks; geometry and photometry must remain distinct."
+      ],
+      "resources": {
+        "video": {
+          "path": "data/local/office48/source.mp4",
+          "sha256": "993af1f9c6a58d9df39a0d95309e4ed5fec489cce3d25a5d8c7b503827d0a724"
+        },
+        "camera": {
+          "path": "outputs/office48-baseline-001/inputs/camera-v001/camera.npz",
+          "sha256": "3848ea776ff5a61d5fedf50d5f6a7829e27e8519efcd4f80a6fdcf6220f8666c"
+        },
+        "template": {
+          "path": "outputs/sam3d-structure-complexity/preparation-001/templates/chandelier/common-room.blend",
+          "sha256": "1a3cf2748e666eab42f4d9149b3a1d29dc348481528aecb3176f5d30cb7e80d3"
+        },
+        "source_scene": {
+          "path": "outputs/office48-baseline-001/blender/furnished-v006/room.blend",
+          "sha256": "0e4972419b0374b7f07e57be64f0a670f0f05f36f9e5f8e62f1e1b395210bf47"
+        }
+      },
+      "camera": "chandelier/camera.npz",
+      "template": "chandelier/common-room.blend",
+      "review_report": "chandelier/source-review.json",
+      "shared_priors": {
+        "source": "Historical common-scene target bounds; shared layout prior, not measured geometry truth",
+        "world_bbox_min": [
+          -0.8130000159144402,
+          2.2780000045895576,
+          2.4285873789340258
+        ],
+        "world_bbox_max": [
+          -0.037000011652708054,
+          3.053999774158001,
+          3.96999990940094
+        ],
+        "world_bbox_center": [
+          -0.4250000137835741,
+          2.6659998893737793,
+          3.199293644167483
+        ],
+        "world_bbox_dimensions": [
+          0.7760000042617321,
+          0.7759997695684433,
+          1.5414125304669142
+        ],
+        "root_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "support_id": "architecture/ridge-beam",
+        "front_contract": null
+      },
+      "evaluation_view_span_degrees": 12.234066653477251,
+      "template_report": "chandelier/template-report.json",
+      "views": [
+        {
+          "frame": 78,
+          "role": "generation",
+          "reviewed": true,
+          "image": "chandelier/inputs/00-image.png",
+          "mask": "chandelier/inputs/00-mask.png"
+        },
+        {
+          "frame": 45,
+          "role": "alignment",
+          "reviewed": true,
+          "image": "chandelier/inputs/01-image.png",
+          "mask": "chandelier/inputs/01-mask.png"
+        },
+        {
+          "frame": 120,
+          "role": "alignment",
+          "reviewed": true,
+          "image": "chandelier/inputs/02-image.png",
+          "mask": "chandelier/inputs/02-mask.png"
+        },
+        {
+          "frame": 30,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "chandelier/inputs/03-image.png",
+          "mask": "chandelier/inputs/03-mask.png"
+        },
+        {
+          "frame": 90,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "chandelier/inputs/04-image.png",
+          "mask": "chandelier/inputs/04-mask.png"
+        },
+        {
+          "frame": 146,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "chandelier/inputs/05-image.png",
+          "mask": "chandelier/inputs/05-mask.png"
+        }
+      ]
+    }
+  ],
+  "pending_cases": [
+    {
+      "id": "monitor",
+      "status": "deferred_missing_resources",
+      "reason": "User confirmed source clip, matching room and camera trajectory are unavailable. Historical RGB indices1410/1440 alone do not support this experiment. No replacement was selected."
+    }
+  ],
+  "fork": "A procedural target authoring or B SAM 3D generation; neither has been run",
+  "measurement_limits": "Source annotations/identity review are not model accuracy; structural grouping is separately reported."
+}

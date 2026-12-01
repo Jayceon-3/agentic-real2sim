@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "condition": "A",
+  "route": "fresh_procedural_Blender_RoomKit",
+  "status": "standalone_assets_reviewed",
+  "infrastructure_clock_started_at": "2026-11-30T02:31:46.048398+00:00",
+  "cases": [
+    "desk",
+    "operator-chair",
+    "chandelier"
+  ],
+  "source_freeze_sha256": "f2b4f75503edf67ac9b5a05a932d60417f6061931a494dd0fb5b646d9a33a771",
+  "per_target_cap_seconds": 1200,
+  "asset_attempts_per_target": 1,
+  "texture_factor": false,
+  "input_policy": "Generation RGB/mask and shared numeric priors only; no room is opened and no B asset/placement or historical target code is read for authoring.",
+  "process_isolation": "One new background Blender process and fresh scene per object; same parent authoring agent.",
+  "contamination_limit": "The current parent conversation has already inspected B outputs and alignment views. This is not a blinded or independent-agent baseline. Restrict current authoring reads to generation packets and report this limitation.",
+  "agent": {
+    "model_identifier": "Not exposed by this runtime",
+    "reasoning_configuration": "Inherited current session; exact value not exposed",
+    "tokens": null,
+    "api_latency_seconds": null,
+    "independent_authoring_sessions": false
+  },
+  "timing_limit": "First instruction reading/setup before this timing receipt is uninstrumented. Record measured shared scaffolding separately and per-object dispatch-to-final-freeze wall time; do not claim complete end-to-end H3 timing.",
+  "downstream_scope": "Stop at standalone editable asset.blend and static object.glb, review and native-asset freeze. No room import, alignment or evaluation.",
+  "input_hashes": {
+    "inputs/desk/shared-priors.json": "933f67c6be3472c8fef0686696a2cd5a1341f9b422594ea28194f961eb6fe56e",
+    "inputs/desk/rgb.png": "03784d2ac2de358b37761a17c07b16c128c8a8204607263333ce78d8d262a1fc",
+    "inputs/desk/input-metadata.json": "c9bb1f0463f6e071fd69415993a24a8fc37d0159f9d7152eff59474aabef6907",
+    "inputs/desk/mask.png": "4a649039586fbe4725dae659d2cf20128e809822c227eccd2d2f66ecad9432cb",
+    "inputs/desk/authoring-task.json": "07c74d1ef8404fa22c83435f377d3d552bf52095caa36bacb325ef92fb1e3019",
+    "inputs/chandelier/shared-priors.json": "29bc4f806f105764959bc79f92476bea75ea70ec0be49dd110f14123e6b1bc56",
+    "inputs/chandelier/rgb.png": "c7be2d567cd2e3a9a59248c7c96ec80c5ab8bef3a43b9bea568fa43022b6ca7b",
+    "inputs/chandelier/input-metadata.json": "dc1d7b3d0fc697855853c9ec83a74cf62b79e5f9cf481261baea5a1f5a907860",
+    "inputs/chandelier/mask.png": "1ae60b2256845b294ca2734081ba810b0022bebec57aaef9c491b46cc880c648",
+    "inputs/chandelier/authoring-task.json": "a409de8d50f0d054c42f99e694c92112009a3a3803d3393e0220b188d025e461",
+    "inputs/operator-chair/shared-priors.json": "2bd235ef056c44a91790d57e8253725f09c5796ee08f86ab8f27b61d66b86b9f",
+    "inputs/operator-chair/rgb.png": "03784d2ac2de358b37761a17c07b16c128c8a8204607263333ce78d8d262a1fc",
+    "inputs/operator-chair/input-metadata.json": "e93a5f26dab73a980cfb61910533aeec6a6a0ef72edbe1d13822e10acec3b978",
+    "inputs/operator-chair/mask.png": "2121b95f5ddadec59fbe822518742353473f2fe44fe424c0b423ee5f0318d99e",
+    "inputs/operator-chair/authoring-task.json": "e7035be2fddf2d4c51c1e268bcdeede53665c032b20abb56c1f68c0b2bb0f45a"
+  },
+  "infrastructure_finished_at": "2026-11-30T02:33:23.316680+00:00",
+  "shared_infrastructure_seconds": 97.268282,
+  "completed_asset_count": 3,
+  "shared_closeout_started_at": "2026-11-30T02:41:03.319631+00:00",
+  "scope_boundary": "All assets remain standalone. No source/common room opened, no scene-space alignment, no evaluation performed."
+}

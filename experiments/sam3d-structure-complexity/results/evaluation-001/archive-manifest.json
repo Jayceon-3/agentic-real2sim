@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "scope": "Compact reporting archive; copied evidence is byte-identical to original ignored run files. Not a complete runtime artifact bundle.",
+  "files": [
+    {
+      "archive": "metrics/comparison.csv",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/metrics/comparison.csv",
+      "sha256": "6b7f3aedc1d5e8e6b78e9afe0814557a63bc6faa0512969de1d5c1a27d866440"
+    },
+    {
+      "archive": "metrics/diagnostics.json",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/metrics/diagnostics.json",
+      "sha256": "7b56685c62303a41eab88d6716fd3f2d6de0161711b10d72187e5cfe9f8c7e1e"
+    },
+    {
+      "archive": "metrics/per-asset.csv",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/metrics/per-asset.csv",
+      "sha256": "019d10072bfd189e5cef9e03b28875b1846387f3d1fe2520501842539a687c30"
+    },
+    {
+      "archive": "metrics/per-view.csv",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/metrics/per-view.csv",
+      "sha256": "f017870742145ad44d497ae82558268e5c61d703b90a55baac0dea2c50cf2b6d"
+    },
+    {
+      "archive": "metrics/quality-eligibility.json",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/metrics/quality-eligibility.json",
+      "sha256": "fbeb27e0272d5f3f9b7719c6cee16702a77e7cd5f7253613fb086402be869d94"
+    },
+    {
+      "archive": "metrics/scores.json",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/metrics/scores.json",
+      "sha256": "f58c52678b394f3521954728c616a325490e55266dd223ce04c4af19b55863ca"
+    },
+    {
+      "archive": "figures/comparison.pdf",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/figures/comparison.pdf",
+      "sha256": "f8a4af2118866c025e97b44a7c69819d5d52c966cf5c724792e657bd7279452b"
+    },
+    {
+      "archive": "figures/comparison.png",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/figures/comparison.png",
+      "sha256": "2840d1a9e3d86dd6f04343a4ffdecf871dc2939d5cb7837293068d103a8b2e0a"
+    },
+    {
+      "archive": "figures/comparison.svg",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/figures/comparison.svg",
+      "sha256": "ee2697bec6204ec8bbff70e326a833dcf8268fa729e076e8cf960b2b3f8b5254"
+    },
+    {
+      "archive": "evaluation-inputs-freeze.json",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/evaluation-inputs-freeze.json",
+      "sha256": "113db259b995140affa9e3cbae4796ba3ee55d92598a01fcbc3aac29526c2dc1"
+    },
+    {
+      "archive": "results-freeze.json",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/results-freeze.json",
+      "sha256": "083ccb76af6ac978e968f52dca992ed96e43c56230621a5cf0e56ea3e6050ab1"
+    },
+    {
+      "archive": "completion.json",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/completion.json",
+      "sha256": "ad66db3f843179d0c49b7804e2e90f02a0d9692486ea2f166b8150603b8d3980"
+    },
+    {
+      "archive": "visual-review.json",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/visual-review.json",
+      "sha256": "5db9cc3a51df6c94f29f937edc9e6ba20f3c4c6c3817844aa540c3591f35291e"
+    },
+    {
+      "archive": "render-batch.json",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/render-batch.json",
+      "sha256": "4405401666f653037837917b47a1b83fd73f5bd46b1873f0705b7a5245a595a4"
+    },
+    {
+      "archive": "OPERATION_LOG.md",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/OPERATION_LOG.md",
+      "sha256": "66c28e3a877bc6b6362c57f110a69f2416c275b602b4ff432a840e7dad7e03d9"
+    },
+    {
+      "archive": "identities/A-frozen-candidates.json",
+      "source": "outputs/sam3d-structure-complexity/A-alignment-001/frozen-candidates.json",
+      "sha256": "038b803db17642a068e99535f1b3699d46ee6196505b395472fea330cfc792c5"
+    },
+    {
+      "archive": "static-checks/A/desk.json",
+      "source": "outputs/sam3d-structure-complexity/A-alignment-001/scenes/desk/target-placement.json",
+      "sha256": "5c1d4aed69e9156fc58480137148740eab5fb76afa999f4494fc93766bf65dbf"
+    },
+    {
+      "archive": "static-checks/A/operator-chair.json",
+      "source": "outputs/sam3d-structure-complexity/A-alignment-001/scenes/operator-chair/target-placement.json",
+      "sha256": "ea117efc240466ac4c67c7a88f2f7ed4d307912703937168728707de663306a0"
+    },
+    {
+      "archive": "static-checks/A/chandelier.json",
+      "source": "outputs/sam3d-structure-complexity/A-alignment-001/scenes/chandelier/target-placement.json",
+      "sha256": "5f9218fc9485b456e35fdefa055faa45d1134d768e5335b5704b5822aba8f085"
+    },
+    {
+      "archive": "identities/B-frozen-candidates.json",
+      "source": "outputs/sam3d-structure-complexity/B-alignment-001/frozen-candidates.json",
+      "sha256": "6a2910e1fce2f70eeff6cf2d3b8db872bd9f42038860679045e554f87d2ece3b"
+    },
+    {
+      "archive": "static-checks/B/desk.json",
+      "source": "outputs/sam3d-structure-complexity/B-alignment-001/scenes/desk/target-placement.json",
+      "sha256": "3ea3554e5dfd87d471f62cf21678f9801ab35faa72a4e963fa53daa993defc6f"
+    },
+    {
+      "archive": "static-checks/B/operator-chair.json",
+      "source": "outputs/sam3d-structure-complexity/B-alignment-001/scenes/operator-chair/target-placement.json",
+      "sha256": "3d01982ce75af6106ab475fb17242a963ac08e062c587ccb20a428a754adb7d7"
+    },
+    {
+      "archive": "static-checks/B/chandelier.json",
+      "source": "outputs/sam3d-structure-complexity/B-alignment-001/scenes/chandelier/target-placement.json",
+      "sha256": "71c954b4ea6031c0988e8c543587a112618e4714628db5b1a6b95fb4d02b9bee"
+    },
+    {
+      "archive": "identities/policy-equivalence-audit.json",
+      "source": "outputs/sam3d-structure-complexity/A-alignment-001/policy-equivalence-audit.json",
+      "sha256": "1a5ff12126cd110499fc4ea80cafe976dd065af9197178e66dc8f1efb1ce5a11"
+    },
+    {
+      "archive": "identities/A-native-assets-freeze.json",
+      "source": "outputs/sam3d-structure-complexity/A-assets-001/native-assets-freeze.json",
+      "sha256": "7b18d9645d8974dff4b4ae884f43bc9e3d0af949c66b365b43332a26555f5bb1"
+    },
+    {
+      "archive": "identities/shared-input-lock.json",
+      "source": "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/lock.json",
+      "sha256": "f2b4f75503edf67ac9b5a05a932d60417f6061931a494dd0fb5b646d9a33a771"
+    },
+    {
+      "archive": "study-protocol-before-results.md",
+      "source": "outputs/sam3d-structure-complexity/evaluation-001/source/study-protocol-before-results.md",
+      "sha256": "97638179fad74063d7ea21f87d9ebd1fb1c49675608a84212e5df8c8d0e18a86"
+    },
+    {
+      "archive": "generation/B-batch.json",
+      "source": "outputs/sam3d-structure-complexity/B-generation-001/batch.json",
+      "sha256": "8d358f3a1702becfa9db2bd6e5406229f91aad6bd9a054c3aa2243e0ab68e68f"
+    },
+    {
+      "archive": "generation/A-authoring-run.json",
+      "source": "outputs/sam3d-structure-complexity/A-assets-001/run.json",
+      "sha256": "df87f5924ed2967ddb906d2a4652e9cbf453d9df2fdd1f24aa9d2a0496c58cf1"
+    }
+  ]
+}

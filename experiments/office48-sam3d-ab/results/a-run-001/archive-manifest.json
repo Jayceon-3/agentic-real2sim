@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "scope": "Compact reporting archive; copied evidence is byte-identical to original ignored run files. Not a complete runtime artifact bundle.",
+  "files": [
+    {
+      "archive": "summary/summary.csv",
+      "source": "outputs/office48-sam3d-ab/a-run-001/summary/summary.csv",
+      "sha256": "80228bbe4b121e33783c3c536889832ff7419845dfc2e1eb0907631eb64871c0"
+    },
+    {
+      "archive": "summary/summary.json",
+      "source": "outputs/office48-sam3d-ab/a-run-001/summary/summary.json",
+      "sha256": "172f552d7ecdd780b7e45b82170408caf1f3d17656505e5b0d32c9787d82a5cf"
+    },
+    {
+      "archive": "summary/paired-views.csv",
+      "source": "outputs/office48-sam3d-ab/a-run-001/summary/paired-views.csv",
+      "sha256": "bab2713662a3bdd462c06d1fc37d8d13c6ac1cd2d346a3dcd875b0c63758c975"
+    },
+    {
+      "archive": "summary/comparison.json",
+      "source": "outputs/office48-sam3d-ab/a-run-001/summary/comparison.json",
+      "sha256": "bf76ee5bca1c805bc1bdbea09ed0c2ea39b976fd704abd83c098c1031c33e4a0"
+    },
+    {
+      "archive": "completion.json",
+      "source": "outputs/office48-sam3d-ab/a-run-001/completion.json",
+      "sha256": "45d6351de94f73384fa2acd511206536f49f4c58a7ea6956f7d57453f5d53f7a"
+    },
+    {
+      "archive": "frozen-candidates.json",
+      "source": "outputs/office48-sam3d-ab/a-run-001/frozen-candidates.json",
+      "sha256": "789841d5078bea75f027e9d072cbcda0d67d087f02c957a4b7d4a16f8c5b86f9"
+    },
+    {
+      "archive": "policy-equivalence-audit.json",
+      "source": "outputs/office48-sam3d-ab/a-run-001/policy-equivalence-audit.json",
+      "sha256": "fa98d2d26e774b338ec7dcc4daf2169ed91130ab8378ce93ca74dbc1083e2eb5"
+    },
+    {
+      "archive": "B-input-audit.json",
+      "source": "outputs/office48-sam3d-ab/a-run-001/B-input-audit.json",
+      "sha256": "b22b58437b36050ccfbdb6fbc41829c457592d314f0b7ddce8ac0255cdbe3807"
+    },
+    {
+      "archive": "timing-summary.json",
+      "source": "outputs/office48-sam3d-ab/a-run-001/timing-summary.json",
+      "sha256": "94bd12d03641291cbabfafd1d2c7289d6a12e6b313186e10dec71399a5d115c0"
+    },
+    {
+      "archive": "run.json",
+      "source": "outputs/office48-sam3d-ab/a-run-001/run.json",
+      "sha256": "470fecdf02bd08bc1bfbbbf0c3b0e3dd96756d551df5f17d15a187f1ed255a3e"
+    },
+    {
+      "archive": "OPERATION_LOG.md",
+      "source": "outputs/office48-sam3d-ab/a-run-001/OPERATION_LOG.md",
+      "sha256": "52e331a23932215d89d83459ffaadfc2dfd7cc1d1f3936c7b6ba4b3ce5c2c823"
+    },
+    {
+      "archive": "placements/cabinet.json",
+      "source": "outputs/office48-sam3d-ab/a-run-001/placements/cabinet.json",
+      "sha256": "c2fb05f5eb467954473a98f04dfb0c0d03728de6c248011f1c5782a47a93ffeb"
+    },
+    {
+      "archive": "metrics/evaluation/cabinet/scores.json",
+      "source": "outputs/office48-sam3d-ab/a-run-001/metrics/evaluation/cabinet/scores.json",
+      "sha256": "3b7fefc30e580b9526fa49a60df5bfb0522ed9d651031dc0db7e9b704b94d764"
+    },
+    {
+      "archive": "scenes/cabinet/target_placement_summary.json",
+      "source": "outputs/office48-sam3d-ab/a-run-001/scenes/cabinet/target_placement_summary.json",
+      "sha256": "c4f8cb5a0112d715971a5df253a9e904ac4074ee824a4909a704f0ceb8713707"
+    },
+    {
+      "archive": "placements/chair.json",
+      "source": "outputs/office48-sam3d-ab/a-run-001/placements/chair.json",
+      "sha256": "8b5df414abd6b7d1849d5be718ef4428a47851bce142c3043856f07ffb302e71"
+    },
+    {
+      "archive": "metrics/evaluation/chair/scores.json",
+      "source": "outputs/office48-sam3d-ab/a-run-001/metrics/evaluation/chair/scores.json",
+      "sha256": "820e6080df0e887ddbb370a88bc4b0f09d70e8dcf82b0c70d774cfb4079ac3fc"
+    },
+    {
+      "archive": "scenes/chair/target_placement_summary.json",
+      "source": "outputs/office48-sam3d-ab/a-run-001/scenes/chair/target_placement_summary.json",
+      "sha256": "d659f9b0b54f63a48154a6b9ebf22e18c55022322447243e7547b8d910ddf294"
+    }
+  ]
+}

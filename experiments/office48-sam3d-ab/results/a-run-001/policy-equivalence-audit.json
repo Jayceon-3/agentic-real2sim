@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "checks": {
+    "transform_AST_identical": true,
+    "evaluate_AST_identical": true,
+    "differential_evolution_call_AST_identical": true,
+    "minimize_call_AST_identical": true,
+    "renderer_AST_identical_to_B_snapshot": true
+  },
+  "scope": "Numerical transform/loss/search calls and actual rendering function match B; geometry extraction/coordinate normalization differ by condition."
+}

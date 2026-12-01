@@ -1,0 +1,64 @@
+{
+  "target_id": "furniture/desk",
+  "summary": {
+    "status": "needs_attention",
+    "counts": {
+      "error": 2,
+      "warning": 0,
+      "unverified": 1
+    },
+    "objects": 37,
+    "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+    "accepted": false
+  },
+  "target_issues": [
+    {
+      "severity": "error",
+      "code": "penetration",
+      "objects": [
+        "decor/folio-0",
+        "furniture/desk"
+      ],
+      "message": "Interior geometry sample is 0.0120 m inside the other object.",
+      "next_action": "Inspect this pair in the report and source views; correct the offending complete root or geometry and rerun.",
+      "evidence": {
+        "sampled_interior_depth_m": 0.011970162391662598,
+        "witness_m": [
+          -1.260000005364418,
+          2.1999999582767487,
+          0.7449999870732427
+        ]
+      }
+    },
+    {
+      "severity": "error",
+      "code": "penetration",
+      "objects": [
+        "decor/folio-1",
+        "furniture/desk"
+      ],
+      "message": "Interior geometry sample is 0.0120 m inside the other object.",
+      "next_action": "Inspect this pair in the report and source views; correct the offending complete root or geometry and rerun.",
+      "evidence": {
+        "sampled_interior_depth_m": 0.011970162391662598,
+        "witness_m": [
+          -1.2799999862909317,
+          2.9249999821186066,
+          0.7449999870732427
+        ]
+      }
+    },
+    {
+      "severity": "unverified",
+      "code": "facing",
+      "objects": [
+        "furniture/desk"
+      ],
+      "message": "Frame known; no scene facing intent declared",
+      "next_action": "Use the existing facing contract and source-view evidence; rerun after correcting the complete root.",
+      "evidence": {}
+    }
+  ],
+  "scene_sha256": "0fb96b157cf1183e5f3f968801953df4f58886f67160f98ae51d7c044b733e6c",
+  "scope": "Static placement diagnostics; no dynamics or quality acceptance."
+}
