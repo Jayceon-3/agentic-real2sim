@@ -9,10 +9,19 @@ verifier feedback ──> policy.plan ──> apply_repair (Blender) ──> new
         └──────────────────── verify again ──────────────────────────┘
 ```
 
-The loop currently runs with a **mock verifier** that compares object boxes with
-the clean scene. It knows the answer, so its results show that the loop works,
-not how well repair works on real data. Connecting the Task 2 silhouette
-verifier is the open step; see [Status](#status).
+Two verifiers can drive the loop:
+
+- **mock**: compares object boxes with the clean scene. It knows the answer, so
+  it only shows that the loop works.
+- **silhouette**: the [Task 2 geometric verifier](../geometric_verifier/README.md).
+  It renders the object's visible mask from the source cameras and scores it
+  against reference masks. The loop sees 2D measurements only and has to infer
+  the correction. Task 2 currently supports one object, `desk_front_1` in
+  EXP-002 v6, in source frames 0 and 193.
+
+In both cases the errors are injected into a clean scene and the reference
+comes from that scene, so these are controlled experiments, not evidence about
+real reconstructions; see [Limitations](#limitations).
 
 These tools are separate from the pinned AHa-3D baseline. They do not change
 `third_party/aha-3d`, its `AGENTS.md` or its skills, and the agent does not call
@@ -27,6 +36,8 @@ them.
 | [apply_repair.py](apply_repair.py) | Apply actions to a `.blend`, write a new candidate and a log | Blender |
 | [scene_boxes.py](scene_boxes.py) | Export each object's box, size and support | Blender |
 | [mock_verifier.py](mock_verifier.py) | Boxes versus ground-truth boxes to feedback | Python |
+| [silhouette_verifier.py](silhouette_verifier.py) | Task 2 renderer and `score_masks` to feedback | Python + Blender, numpy, Pillow |
+| [diagnose_metrics.py](diagnose_metrics.py) | Task 2 metrics to scale/position diagnoses | Python |
 | [loop.py](loop.py) | The verify, repair, re-verify loop over an abstract backend | Python |
 | [run_loop.py](run_loop.py) | Command line: inject errors, run the loop through Blender | Python + Blender |
 | [examples/feedback_mock.json](examples/feedback_mock.json) | A valid feedback document | |
@@ -57,13 +68,47 @@ prints one line per affected object (score before and after, verifications,
 outcome) and writes everything to the new `--out` directory, including
 `loop_log.json`. `run_loop.py --help` lists the directory layout.
 
-`--mode` sets how much the mock verifier reveals about a failing object:
+`--mode` sets how much of the diagnosis reaches the policy:
 
 | Mode | Feedback | Policy response |
 | --- | --- | --- |
-| `sized` | Error type and the correction that fixes it | Apply it, within limits |
+| `sized` | Error type and a correction size | Apply it, within limits |
 | `typed` | Error type only | Probe in small steps |
 | `score-only` | Score only | Nothing; the no-usable-feedback reference |
+
+The mock verifier's sizes are exact. The silhouette verifier's are estimates
+(next section).
+
+### With the Task 2 silhouette verifier
+
+```bash
+export BLENDER_BIN=/path/to/blender
+export GEOMETRIC_VERIFIER_BASELINE_ROOT=/path/to/EXP-002-baseline-tum-office-auto/worktree_outputs
+
+echo '{"actions": [{"object_id": "desk_front_1", "type": "scale", "applied": [1.08, 1.08, 1.08]}]}' > /tmp/inject.json
+
+python3 scripts/repair/run_loop.py --verifier silhouette --inject /tmp/inject.json \
+    --out outputs/task5/silhouette-demo
+```
+
+`--source` defaults to the archived `whitebox_v6.blend`. The reference masks are
+rendered from that clean scene, so the unedited scene scores 1.0; the pass score
+is mean IoU 0.90, Task 2's development-only cutoff. One verification (box
+export, two rendered views, scoring) takes about four seconds on a laptop CPU.
+The injection must target `desk_front_1`: it is the only object scored.
+
+Task 2 reports measurements and attributes no cause.
+[diagnose_metrics.py](diagnose_metrics.py) adds the diagnosis:
+
+- **Scale** if, in every view, the rendered/reference area ratio is on the same
+  side of 1 by more than 5% and the bounding box grew (or shrank) in both width
+  and height. The size estimate is the mean of sqrt(area ratio), since projected
+  area goes with the square of length. For an injected ±8% this was within 2%.
+- **Position** otherwise, without a size. A shift also changes the area ratio
+  (occlusion) and the centroid, so neither alone separates the two.
+- The other kind is listed second, so the policy can fall through to it.
+
+`silhouette_verifier.py` can also be run on its own; see its `--help`.
 
 Single steps can be run by hand:
 
@@ -96,8 +141,11 @@ One document per verified candidate; one record per object:
 
 ## Repair rules
 
-Per round and object, the most confident actionable diagnosis is used (scale
-wins ties), so a score change maps to one action.
+Per round and object, one correction is applied, so a score change maps to one
+action. Diagnoses are tried from the most confident down (scale wins ties):
+when one has nothing left to try, the next is used. A probe that has made
+progress is continued until it runs out of steps, even if the verifier then
+ranks another diagnosis higher.
 
 - **With a size:** apply it, clamped. If the score does not improve, undo it
   and probe that kind of correction from then on.
@@ -135,11 +183,23 @@ BLENDER_BIN=/path/to/blender python3 -m unittest discover -s scripts/repair/test
 
 The second command also runs the Blender-side suites (`tests/blender_*.py`) and
 end-to-end runs of `run_loop.py` on a synthetic scene, in about ten seconds.
+With `GEOMETRIC_VERIFIER_BASELINE_ROOT` set as well, the silhouette verifier is
+tested on the archived EXP-002 scene (about twenty seconds more).
 
 ## Limitations
 
 - The mock verifier needs the clean scene and reports exact corrections, which
   no image-based verifier can. Treat its numbers as a functional check.
+- Silhouette runs use masks rendered from the clean scene as the reference, so
+  the target is known to be reachable and free of annotation noise. Against
+  independent manual masks the unedited desk scores 0.757 (Task 2 record), and
+  no acceptance threshold is defined there. Repair against real source masks
+  has not been run: those masks are not in the repository.
+- Both available views guide the repair. There is no held-out evaluation view.
+- The scale/position rules were set from one object in two views and are not
+  validated elsewhere. Rotation is not diagnosed.
+- A pass at mean IoU 0.90 still leaves a residual error: in the controlled runs
+  up to about 2% in size or 2.5 cm in position.
 - Only scale and translation are repaired. Rotation, shape and missing objects
   are not.
 - "Rests on" detects top surfaces only: not a chair seat, a shelf board or a
@@ -157,12 +217,13 @@ end-to-end runs of `run_loop.py` on a synthetic scene, in about ten seconds.
 
 ## Status
 
-Done: feedback format, policy, Blender apply step, mock verifier, automatic loop.
+Done: feedback format, policy, Blender apply step, mock verifier, automatic
+loop, Task 2 silhouette verifier adapter with diagnosis rules, controlled
+silhouette runs on `desk_front_1`.
 
 Open:
 
-- An adapter from the Task 2 verifier's outputs (accept/reject, IoU, precision,
-  recall, area ratio, centroid displacement) to this feedback format, deriving
-  diagnoses from those metrics.
-- Running the loop with that verifier on shared assets, with held-out
-  evaluation views, and reporting quality, latency and verifier calls.
+- Repair against independent source masks (needs the Task 2 manual masks and a
+  decision on what counts as acceptable there).
+- Held-out evaluation views, more objects, and a size estimate for position
+  errors (back-projecting the centroid displacement with the source cameras).
