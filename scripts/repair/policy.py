@@ -4,7 +4,10 @@ Pure Python, no Blender. The Blender side only applies the returned actions.
 Per object and iteration, at most one correction is applied, so a score change
 can be attributed to a single action. Diagnoses are tried from the most
 confident down: when one has nothing left to try (its probe ran out of steps,
-or its budget is spent), the next one is used.
+or its budget is spent), the next one is used. A probe that has made progress
+(some step of it was kept) is continued until it runs out of steps, even if
+the verifier now ranks another diagnosis higher: the ranking of a nearly
+repaired object is unreliable.
 
 A diagnosis with a correction size (factor / delta_m) is applied directly. One
 without a size, or whose suggested size did not help, is probed: take a small
@@ -202,6 +205,8 @@ def plan(feedback, states=None, limits=Limits()):
             continue
         candidates, reason = _candidates(obj, limits)
         state = states.get(oid, ObjectState())
+        active = {p.kind for p in state.probes if p.prefer is not None and not p.exhausted}
+        candidates.sort(key=lambda d: KIND[d["type"]] not in active)  # stable: keeps ranking
         for diag in candidates:
             kind = KIND[diag["type"]]
             suggestion = diag.get(SIZE_FIELD[kind])

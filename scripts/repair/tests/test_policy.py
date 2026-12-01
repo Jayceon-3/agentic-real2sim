@@ -254,6 +254,25 @@ class ProbeTest(PolicyCase):
         _, s = self.step(fb, s, improved=True)
         self.assertEqual(self.only_action(fb, s)["type"], "translate")
 
+    def test_active_probe_is_finished_before_switching_kind(self):
+        scale_first = one([scale(conf=0.8), move(conf=0.6)])
+        position_first = one([move(conf=0.7), scale(conf=0.5)])
+        _, s = self.step(scale_first, ObjectState(), improved=False)   # grow fails
+        _, s = self.step(scale_first, s, improved=True)                # shrink helps
+        a = self.only_action(position_first, s)                        # ranking flipped
+        self.assertEqual((a["type"], a["probe"]["direction"]), ("scale", 1))
+        _, s = self.step(position_first, s, improved=False)            # overshoot: step halves
+        a = self.only_action(position_first, s)
+        self.assertEqual(a["type"], "scale")
+        self.assertVec(a["applied"], [0.975] * 3)
+        while not s.probe_for("scale").exhausted:                      # then it runs out
+            _, s = self.step(position_first, s, improved=False)
+        self.assertEqual(self.only_action(position_first, s)["type"], "translate")
+
+    def test_active_probe_does_not_revive_an_absent_diagnosis(self):
+        _, s = self.step(one([scale()]), ObjectState(), improved=True)
+        self.assertEqual(self.only_action(one([move()]), s)["type"], "translate")
+
     def test_falls_through_when_the_budget_of_one_kind_is_spent(self):
         fb = one([scale([1.1] * 3, conf=0.8), move([0.01, 0, 0], conf=0.6)])
         a = self.only_action(fb, ObjectState(scale=(1.25,) * 3))
