@@ -1,12 +1,13 @@
-"""Run the repair loop on a Blender scene with injected errors.
+"""Run the repair loop on a Blender scene, optionally after injecting errors.
 
     python3 scripts/repair/run_loop.py --source CLEAN.blend --inject inject.json \\
         --mode sized --out NEW_DIR
 
 The clean scene is the reference. `inject.json` is a plan in apply_repair's
 format that corrupts it (for example scales one object by 1.08); the loop then
-tries to repair the corrupted copy. Needs Blender: pass --blender, set
-BLENDER_BIN, or have `blender` on PATH. Blender runs in the background on the CPU.
+tries to repair the corrupted copy. Without --inject the loop repairs the
+scene as given. Needs Blender: pass --blender, set BLENDER_BIN, or have
+`blender` on PATH. Blender runs in the background on the CPU.
 
 --verifier selects who judges a candidate:
 
@@ -25,7 +26,7 @@ NEW_DIR must not exist. It receives:
     source/room.blend        copy of the clean scene
     truth.json               its boxes (mock verifier)
     reference/               its rendered masks (silhouette verifier)
-    candidate-000/           the corrupted scene and the injection log
+    candidate-000/           the corrupted scene and the injection log (--inject)
     trial-NNN/               all corrections planned in round NNN
     candidate-NNN/           only the kept ones, written when some were dropped
     verify-*/                boxes.json and feedback.json of each verification,
@@ -125,7 +126,7 @@ def default_source():
 
 def run(source, inject, out, mode="sized", blender=None, pass_iou=None,
         limits=policy.Limits(), rule=policy.StopRule(), verifier="mock"):
-    """Inject, repair and log one run. Returns the log dictionary."""
+    """Inject (if a plan is given), repair and log one run. Returns the log dictionary."""
     if verifier not in VERIFIERS:
         raise ValueError(f"verifier must be one of {VERIFIERS}")
     source = Path(source or default_source()).resolve()
@@ -133,7 +134,7 @@ def run(source, inject, out, mode="sized", blender=None, pass_iou=None,
     if out.exists():
         raise SystemExit(f"run_loop: output already exists: {out}")
     pass_iou = DEFAULT_PASS_IOU[verifier] if pass_iou is None else pass_iou
-    plan = json.loads(Path(inject).read_text())
+    plan = json.loads(Path(inject).read_text()) if inject else None
     blender = find_blender(blender)
     started = time.perf_counter()
     (out / "source").mkdir(parents=True)
@@ -142,12 +143,12 @@ def run(source, inject, out, mode="sized", blender=None, pass_iou=None,
     backend = BlenderBackend(blender, out, verifier=None)
     judge = mock_judge if verifier == "mock" else silhouette_judge
     backend.verifier, verifier_name = judge(backend, mode, pass_iou)
-    corrupted = backend.apply("source/room.blend", plan, "candidate-000")
-    log = loop.run_loop(backend, corrupted, limits, rule)
+    start = backend.apply("source/room.blend", plan, "candidate-000") if plan else "source/room.blend"
+    log = loop.run_loop(backend, start, limits, rule)
 
     log["run"] = {"source": str(source),
                   "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
-                  "injected": plan["actions"],
+                  "injected": plan["actions"] if plan else [],
                   "verifier": {"name": verifier_name, "mode": mode, "pass_iou": pass_iou},
                   "blender": blender}
     log["totals"]["wall_s"] = round(time.perf_counter() - started, 3)
@@ -170,7 +171,7 @@ def summary(log):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--source", type=Path, help="clean scene (the reference)")
-    parser.add_argument("--inject", type=Path, required=True, help="plan that corrupts the scene")
+    parser.add_argument("--inject", type=Path, help="plan that corrupts the scene first")
     parser.add_argument("--out", type=Path, required=True, help="new run directory")
     parser.add_argument("--verifier", choices=VERIFIERS, default="mock")
     parser.add_argument("--mode", choices=mock_verifier.MODES, default="sized")

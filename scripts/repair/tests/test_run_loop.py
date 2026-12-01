@@ -76,6 +76,17 @@ class RunLoopTest(unittest.TestCase):
         self.assertTrue(all(a["mode"] == "probe" for r in log["rounds"] for a in r["actions"]))
         self.assertTrue((out / log["final_candidate"]).is_file())
 
+    def test_without_injection_the_given_scene_is_the_first_candidate(self):
+        out = self.dir / "as-given"
+        done = subprocess.run([sys.executable, str(SCRIPT), "--source", str(self.source),
+                               "--out", str(out), "--blender", BLENDER], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        log = json.loads((out / "loop_log.json").read_text())
+        self.assertEqual(log["run"]["injected"], [])
+        self.assertEqual(log["final_candidate"], "source/room.blend")
+        self.assertEqual(log["totals"]["verifier_calls"], 1)
+        self.assertFalse((out / "candidate-000").exists())
+
     def test_bad_injection_plan_fails_cleanly(self):
         done, _ = self.run_loop("bad", [{"object_id": "ghost", "type": "scale", "applied": [1, 1, 1]}])
         self.assertEqual(done.returncode, 1)
