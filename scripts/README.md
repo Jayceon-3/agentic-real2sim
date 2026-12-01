@@ -4,6 +4,11 @@ Run commands from the project root unless a guide says otherwise. SAM 3D Objects
 is an experimental object-generation route; it does not change the pinned AHa-3D
 baseline or automatically replace furniture in an accepted scene.
 
+Start with the [static A/B pipeline guide](../docs/STATIC_AB_PIPELINE.md) for the
+shared inputs, separate asset routes, agent/tool responsibilities, matched
+placement, scene freezes and final evaluation. The table below maps its executable
+entry points; experiment-specific guides supply their required run contracts.
+
 | Location | Purpose | Runtime |
 | --- | --- | --- |
 | [sam3d_objects/infer.py](sam3d_objects/infer.py) | Single-image/mask generation, provenance and profiling | Dedicated SAM 3D Objects GPU environment; validation only needs NumPy/Pillow |
