@@ -75,6 +75,22 @@ class BTests(unittest.TestCase):
             self.assertEqual([r['status'] for r in report['requests']],['completed','failed_or_interrupted','not_started'])
             self.assertTrue((args.out/'error.txt').exists());self.assertEqual(len(sessions),2)
 
+    def test_optional_cost_ledger_imports_runtime_without_full_workflow_claim(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);args=self.fixture(root);fake,_,_=self.fake()
+            spec=importlib.util.spec_from_file_location('structure_cost_test',ROOT/'scripts/sam3d_objects/costs.py')
+            costs=importlib.util.module_from_spec(spec);spec.loader.exec_module(costs)
+            args.cost_ledger=root/'cost-ledger';costs.Ledger.create(args.cost_ledger,list(runner.CASES))
+            snapshot=args.bundle/'code/costs.py';snapshot.write_bytes((ROOT/'scripts/sam3d_objects/costs.py').read_bytes())
+            manifest=runner.read(args.bundle/'manifest.json');manifest['files']['code/costs.py']=runner.digest(snapshot)
+            runner.write(args.bundle/'manifest.json',manifest)
+            torch=SimpleNamespace(cuda=SimpleNamespace(synchronize=lambda:None,memory_allocated=lambda:10,memory_reserved=lambda:20))
+            with patch.object(runner,'wrapper_module',return_value=fake),patch.dict(sys.modules,{'torch':torch}):runner.generate(args)
+            report=costs.summarize(costs.Ledger(args.cost_ledger))
+            self.assertEqual(report['sam_runtime']['attempted_requests'],3)
+            self.assertIsNone(report['pairs'][0]['routes']['B']['resident_wall_seconds'])
+            self.assertIsNone(report['pairs'][0]['routes']['B']['total_tokens'])
+
     def test_verify_only_and_tampered_inputs(self):
         with tempfile.TemporaryDirectory() as tmp:
             args=self.fixture(Path(tmp));args.verify_only=True
@@ -82,6 +98,37 @@ class BTests(unittest.TestCase):
             self.assertFalse(args.out.exists())
             (args.bundle/'desk/mask.png').write_bytes(b'changed')
             with self.assertRaisesRegex(ValueError,'file changed'):runner.generate(args)
+
+    def test_single_operator_chair_is_one_cold_attempt_with_its_own_ledger(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);args=self.fixture(root);fake,sessions,_=self.fake()
+            manifest=runner.read(args.bundle/'manifest.json')
+            manifest['requests']=[r for r in manifest['requests'] if r['case']=='operator-chair']
+            manifest['planned_attempts']=1
+            spec=importlib.util.spec_from_file_location('single_operator_cost',ROOT/'scripts/sam3d_objects/costs.py')
+            costs=importlib.util.module_from_spec(spec);spec.loader.exec_module(costs)
+            args.cost_ledger=root/'ledger';costs.Ledger.create(args.cost_ledger,['operator-chair'])
+            snapshot=args.bundle/'code/costs.py';snapshot.write_bytes((ROOT/'scripts/sam3d_objects/costs.py').read_bytes())
+            manifest['files']['code/costs.py']=runner.digest(snapshot)
+            runner.write(args.bundle/'manifest.json',manifest)
+            torch=SimpleNamespace(cuda=SimpleNamespace(synchronize=lambda:None,memory_allocated=lambda:10,memory_reserved=lambda:20))
+            with patch.object(runner,'wrapper_module',return_value=fake),patch.dict(sys.modules,{'torch':torch}):runner.generate(args)
+            batch=runner.read(args.out/'batch.json')
+            self.assertEqual(len(sessions),1);self.assertEqual(batch['planned_attempts'],1)
+            self.assertEqual([r['case'] for r in batch['requests']],['operator-chair'])
+            self.assertFalse(batch['requests'][0]['reused'])
+            self.assertFalse((args.out/'desk').exists());self.assertFalse((args.out/'chandelier').exists())
+            self.assertEqual(costs.summarize(costs.Ledger(args.cost_ledger))['sam_runtime']['attempted_requests'],1)
+
+    def test_duplicate_or_inconsistent_subset_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            args=self.fixture(Path(tmp));manifest=runner.read(args.bundle/'manifest.json')
+            manifest['requests']=[manifest['requests'][0],manifest['requests'][0]]
+            runner.write(args.bundle/'manifest.json',manifest)
+            with self.assertRaisesRegex(ValueError,'distinct subset'):runner.verify(args.bundle)
+            manifest['requests']=manifest['requests'][:1];manifest['planned_attempts']=3
+            runner.write(args.bundle/'manifest.json',manifest)
+            with self.assertRaisesRegex(ValueError,'attempt count'):runner.verify(args.bundle)
 
     def test_real_wrapper_validate_only_never_loads_model(self):
         with tempfile.TemporaryDirectory() as tmp:
