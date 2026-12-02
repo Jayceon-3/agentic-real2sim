@@ -1,10 +1,20 @@
 # Static object reconstruction pipeline: procedural A and SAM 3D B
 
-This is the process guide for the completed Office48 object experiments: prepare
-and freeze shared inputs, construct an asset through A or B, import and align it
-in Blender, review and freeze the scene, then render fixed views and score visible
-silhouettes. It connects the existing stage guides and identifies their sources.
-It introduces no new runs, budgets, reconstruction results or acceptance policy.
+This guide connects input preparation, asset construction, Blender import and
+alignment, scene review/freeze and fixed-view silhouette evaluation. It records
+the completed Office48 experiments and links their stage interfaces. New work
+follows the adopted main protocol below; no runs or historical-result changes
+are performed by this documentation.
+
+Protocol compatibility was audited on December 1, 2026; see
+[STATIC_AB_PROTOCOL_AUDIT.md](STATIC_AB_PROTOCOL_AUDIT.md). The stage sequence is
+shared, but historical A and fresh procedural A are different baseline conditions.
+On December 1 the user selected **fresh procedural A** for future primary cohorts:
+[STATIC_AB_MAIN_PROTOCOL.md](STATIC_AB_MAIN_PROTOCOL.md), protocol ID
+`static-fresh-procedural-ab-v1`. Both routes receive the same generation packet;
+B uses seed 42 and the post-asset policy/evaluation is shared. Historical fixed A
+remains reference evidence. Future quality and time/token tracks are organized in
+[SAM3D_QUALITY_COST_PLAN.md](SAM3D_QUALITY_COST_PLAN.md).
 
 **Scope:** one static target per saved room variant, with the room, other objects
 and source-camera basis held fixed. The five evaluated physical targets are the
@@ -17,7 +27,7 @@ whole-room reconstructions or a completed five-direction autonomous repair syste
 ```mermaid
 flowchart TD
     I[Review RGB, masks, room, cameras and object identity] --> F[Freeze shared inputs and view roles]
-    F --> A[Route A: procedural asset authoring or documented historical A]
+    F --> A[Route A: fresh procedural asset authoring]
     F --> B[Route B: SAM 3D Objects inference]
     A --> N[Inspect and freeze the native asset]
     B --> N
@@ -34,6 +44,23 @@ stage receipts identify what ran; the linked stage guides explain the interfaces
 Some older guides retain prospective wording such as "pending" or the original
 six-object proposal. Completed freezes, operation logs and result archives below
 identify the realized subset. Do not rerun old directories to reconcile that prose.
+
+### 1.1 Common workflow versus one experimental protocol
+
+This guide joins two completed protocols; it does not certify that every row
+used the same asset-production experiment. The old cabinet/guest-chair A reuses
+historical geometry; the three new A assets were freshly authored with disclosed
+parent-session exposure. The old headline B result averages seeds 42/43/44,
+whereas the new headline uses seed 42. Both studies matched their own A/B
+placement/evaluation, using the same visible IoU definition and renderer.
+
+For the adopted new execution, record `protocol_id=static-fresh-procedural-ab-v1`
+and `A_mode=fresh-procedural`, seed-42 primary reporting, evidence/budget/clock
+scope and the common versioned stopping policy. New A uses isolated authoring
+contexts and complete observable timing/usage; the existing unblinded pilot does
+not acquire those properties by relabeling. Historical fixed A and unrestricted
+AHa-3D are separate conditions, not optional substitutions inside this cohort.
+The main protocol governs future choices; frozen receipts govern what ran.
 
 The upstream sources are from the pinned `third_party/aha-3d` checkout at commit
 `c4685f3a83b6aa9c55f8564b874ffbf34e2f0751` of
@@ -121,8 +148,10 @@ uses the original target asset under the distinct condition described below.
 
 For each target, fix one generation view, two alignment/development views and
 three evaluation views. Their source indices must be distinct within that target.
-The routes receive the same generation RGB/mask and permitted priors; development
-views determine placement; evaluation views measure the frozen result.
+Under the active main protocol, routes receive the same generation RGB/mask and
+permitted priors; development views determine placement; evaluation views measure
+the frozen result. This is not a claim that historical A was originally authored
+from only its later generation packet.
 
 The realized Office48 view assignments are:
 
@@ -198,6 +227,9 @@ Separate Blender processes were used, but the same parent agent already knew B
 and development evidence. The realized authoring is **unblinded exploratory A**,
 not independent blind authoring sessions. Partial authoring clocks do not supply
 missing API latency, tokens or complete workflow cost.
+Future primary runs must satisfy the [adopted main contract](STATIC_AB_MAIN_PROTOCOL.md),
+including actual agent-context isolation and cost collection. Existing builders
+and stage code alone do not supply that dispatcher/instrumentation.
 
 ### 4.2 Historical A for cabinet and guest chair
 
@@ -211,6 +243,10 @@ freeze -> evaluate -> report`. The completed run is
 `outputs/office48-sam3d-ab/a-run-001/`; exact commands and constraints are in
 [A_WORKFLOW.md](../experiments/office48-sam3d-ab/A_WORKFLOW.md).
 Report this condition as fixed historical procedural A, separately from fresh A.
+Sections 4.1 and 4.2 describe different historical realizations. Section 4.2 is
+reference evidence outside the selected fresh-A primary protocol; it cannot
+substitute for new A or provide missing production costs. The decision is recorded
+in the [protocol audit](STATIC_AB_PROTOCOL_AUDIT.md#3-a-unified-run-must-choose-one-a-definition).
 
 ## 5. Route B: SAM 3D Objects
 
@@ -424,6 +460,15 @@ rows each have one B asset. There are **14 selected room scenes and 42 evaluatio
 RGB/mask pairs**: eight scenes/24 pairs from the old experiment and six scenes/18
 pairs from the new one. Each scene changes one target; these are not fourteen
 different rooms or one final room with all five SAM replacements.
+
+For a consistent single-seed descriptive endpoint, the earlier shortlist already
+specified seed 42. Recomputing the two old seed-42 means gives cabinet B=0.254622
+(B-A=-0.002575) and guest-chair B=0.878312 (B-A=+0.192804). The three new rows are
+already seed 42. This selects ten existing scenes/thirty image pairs from the
+fourteen-scene archive, without new generation or evaluation. See the audit's
+[five-row seed-42 table](STATIC_AB_PROTOCOL_AUDIT.md#existing-single-seed-reporting-cross-check).
+It standardizes seed aggregation only; historical and fresh A remain separate
+strata. Preserve the original +0.181362 three-seed guest-chair result above.
 
 | Evidence | Git-tracked compact record | Large local run root |
 | --- | --- | --- |

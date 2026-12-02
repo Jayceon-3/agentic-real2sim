@@ -1,4 +1,4 @@
-Agentic Real2Sim
+# Agentic Real2Sim
 
 EECS 442 course project: verification-guided tool selection for indoor reconstruction.
 
