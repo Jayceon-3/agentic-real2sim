@@ -1,0 +1,31 @@
+{
+  "status": "frozen_before_evaluation",
+  "files": {
+    "A/run.json": "7a6d35d06b1e34dd18e1e47668b8253c0ce4d25b91de4e973d006eb52c9e61a8",
+    "A/placements/operator-chair.json": "0663414c71bd82ea6ef7f0e72daa39189b33f649074e09648b2a06bbf9395496",
+    "A/scenes/operator-chair/scene.blend": "eb7a7045a6c7bf8e12634df7a55a78d10c2287885c171aae69e9119b0dfdc4e6",
+    "A/scenes/operator-chair/integrity.json": "de974784f13b736f523720d7a11f4e854c52b52f837cda31911ac160ad4b9f08",
+    "A/review/operator-chair/render.json": "a48c2441a6ab794c8319071197d68abf5ff016992e251d6475caaa9fa66dd2e3",
+    "B/run.json": "5e9be1148840c7b037dd33ca363249be4d1a28ff2c60e56aff7e4b42a9cf64cc",
+    "B/placements/operator-chair.json": "09016bd0ec3661e16f921b5d0ab7b5874d96b91ee832bc195f26ad04042885fa",
+    "B/scenes/operator-chair/scene.blend": "c685bd4598830679dd29547df9de9686f068207f2e146654f1b800e9ae284109",
+    "B/scenes/operator-chair/integrity.json": "fc2e2bf2ce8e2bbe563d476e4dd9800ab4d23706ffdf5f3701b475eb6d37738a",
+    "B/review/operator-chair/render.json": "db174705cc24ec1482d94a543d8abfe5ea089815ef6c089358dd640e8f0d540e"
+  },
+  "alignment_frames": [
+    30,
+    270
+  ],
+  "evaluation_performed": false,
+  "scene_paths": {
+    "A": {
+      "path": "outputs/operator-chair-cost/paired-alignment-003/A/scenes/operator-chair/scene.blend",
+      "sha256": "eb7a7045a6c7bf8e12634df7a55a78d10c2287885c171aae69e9119b0dfdc4e6"
+    },
+    "B": {
+      "path": "outputs/operator-chair-cost/paired-alignment-003/B/scenes/operator-chair/scene.blend",
+      "sha256": "c685bd4598830679dd29547df9de9686f068207f2e146654f1b800e9ae284109"
+    }
+  },
+  "review": "Root agent inspected native-facing evidence before optimization and actual alignment contact/focus images before delivery; see OPERATION_LOG.md."
+}

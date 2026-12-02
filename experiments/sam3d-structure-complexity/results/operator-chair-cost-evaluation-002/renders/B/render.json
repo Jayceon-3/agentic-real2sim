@@ -1,0 +1,54 @@
+{
+  "status": "completed",
+  "object": "operator-chair",
+  "role": "evaluation",
+  "label": "B-seed-42",
+  "lock_sha256": "5dbef67b05d848d3ca47479fa4d19830d2b29105c3d85eed97bc80eafcbe5b1e",
+  "scene_sha256": "c685bd4598830679dd29547df9de9686f068207f2e146654f1b800e9ae284109",
+  "script_sha256": "10e40027a733570b0aebb9cee7e3c420d865aad0db239ac095c35ad7b8a6af98",
+  "views": [
+    {
+      "frame": 45,
+      "blender_frame": 46,
+      "rgb": "source-000045-rgb.png",
+      "rgb_sha256": "c39afe3b0d6e370d0987058d6058aebe8d37ffbd22428324dee3f2a561066125",
+      "mask": "source-000045-mask.png",
+      "mask_sha256": "98eeba35b74e2caae9be1f3845a239105f3cfaec1d4d27ab73876fe92e9ad941"
+    },
+    {
+      "frame": 240,
+      "blender_frame": 241,
+      "rgb": "source-000240-rgb.png",
+      "rgb_sha256": "4772397661be7f7e4b95677ee3e80d565dc6829282c84a3279a67712bc84d4aa",
+      "mask": "source-000240-mask.png",
+      "mask_sha256": "df54442824aa26e77952f0667b7d98266ebccc593a79dd16610dba2ecb70d81f"
+    },
+    {
+      "frame": 302,
+      "blender_frame": 303,
+      "rgb": "source-000302-rgb.png",
+      "rgb_sha256": "35f4ff4280127881d4e0c92bb05a8c8024197ca28b9c1de71f4c756163439e46",
+      "mask": "source-000302-mask.png",
+      "mask_sha256": "2c4d85b320d863e955da463bd9e8b9dfe98cb24ab4e612f51ce739677c33c7d5"
+    }
+  ],
+  "samples": 32,
+  "blender_version": "5.2.1 LTS",
+  "engine": "CYCLES",
+  "device": "CUDA",
+  "mask_policy": "Object Index pass, ID 1, no mask antialiasing; full-room occlusion retained.",
+  "cuda_devices": [
+    "NVIDIA T550 Laptop GPU"
+  ],
+  "camera_check": {
+    "frames_checked": 303,
+    "maximum_c2w_element_error": 4.902082280655584e-07,
+    "maximum_K_element_error_px": 1.0798397972470184,
+    "pixel_aspect_policy": "fixed median fx/fy; keyed lens and shifts",
+    "pixel_aspect_xy": [
+      1.0,
+      1.001308798789978
+    ]
+  },
+  "wall_seconds": 51.03341579999983
+}

@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "wall_seconds": 8.26711168699876,
+  "scope": "Native Blender startup/import/check/render/reopen plus contact-sheet and review-input preparation; no LLM review or room import",
+  "source_glb_sha256": "d7b2a2e84650e5e1f100a6a98f7f0296a1b2fce3048053fcf2e45660d88e605e",
+  "command": [
+    "/mnt/e/Blender Foundation/Blender 5.2/blender.exe",
+    "--background",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\experiments\\sam3d-structure-complexity\\cost_native_blender.py",
+    "--",
+    "--glb",
+    "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\outputs\\operator-chair-cost\\A-generation-001\\object.glb",
+    "--out",
+    "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\outputs\\operator-chair-cost\\A-native-001"
+  ],
+  "source_rgb_sha256": "03784d2ac2de358b37761a17c07b16c128c8a8204607263333ce78d8d262a1fc",
+  "source_mask_sha256": "2121b95f5ddadec59fbe822518742353473f2fe44fe424c0b423ee5f0318d99e",
+  "contact_sheet_sha256": "c0e622d4bc12f852830de0fcd3325009c8034f733638af93a8d826a3c9d11b02",
+  "condition": "A",
+  "dispatch_gate_deviation": null
+}

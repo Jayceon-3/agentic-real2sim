@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/mnt/e/Blender Foundation/Blender 5.2/blender.exe",
+    "--background",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\experiments\\sam3d-structure-complexity\\cost_place_blender.py",
+    "--",
+    "--run",
+    "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\outputs\\operator-chair-cost\\paired-alignment-003\\B",
+    "--stage",
+    "export"
+  ],
+  "wall_seconds": 28.451110000998597,
+  "log_sha256": "e73c1006758868c981c4cfe18026375830ac01561b58934af0823eb6d2bf4f43"
+}

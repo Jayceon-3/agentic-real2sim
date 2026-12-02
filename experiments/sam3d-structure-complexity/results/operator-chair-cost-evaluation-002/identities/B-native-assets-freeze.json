@@ -1,0 +1,25 @@
+{
+  "status": "frozen_for_matched_evaluation",
+  "condition": "B",
+  "case": "operator-chair",
+  "seed": 42,
+  "glb_sha256": "4a32e1e3d6c23564a1aad0be5dbbb09595aff1244bcb62853bccb2d5d8655122",
+  "native_checks_sha256": "6e98436fcf9668f55928a8ffc77063c7253221161d15a0345c3224a5262c5c91",
+  "contact_sheet_sha256": "e30a8b5719624a7da4eeab9f27b490d3d4656456e42c4f0337e21f36c60cb89f",
+  "review_sha256": "fb28b6018e571a6e19d51a9eafb5a8a62c27086fe872f855ee1d03a800f5d342",
+  "review_usage_sha256": "f053e0f7998226145b39e9669dc332146c52996a38a47bbba83662e2cde352b6",
+  "dispatch": {
+    "ready": false,
+    "object_id": "furniture/chair-operator",
+    "source_frame": 225,
+    "seed": 42,
+    "identity_note": "The mask marks visible portions of the dark operator chair behind the desk.",
+    "limitations": [
+      "The single permitted validation call failed because the read-only filesystem blocked shell heredoc setup; JSON inputs, frozen priors, native dimensions, and binary mask values remain unverified.",
+      "The target is heavily occluded; the mask is visible-only. No generation was launched."
+    ]
+  },
+  "original_dispatch_gate_passed": false,
+  "dispatch_deviation_preserved": true,
+  "limits": "Native inspection freeze only; no room alignment/evaluation or complete A/B cost-win claim. Retain failed dispatch costs and unverified geometry."
+}
