@@ -26,16 +26,17 @@ row per experiment.
 ```text
 agentic-real2sim/
 ├── third_party/aha-3d/  dev checkout (submodule). Write code and new skills here. Never run experiments here.
-├── exp-baseline/        frozen at commit 82f4b11 (original AHa-3D); git-ignored
-├── exp-ours-vN/         frozen at your tag ours-vN (create when a version is ready)
+├── exp-NNN/             one frozen checkout per run, named after its record; git-ignored
 ├── experiments/         records (this folder)
 ├── docker/              experiment container image
 └── scripts/             helper scripts
 ```
 
-The `exp-*` folders are git worktrees of `third_party/aha-3d`. Their `.runtime/`
-(models and venvs) and `external/` are symlinks into the submodule. Reference
-videos are copied in, so each experiment's inputs stay fixed.
+Each `exp-*` folder is a standalone clone of one commit of `third_party/aha-3d`:
+no other history, branches, tags or remote. Its `.runtime/` (models and venvs)
+and `external/` are symlinks to the shared install. Reference videos are copied
+in, so each experiment's inputs stay fixed. Older `exp-*` folders made as git
+worktrees are refused by the container; see [Isolation](#isolation).
 
 Records named `EXP-NNN-slug/` are single unattended Codex runs made with this
 protocol. They and `index.csv` are git-ignored and shared through the team's
@@ -52,34 +53,36 @@ made before this repository existed; paths inside them refer to an older layout.
 ## Protocol
 
 1. **Freeze the condition.** Tag the commit you want to test in
-   `third_party/aha-3d` (`git tag ours-v1`), then run
-   `scripts/make_exp_worktree.sh exp-ours-v1 ours-v1`.
-   Never edit files inside an `exp-*` worktree. If something needs fixing, fix it
-   in `third_party/aha-3d`, tag again, and make a new worktree.
-2. **Reset the worktree, then open the record before the run.** Outputs are
-   git-ignored, so a worktree can look clean while still holding the previous
-   run's `runs/`, `scenes/`, `deliveries/`, `tasks/` and `gallery/` files, and the
-   agent will resume from them. Move them into the previous record's
-   `worktree_outputs/` first (as in EXP-002/EXP-003), until
-   `git status --porcelain --ignored` lists only `.runtime`, `external/*`,
-   `kimodo_blender/env.local.sh` and `references/*`. Then open the record:
-   `scripts/new_experiment.sh exp-baseline baseline-dorm references/dorm01.mp4`.
-   This captures the commit, clean status, Codex version and model, GPU, Blender
-   and the input hash.
-3. **Run the agent unattended in the experiment container.** Save the prompt as
-   `experiments/EXP-NNN-slug/prompt.txt`, then:
+   `third_party/aha-3d`, then make a fresh checkout for this run, named after the
+   record it will get (`exp-007` for EXP-007), never after the condition, since
+   the agent sees its path: `scripts/make_exp_worktree.sh exp-007 82f4b11`.
+   Never edit files inside an `exp-*` checkout. If something needs fixing, fix it
+   in `third_party/aha-3d`, tag again, and make a new checkout.
+2. **Open the record before the run:**
+   `scripts/new_experiment.sh exp-007 baseline-dorm references/dorm01.mp4`.
+   This captures the commit and its tag, clean status, Codex version and model,
+   GPU, Blender and the input hash. A fresh checkout holds no earlier outputs, so
+   no reset is needed. Do not reuse a checkout for a second run: its git-ignored
+   `runs/`, `scenes/`, `deliveries/`, `tasks/` and `gallery/` would let the agent
+   resume the previous run.
+3. **Check isolation, then run the agent unattended in the experiment container.**
+   List every input the run needs with `--input` (the tools the condition's skills
+   call, such as `scripts/repair`, and any prepared data); nothing else from this
+   repository is mounted. Check with the same list, then run. Save the prompt as
+   `experiments/EXP-NNN-slug/prompt.txt`:
    ```bash
    E=experiments/EXP-NNN-slug
-   scripts/exp_container.sh exp-baseline codex exec --dangerously-bypass-approvals-and-sandbox \
+   IN=(--input scripts/repair --input scripts/geometric_verifier)
+   scripts/check_exp_isolation.sh "${IN[@]}" exp-007
+   scripts/exp_container.sh --record "$E" "${IN[@]}" exp-007 \
+     codex exec --dangerously-bypass-approvals-and-sandbox \
      --json -o "$PWD/$E/last_message.txt" "$(cat $E/prompt.txt)" > $E/codex.jsonl 2> $E/codex.stderr
    ```
-   Build the image once with `docker build --build-arg USERNAME=$(id -un) --build-arg USER_UID=$(id -u) -t aha3d-exp:latest docker/`. The
-   container (`scripts/exp_container.sh`) mounts host runtimes read-only at their
-   original paths and makes only the worktree, its git metadata, `experiments/`,
-   `~/.codex` and the Hugging Face cache writable. No approval prompts occur, so
-   no human input enters the run. The measurement shim is already on PATH; it
-   drops `--ephemeral` from the reviewer's `codex exec` calls so their sessions
-   are saved and can be costed. Nothing else changes.
+   Build the image once with `docker build --build-arg USERNAME=$(id -un) --build-arg USER_UID=$(id -u) -t aha3d-exp:latest docker/`.
+   No approval prompts occur, so no human input enters the run. The measurement
+   shim is already on PATH; it drops `--ephemeral` from the reviewer's
+   `codex exec` calls so their sessions are saved and can be costed. Nothing else
+   changes. What the container shows is described under [Isolation](#isolation).
    Use the same prompt wording across conditions; only the scene id and video
    should change. Paste the exact prompt into §4 of the record.
 
@@ -91,12 +94,37 @@ made before this repository existed; paths inside them refer to an older layout.
 4. **Record the process:** note your subscription usage before and after, every
    approval and intervention, and anything surprising.
 5. **Afterwards:** run `scripts/codex_session_stats.py` on the main session **and**
-   every reviewer session created during the run (all `rollout-*.jsonl` files in
-   that time window; reviewer sessions have originator `codex_exec`). It prints
+   every reviewer session of the run. All of them, and only them, are under
+   `$E/codex-home/sessions/` (reviewer sessions have originator `codex_exec`).
+   Copy the checkout's git-ignored outputs into `$E/worktree_outputs/`, then
+   delete the checkout. It prints
    tokens and an **API-equivalent cost** at OpenAI standard list prices. This is a
    comparison metric, not what the subscription actually charges. Then run
    `bash tools/indoor acceptance check SCENE TASK` (inside the worktree), fill
    §6–§9, and update the `index.csv` row.
+
+## Isolation
+
+An agent run must not see other runs or other conditions. The container shows it:
+
+| Visible | Access |
+| --- | --- |
+| The run's `exp-*` checkout (one commit, no other history or refs) | read-write |
+| A new Codex home, `$E/codex-home`: `auth.json` and the top-level settings of `~/.codex/config.toml` (model, effort) | read-write |
+| Inputs named with `--input` | read-only |
+| `experiments/bin` (the shim), Blender, the shared runtimes, uv Python, Node/Codex | read-only |
+| The Hugging Face cache | read-write |
+
+Not visible: other records and `index.csv`, earlier Codex sessions, history and
+memories, the dev checkout and its branches and tags, `outputs/`, `data/`,
+`scripts/` (except declared inputs), and the rest of the host. The hostname is
+`aha3d-exp`. A refreshed `auth.json` is copied back to `~/.codex` after the run.
+`scripts/check_exp_isolation.sh` checks all of this from inside the container.
+
+Records EXP-001 to EXP-006 were made before this (December 3, 2026). Their
+container exposed `experiments/` (writable), the whole `~/.codex` including
+earlier sessions, the dev checkout's branches and tags (`ours-v1`), `outputs/`,
+`data/`, `scripts/`, and a hostname naming the worktree.
 
 ## Comparability rules
 
