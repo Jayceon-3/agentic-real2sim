@@ -126,6 +126,10 @@ def silhouette_judge(backend, mode, pass_iou, reference=None, object_id=None, vi
         for frame in frames:
             name = silhouette_verifier.mask_name(frame)
             shutil.copyfile(Path(reference) / name, verifier.reference_dir / name)
+            ignore = Path(reference) / silhouette_verifier.IGNORE_DIR / name
+            if ignore.is_file():  # the loop must score the same pixels as any other verification
+                (verifier.reference_dir / silhouette_verifier.IGNORE_DIR).mkdir(exist_ok=True)
+                shutil.copyfile(ignore, verifier.reference_dir / silhouette_verifier.IGNORE_DIR / name)
     else:
         verifier.reference_dir = verifier.render(backend.run_dir / "source/room.blend",
                                                  backend.run_dir / "reference")
