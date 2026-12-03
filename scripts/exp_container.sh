@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
 # Run a command inside the experiment container, with one exp-* worktree writable.
-# Usage: scripts/exp_container.sh [--record DIR] WORKTREE_NAME [COMMAND...]
+# Usage: scripts/exp_container.sh [--record DIR] [--input PATH]... WORKTREE_NAME [COMMAND...]
 #   e.g. scripts/exp_container.sh exp-baseline bash
-#        scripts/exp_container.sh --record experiments/EXP-007-x exp-baseline \
+#        scripts/exp_container.sh --record experiments/EXP-007-x \
+#            --input scripts/repair --input scripts/geometric_verifier exp-baseline \
 #            codex exec --dangerously-bypass-approvals-and-sandbox "..."
 #
 # Build the image once: docker build --build-arg USERNAME=$(id -un) --build-arg USER_UID=$(id -u) -t aha3d-exp:latest docker/
 # Writable inside the container: the chosen worktree, its git metadata, a fresh
 # Codex home and the Hugging Face cache. Everything else that is mounted is
 # read-only; the rest of the host filesystem is not visible at all.
+#
+# Inputs: nothing from this repository's outputs/, data/ or scripts/ is mounted
+# unless named with --input (a file or folder, relative to the repository root or
+# absolute). Each one is mounted read-only at its own path. Name tools the
+# condition's skills call, such as scripts/repair, and the run's input data.
 #
 # Codex home: the run gets a new one at RECORD/codex-home (default: a new folder
 # under outputs/exp-container/), holding only auth.json and the model settings of
@@ -19,9 +25,11 @@
 set -euo pipefail
 PROJ="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 REC=""
+inputs=()
 while [[ "${1:-}" == --* ]]; do
   case "$1" in
     --record) REC="${2:?--record needs a directory}"; shift 2 ;;
+    --input) inputs+=("${2:?--input needs a path}"); shift 2 ;;
     *) echo "Unknown option $1" >&2; exit 2 ;;
   esac
 done
@@ -37,6 +45,20 @@ NVM_ROOT="$(cd -- "$NVM_BIN/../.." && pwd -P)"
 BLENDER_DIR="$(dirname -- "$(source "$DEV/kimodo_blender/env.local.sh" && echo "$BLENDER_BIN")")"
 IMAGE="${EXP_IMAGE:-aha3d-exp:latest}"
 
+# Run records and Codex state are never inputs: they describe other runs.
+extra=()
+for p in "${inputs[@]}"; do
+  [[ "$p" == /* ]] || p="$PROJ/$p"
+  [[ -e "$p" ]] || { echo "Input $p does not exist" >&2; exit 1; }
+  p="$(readlink -f -- "$p")"
+  case "$p/" in
+    "$PROJ/"|"$PROJ/experiments/"|"$PROJ/experiments/EXP-"*|"$PROJ/outputs/exp-container/"*|"$H/.codex/"*)
+      echo "Refusing input $p: it holds records of other runs" >&2; exit 1 ;;
+  esac
+  extra+=(-v "$p:$p:ro")
+  echo "Input (read-only): $p" >&2
+done
+
 # Fresh Codex home for this run.
 [[ -n "$REC" ]] || REC="$PROJ/outputs/exp-container/$(date -u +%Y%m%dT%H%M%SZ)-$NAME"
 mkdir -p "$REC"
@@ -51,11 +73,6 @@ auth_at_start="$(sha256sum "$H/.codex/auth.json" | cut -d' ' -f1)"
 awk '/^\[/{exit} /^[A-Za-z_][A-Za-z0-9_]* *=/' "$H/.codex/config.toml" > "$CH/config.toml"
 
 tty=(); [[ -t 0 && -t 1 ]] && tty=(-it)
-# Optional read-only inputs; skipped when absent so Docker does not create them as root.
-extra=()
-for d in outputs data; do
-  [[ -d "$PROJ/$d" ]] && extra+=(-v "$PROJ/$d:$PROJ/$d:ro")
-done
 # The submodule's .runtime and external/* may be symlinks to an existing install
 # elsewhere; mount their real targets read-only at the same paths.
 for link in "$DEV/.runtime" "$DEV"/external/*; do
@@ -79,7 +96,6 @@ docker run --rm "${tty[@]}" --gpus all --init \
   -v "$WT:$WT" \
   -v "$PROJ/experiments/bin:$PROJ/experiments/bin:ro" \
   "${extra[@]}" \
-  -v "$PROJ/scripts:$PROJ/scripts:ro" \
   -v "$BLENDER_DIR:$BLENDER_DIR:ro" \
   -v "$H/.local/share/uv:$H/.local/share/uv:ro" \
   -v "$NVM_ROOT:$NVM_ROOT:ro" \
