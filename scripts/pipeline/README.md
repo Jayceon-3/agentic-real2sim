@@ -69,7 +69,7 @@ views, evaluation views stay held out, and B is the seed-42 SAM 3D scene.
 The score is the Task 2 CPU silhouette IoU, with the bundle's ignore regions
 (`ignore/NNNNNN.png` in a mask folder) left out of both masks. Task 1's saved
 numbers use a Cycles object-index render. On the ten unrepaired Office48 scenes
-the two agree within 0.003 IoU on 26 of 30 evaluation views; the largest
+the two agree within 0.003 IoU on 27 of 30 evaluation views; the largest
 difference is 0.019 (operator chair A, frame 45).
 
 ## One room with every chosen object
