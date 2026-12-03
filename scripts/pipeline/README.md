@@ -18,6 +18,7 @@ reported on separate evaluation views that neither step has seen.
 | [../repair/repair_object.py](../repair/repair_object.py) | Repair scale and position of the selected object | same |
 | [compare_policies.py](compare_policies.py) | Main comparison: five conditions per object, scored on held-out views | same |
 | [office48_views.py](office48_views.py) | Turn the Office48 five-object bundle into views, mask folders and a manifest | Python, numpy, Pillow |
+| [view_count_study.py](view_count_study.py) | Held-out IoU of repair against the number of fitting views | Python + Blender, numpy, Pillow, jsonschema |
 | [merge_objects.py](merge_objects.py) | Collect the chosen objects from their rooms into one room | Blender |
 
 ## Select between candidates
@@ -71,6 +72,23 @@ The score is the Task 2 CPU silhouette IoU, with the bundle's ignore regions
 numbers use a Cycles object-index render. On the ten unrepaired Office48 scenes
 the two agree within 0.003 IoU on 27 of 30 evaluation views; the largest
 difference is 0.019 (operator chair A, frame 45).
+
+## How many views repair needs
+
+```bash
+python3 scripts/pipeline/view_count_study.py --prepared outputs/pipeline/office48 \
+    --scene /path/to/furnished-v006/room.blend --out outputs/pipeline/view-count-001 --jobs 8
+```
+
+Every annotated view of an object (generation, alignment and evaluation masks)
+is held out once, two at a time. On the remaining views, in a seeded random
+order, `repair_object.py` is run with the first 1, 2, 3 and 4 as reference
+masks, and each result is scored on the held-out pair. `results.json` lists
+every run and, per number of fitting views, the mean held-out IoU before and
+after and how many runs got better or worse. The scene should hold the objects
+as first placed, not after Task 1's alignment. This study reuses the main
+comparison's evaluation views for fitting, so its numbers stand apart from that
+table.
 
 ## One room with every chosen object
 
