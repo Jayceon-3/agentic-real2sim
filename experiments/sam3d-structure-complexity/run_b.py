@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run three frozen generation packets serially in one SAM 3D Objects session."""
+"""Run selected frozen generation packets serially in one SAM 3D Objects session."""
 import argparse
 from datetime import datetime, timezone
 import gc
@@ -42,8 +42,11 @@ def verify(bundle):
     frozen_cases={c['id']:c for c in frozen['cases']}
     if set(frozen_cases)!=set(CASES):raise ValueError('Wrong source-freeze cases')
     requests=manifest['requests']
-    if len(requests)!=3 or {r['case'] for r in requests}!=set(CASES):
-        raise ValueError('Expected exactly desk, operator-chair and chandelier once')
+    identities=[r['case'] for r in requests]
+    if not identities or len(set(identities))!=len(identities) or set(identities)-set(CASES):
+        raise ValueError('Expected a nonempty, distinct subset of the frozen Office48 cases')
+    if manifest.get('planned_attempts',len(requests))!=len(requests):
+        raise ValueError('Planned attempt count differs from bound requests')
     for row in requests:
         if row['seed']!=42 or row['object_id']!=CASES[row['case']]:raise ValueError('Wrong object/seed')
         for key in ['image','mask','input_metadata']:
@@ -82,12 +85,22 @@ def wrapper_module(path,project_root):
 def generate(args):
     manifest=verify(args.bundle)
     if args.verify_only:
-        print('B_BUNDLE_VERIFIED 3 requests; seed 42; no model or CUDA loaded');return
+        print(f'B_BUNDLE_VERIFIED {len(manifest["requests"])} request(s); seed 42; no model or CUDA loaded');return
     if args.upstream is None or args.checkpoint is None or args.out is None:
         raise ValueError('Generation/validate-only requires --upstream, --checkpoint and --out')
     if args.out.exists():raise FileExistsError('Use a new output directory; failed attempts are preserved')
     if args.bundle==args.out or args.bundle in args.out.parents:
         raise ValueError('Generation output must be outside the immutable input bundle')
+    costs=None
+    if getattr(args,'cost_ledger',None) is not None:
+        if args.validate_only:raise ValueError('Cost collection requires a real generation batch, not validate-only')
+        if 'code/costs.py' not in manifest['files']:
+            raise ValueError('Repack inputs to bind code/costs.py before using --cost-ledger')
+        spec=importlib.util.spec_from_file_location('structure_b_costs',local(args.bundle,'code/costs.py'))
+        costs=importlib.util.module_from_spec(spec);spec.loader.exec_module(costs)
+        events=costs.Ledger(args.cost_ledger).events()  # Check before any model use.
+        if not {r['case'] for r in manifest['requests']}<=set(events[0]['cases']) or any(e['event']=='sam_batch' for e in events):
+            raise ValueError('Cost ledger has incompatible cases or already contains a SAM batch')
     wrapper=wrapper_module(local(args.bundle,'code/infer.py'),args.project_root)
     args.out.mkdir(parents=True)
     shutil.copy2(args.bundle/'manifest.json',args.out/'input-manifest.snapshot.json')
@@ -97,7 +110,7 @@ def generate(args):
         started_at=datetime.now(timezone.utc).isoformat(),pid=os.getpid(),session_object_id=id(session),
         bundle_manifest_sha256=digest(args.bundle/'manifest.json'),
         source_freeze_sha256=manifest['source_freeze_sha256'],
-        slurm_job_id=os.environ.get('SLURM_JOB_ID'),planned_attempts=3,quality_acceptance='not_assessed',
+        slurm_job_id=os.environ.get('SLURM_JOB_ID'),planned_attempts=len(manifest['requests']),quality_acceptance='not_assessed',
         requests=[dict(case=r['case'],object_id=r['object_id'],seed=42,status='not_started') for r in manifest['requests']])
     write(args.out/'batch.json',report);start=time.perf_counter();model_id=None
     try:
@@ -147,8 +160,15 @@ def generate(args):
     finally:
         report.update(finished_at=datetime.now(timezone.utc).isoformat(),total_wall_seconds=time.perf_counter()-start,
             timing_scope='Batch after immutable-bundle preflight through request cleanup; includes first runtime import/model load, excludes queue/interpreter startup. Do not sum nested phases.',
-            startup_accounting='Shared startup belongs to this actual three-request batch; do not divide by deferred monitor or historical targets.')
+            startup_accounting='Charge startup to the actual attempted requests, including failures; do not divide by historical or not-started targets.')
         write(args.out/'batch.json',report)
+        if costs is not None:
+            try:
+                costs.import_sam_batch(costs.Ledger(args.cost_ledger),args.out/'batch.json')
+            except Exception:
+                (args.out/'cost-import-error.txt').write_text(traceback.format_exc(),encoding='utf-8')
+                # Preserve the original model failure when collection also failed.
+                if report['status']=='completed':raise
 
 
 def main():
@@ -159,9 +179,10 @@ def main():
     p.add_argument('--upstream',type=Path)
     p.add_argument('--checkpoint',type=Path)
     p.add_argument('--cuda-home',type=Path)
+    p.add_argument('--cost-ledger',type=Path,help='Existing prospective ledger; import terminal runtime evidence only')
     mode=p.add_mutually_exclusive_group();mode.add_argument('--verify-only',action='store_true');mode.add_argument('--validate-only',action='store_true')
     args=p.parse_args()
-    for key in ['bundle','project_root','out','upstream','checkpoint','cuda_home']:
+    for key in ['bundle','project_root','out','upstream','checkpoint','cuda_home','cost_ledger']:
         if getattr(args,key) is not None:setattr(args,key,getattr(args,key).expanduser().resolve())
     generate(args)
 

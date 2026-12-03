@@ -1,4 +1,4 @@
-Agentic Real2Sim
+# Agentic Real2Sim
 
 EECS 442 course project: verification-guided tool selection for indoor reconstruction.
 
@@ -40,9 +40,9 @@ cd third_party/aha-3d
 bash tools/setup.sh --level static --plan
 ```
 
-Installation, model downloads, and reconstruction have not yet been run for this
-project. The installation plan does not install the environment. Model weights
-and a compatible Blender installation must be prepared separately. The original
+The installation plan does not install the environment. Completed experiment
+results are documented below; a new machine still needs model weights and a
+compatible Blender installation prepared separately. The original
 scene-authoring workflow also requires a configured agent; record its model and
 instructions for each experiment.
 
@@ -59,6 +59,12 @@ third_party/aha-3d/  Upstream baseline pinned as a Git submodule
 ```
 
 ## Experiment records
+
+For the complete static-object A/B process, start with the
+[procedural A / SAM 3D B pipeline guide](docs/STATIC_AB_PIPELINE.md). It connects
+shared input freezing, both asset routes, Blender import/alignment, scene review
+and freeze, fixed-view evaluation, and the five-object handoff, with attributed
+links to the upstream AHa-3D agent conventions and individual experiment guides.
 
 Task 2's CPU silhouette verifier reuses existing AHa-3D scenes without running
 reconstruction or GPU inference. See the [geometric verifier guide](scripts/geometric_verifier/README.md)

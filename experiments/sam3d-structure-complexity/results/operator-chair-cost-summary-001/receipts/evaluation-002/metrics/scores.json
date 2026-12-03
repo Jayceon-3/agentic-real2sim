@@ -1,0 +1,343 @@
+{
+  "status": "completed",
+  "case": "operator-chair",
+  "evaluation_frames": [
+    45,
+    240,
+    302
+  ],
+  "input_freeze_sha256": "5dbef67b05d848d3ca47479fa4d19830d2b29105c3d85eed97bc80eafcbe5b1e",
+  "per_view": [
+    {
+      "condition": "A",
+      "frame": 45,
+      "role": "evaluation",
+      "mask_iou": 0.7282274441543372,
+      "boundary_iou": 0.1670657839132272,
+      "precision": 0.9903732344354139,
+      "recall": 0.7334190381581254,
+      "tp": 12551,
+      "fp": 122,
+      "fn": 4562,
+      "gt_visible_pixels": 17113,
+      "predicted_visible_pixels": 12673,
+      "gt_visible_fraction_of_image": 0.018568793402777777,
+      "small_visible_region": false,
+      "predicted_empty": false,
+      "boundary_intersection": 1186,
+      "boundary_union": 7099,
+      "boundary_valid_pixels": 912670,
+      "boundary_reference_pixels": 4319,
+      "boundary_predicted_pixels": 3966,
+      "fp_outside_reference_bbox": 40,
+      "reference_components_8connected": 1,
+      "bbox_x0": 71,
+      "bbox_y0": 516,
+      "bbox_x1": 243,
+      "bbox_y1": 673,
+      "reference_bbox_fill": 0.6337209302325582
+    },
+    {
+      "condition": "A",
+      "frame": 240,
+      "role": "evaluation",
+      "mask_iou": 0.5852265749723689,
+      "boundary_iou": 0.21904579787742615,
+      "precision": 0.7959081419624218,
+      "recall": 0.688556566970091,
+      "tp": 9531,
+      "fp": 2444,
+      "fn": 4311,
+      "gt_visible_pixels": 13842,
+      "predicted_visible_pixels": 11975,
+      "gt_visible_fraction_of_image": 0.01501953125,
+      "small_visible_region": false,
+      "predicted_empty": false,
+      "boundary_intersection": 2291,
+      "boundary_union": 10459,
+      "boundary_valid_pixels": 921600,
+      "boundary_reference_pixels": 7116,
+      "boundary_predicted_pixels": 5634,
+      "fp_outside_reference_bbox": 0,
+      "reference_components_8connected": 6,
+      "bbox_x0": 275,
+      "bbox_y0": 188,
+      "bbox_x1": 408,
+      "bbox_y1": 439,
+      "reference_bbox_fill": 0.4146421831471108
+    },
+    {
+      "condition": "A",
+      "frame": 302,
+      "role": "evaluation",
+      "mask_iou": 0.4289383561643836,
+      "boundary_iou": 0.16665134240529605,
+      "precision": 0.6097440383372,
+      "recall": 0.5912594504886595,
+      "tp": 16032,
+      "fp": 10261,
+      "fn": 11083,
+      "gt_visible_pixels": 27115,
+      "predicted_visible_pixels": 26293,
+      "gt_visible_fraction_of_image": 0.02942165798611111,
+      "small_visible_region": false,
+      "predicted_empty": false,
+      "boundary_intersection": 3625,
+      "boundary_union": 21752,
+      "boundary_valid_pixels": 921600,
+      "boundary_reference_pixels": 12886,
+      "boundary_predicted_pixels": 12491,
+      "fp_outside_reference_bbox": 708,
+      "reference_components_8connected": 2,
+      "bbox_x0": 0,
+      "bbox_y0": 207,
+      "bbox_x1": 236,
+      "bbox_y1": 560,
+      "reference_bbox_fill": 0.3254789455994622
+    },
+    {
+      "condition": "B",
+      "frame": 45,
+      "role": "evaluation",
+      "mask_iou": 0.8411955139322465,
+      "boundary_iou": 0.2700518450747179,
+      "precision": 0.9874457111834962,
+      "recall": 0.8502892537836733,
+      "tp": 14551,
+      "fp": 185,
+      "fn": 2562,
+      "gt_visible_pixels": 17113,
+      "predicted_visible_pixels": 14736,
+      "gt_visible_fraction_of_image": 0.018568793402777777,
+      "small_visible_region": false,
+      "predicted_empty": false,
+      "boundary_intersection": 1771,
+      "boundary_union": 6558,
+      "boundary_valid_pixels": 912670,
+      "boundary_reference_pixels": 4319,
+      "boundary_predicted_pixels": 4010,
+      "fp_outside_reference_bbox": 34,
+      "reference_components_8connected": 1,
+      "bbox_x0": 71,
+      "bbox_y0": 516,
+      "bbox_x1": 243,
+      "bbox_y1": 673,
+      "reference_bbox_fill": 0.6337209302325582
+    },
+    {
+      "condition": "B",
+      "frame": 240,
+      "role": "evaluation",
+      "mask_iou": 0.641394772552953,
+      "boundary_iou": 0.2723584905660377,
+      "precision": 0.7777221347832308,
+      "recall": 0.7853633867938159,
+      "tp": 10871,
+      "fp": 3107,
+      "fn": 2971,
+      "gt_visible_pixels": 13842,
+      "predicted_visible_pixels": 13978,
+      "gt_visible_fraction_of_image": 0.01501953125,
+      "small_visible_region": false,
+      "predicted_empty": false,
+      "boundary_intersection": 2887,
+      "boundary_union": 10600,
+      "boundary_valid_pixels": 921600,
+      "boundary_reference_pixels": 7116,
+      "boundary_predicted_pixels": 6371,
+      "fp_outside_reference_bbox": 127,
+      "reference_components_8connected": 6,
+      "bbox_x0": 275,
+      "bbox_y0": 188,
+      "bbox_x1": 408,
+      "bbox_y1": 439,
+      "reference_bbox_fill": 0.4146421831471108
+    },
+    {
+      "condition": "B",
+      "frame": 302,
+      "role": "evaluation",
+      "mask_iou": 0.4555532369972351,
+      "boundary_iou": 0.20387950707439526,
+      "precision": 0.6087911321807027,
+      "recall": 0.6441084270698875,
+      "tp": 17465,
+      "fp": 11223,
+      "fn": 9650,
+      "gt_visible_pixels": 27115,
+      "predicted_visible_pixels": 28688,
+      "gt_visible_fraction_of_image": 0.02942165798611111,
+      "small_visible_region": false,
+      "predicted_empty": false,
+      "boundary_intersection": 4467,
+      "boundary_union": 21910,
+      "boundary_valid_pixels": 921600,
+      "boundary_reference_pixels": 12886,
+      "boundary_predicted_pixels": 13491,
+      "fp_outside_reference_bbox": 903,
+      "reference_components_8connected": 2,
+      "bbox_x0": 0,
+      "bbox_y0": 207,
+      "bbox_x1": 236,
+      "bbox_y1": 560,
+      "reference_bbox_fill": 0.3254789455994622
+    }
+  ],
+  "per_asset": [
+    {
+      "condition": "A",
+      "views": 3,
+      "mask_iou": 0.5807974584303631,
+      "mask_iou_defined_views": 3,
+      "boundary_iou": 0.18425430806531648,
+      "boundary_iou_defined_views": 3,
+      "precision": 0.7986751382450118,
+      "precision_defined_views": 3,
+      "recall": 0.6710783518722919,
+      "recall_defined_views": 3
+    },
+    {
+      "condition": "B",
+      "views": 3,
+      "mask_iou": 0.6460478411608115,
+      "mask_iou_defined_views": 3,
+      "boundary_iou": 0.2487632809050503,
+      "boundary_iou_defined_views": 3,
+      "precision": 0.7913196593824766,
+      "precision_defined_views": 3,
+      "recall": 0.7599203558824589,
+      "recall_defined_views": 3
+    }
+  ],
+  "comparison": {
+    "mask_iou": {
+      "A": 0.5807974584303631,
+      "B": 0.6460478411608115,
+      "B_minus_A": 0.06525038273044836
+    },
+    "boundary_iou": {
+      "A": 0.18425430806531648,
+      "B": 0.2487632809050503,
+      "B_minus_A": 0.06450897283973381
+    },
+    "precision": {
+      "A": 0.7986751382450118,
+      "B": 0.7913196593824766,
+      "B_minus_A": -0.007355478862535181
+    },
+    "recall": {
+      "A": 0.6710783518722919,
+      "B": 0.7599203558824589,
+      "B_minus_A": 0.08884200401016695
+    }
+  },
+  "static": {
+    "A": {
+      "summary": {
+        "status": "incomplete",
+        "counts": {
+          "error": 0,
+          "warning": 0,
+          "unverified": 2
+        },
+        "objects": 37,
+        "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+        "accepted": false
+      },
+      "target_issues": [
+        {
+          "severity": "unverified",
+          "code": "facing",
+          "objects": [
+            "furniture/chair-operator"
+          ],
+          "message": "Orientation not authored or reviewed",
+          "next_action": "Use the existing facing contract and source-view evidence; rerun after correcting the complete root.",
+          "evidence": {}
+        },
+        {
+          "severity": "unverified",
+          "code": "open_geometry",
+          "objects": [
+            "furniture/chair-operator"
+          ],
+          "message": "Some components are not closed two-manifold surfaces; inside/outside tests are unavailable for them.",
+          "next_action": "Review surface-overlap warnings; use closed collision geometry for volume certification.",
+          "evidence": {}
+        }
+      ],
+      "issues": [
+        {
+          "severity": "unverified",
+          "code": "facing",
+          "objects": [
+            "furniture/chair-operator"
+          ],
+          "message": "Orientation not authored or reviewed",
+          "next_action": "Use the existing facing contract and source-view evidence; rerun after correcting the complete root.",
+          "evidence": {}
+        },
+        {
+          "severity": "unverified",
+          "code": "open_geometry",
+          "objects": [
+            "furniture/chair-operator"
+          ],
+          "message": "Some components are not closed two-manifold surfaces; inside/outside tests are unavailable for them.",
+          "next_action": "Review surface-overlap warnings; use closed collision geometry for volume certification.",
+          "evidence": {}
+        }
+      ]
+    },
+    "B": {
+      "summary": {
+        "status": "incomplete",
+        "counts": {
+          "error": 0,
+          "warning": 0,
+          "unverified": 1
+        },
+        "objects": 37,
+        "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+        "accepted": false
+      },
+      "target_issues": [
+        {
+          "severity": "unverified",
+          "code": "facing",
+          "objects": [
+            "furniture/chair-operator"
+          ],
+          "message": "Orientation not authored or reviewed",
+          "next_action": "Use the existing facing contract and source-view evidence; rerun after correcting the complete root.",
+          "evidence": {}
+        }
+      ],
+      "issues": [
+        {
+          "severity": "unverified",
+          "code": "facing",
+          "objects": [
+            "furniture/chair-operator"
+          ],
+          "message": "Orientation not authored or reviewed",
+          "next_action": "Use the existing facing contract and source-view evidence; rerun after correcting the complete root.",
+          "evidence": {}
+        }
+      ]
+    }
+  },
+  "aggregation": "Equal-weight mean over all three fixed views; undefined metrics propagate.",
+  "quality_gate": {
+    "margin": 0.02,
+    "metric_pass": {
+      "mask_iou": true,
+      "boundary_iou": true
+    },
+    "static_no_errors_or_warnings": true,
+    "engineering_quality_eligible": true,
+    "full_static_acceptance": false,
+    "quality_qualified_cost_win": null
+  },
+  "limits": "One object, one seed and three correlated fixed views; no strict unseen-view or general cost-win claim. Native authoring/recovery disclosures remain in original cost receipts."
+}

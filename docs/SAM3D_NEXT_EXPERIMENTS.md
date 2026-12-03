@@ -1,6 +1,6 @@
 # SAM 3D Objects: next experiments and decision criteria
 
-Updated: November 29, 2026 (America/New_York).
+Updated: December 1, 2026 (America/New_York).
 
 This plan follows the five directions in the
 [initial exploration plan](../Agentic_Real2Sim_Initial_Exploration_Plan.md) and the
@@ -9,6 +9,21 @@ none of the future results below has been measured. Preserve the completed
 Office48 A/B scenes and raw evidence. A valuable conclusion may be a verified
 improvement, a reproducible limitation, or a condition under which a tool helps.
 Do not define success as obtaining a positive SAM result at any cost.
+
+## Protocol alignment before the next execution
+
+Use [STATIC_AB_PIPELINE.md](STATIC_AB_PIPELINE.md) as the shared stage guide and
+[STATIC_AB_PROTOCOL_AUDIT.md](STATIC_AB_PROTOCOL_AUDIT.md) for the differences
+between historical A / three-seed headlines and fresh A / seed-42 headlines.
+The user adopted **fresh procedural A** on December 1. The authoritative
+[main contract](STATIC_AB_MAIN_PROTOCOL.md), `static-fresh-procedural-ab-v1`, uses
+the same generation evidence, B seed 42, matched postprocessing and fixed
+evaluation. The [quality and cost plan](SAM3D_QUALITY_COST_PLAN.md) is the current
+execution roadmap: verify complete measurement first, then use a preselected
+new paired cohort for both questions where feasible. No fresh generation,
+historical-result replacement or rerun is launched by this documentation.
+The seed-42 descriptive table standardizes aggregation only; it cannot silently
+turn the existing two A provenance strata into one experiment.
 
 ## Measured subset update: November 29
 
@@ -26,28 +41,31 @@ complexity alone is not yet a validated route selector. Blind authoring and
 complete cost instrumentation are needed for stronger H1/H3 claims. This planning
 update does not authorize additional generation or a new budget.
 
-## Active scope update: six objects, one seed
+## Earlier cohort proposals: historical planning context
 
-The latest refinement retains the completed Office48 cabinet/chair and adds
-four further physical objects. The [shortlist](../experiments/sam3d-structure-complexity/OBJECT_SHORTLIST.md)
+The November 29 shortlist proposal retained the completed Office48 cabinet/chair
+and added four further physical objects. The [shortlist](../experiments/sam3d-structure-complexity/OBJECT_SHORTLIST.md)
 contains proposed IDs, source readiness and provisional group assignments.
-New generation budget is four seed-42 calls. Existing quality is reused without
-rewriting it; missing original A authoring cost keeps the two old H3 entries
-unmeasured. New efficiency evidence initially covers four objects, not six.
+Its proposed new generation budget was four seed-42 calls. Existing quality was
+to be reused without rewriting it; missing original A authoring cost left the
+two old H3 entries unmeasured. Planned new efficiency coverage was four objects,
+not six; the realized subset still has incomplete cost coverage.
 
 
-The current user-selected next experiment is **H1/H3 structural complexity**, with
+An earlier **H1/H3 structural-complexity** design proposed
 three low-complexity and three high-complexity new objects, low texture held
 constant and one SAM seed (42) per object. See the
 [structural-complexity protocol](../experiments/sam3d-structure-complexity/README.md)
 for selection rubric, fresh A authoring, matched placement, six-call budget,
 startup accounting and quality-qualified efficiency criteria.
 
-This replaces the earlier four-object/three-seed and texture-factor proposals
-below as the active study. P0 secondary analysis can continue, but prospective
-asset selection, alternate-frame generation and multi-seed replication are
-backlog directions rather than additional requirements for the six-object pilot.
-The older roadmap is retained as planning context, not a second active budget.
+These designs and the four-object/three-seed roadmap below are retained as
+planning history, not active allocations. The subsequent three-new-object subset
+has already been evaluated; all known outcomes remain exploratory. Old historical
+A geometry cannot supply fresh A trials or missing authoring costs for the adopted
+main contract. A formal H1 interaction still needs its declared balanced low/high
+cohort; the currently suggested three-new-chair replication pilot does not complete
+that design. Freeze actual enrollment before any new generation.
 
 ## 1. Current evidence and the next research question
 
@@ -60,16 +78,17 @@ Two bounded findings are already available:
    visible-mask IoU from 0.6855 to 0.8669 +/- 0.0101 on one Office48 chair.
    The cabinet changed from 0.2572 to 0.2586 +/- 0.0046: no clear improvement.
 
-The primary next question is: **Does the chair improvement repeat on new objects,
-and can development-view verification select a useful asset route without using
-evaluation feedback?** This joins Directions 1, 2 and 5. Directions 3 and 4 are
-secondary explanations/interventions when a failure audit supports them.
+The primary next questions are: **Does the chair improvement repeat on new
+objects, and does SAM reduce measured time or tokens at comparable quality?**
+The adopted plan joins Directions 1, 2 and 5. Verification-guided selection is a
+later study; Directions 3 and 4 are secondary explanations/interventions when a
+failure audit supports them.
 
 This is an object-quality extension with reviewed inputs. Do not present it as
 an independent end-to-end AHa-3D agent benchmark, a full-room accepted result,
 or a benchmark of training a new model.
 
-## 2. Ordered experiment matrix
+## 2. Earlier experiment matrix (backlog, not an active allocation)
 
 | Priority | Experiment | Additional SAM generations | Main decision |
 | --- | --- | ---: | --- |

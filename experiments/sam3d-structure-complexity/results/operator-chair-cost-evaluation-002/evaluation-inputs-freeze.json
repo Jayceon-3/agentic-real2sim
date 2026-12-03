@@ -1,0 +1,27 @@
+{
+  "status": "frozen_before_evaluation_render",
+  "created_at_utc": "2026-12-02T22:01:03.947534+00:00",
+  "preflight_sha256": "1672fb186d991ebde901ede6a07cecc8aa6a326ac3622f7b53f6689863f6bc57",
+  "checks": {
+    "checks/A.json": "410c8169a7bc3dfd23c8d738e5dab59a30900d832e9a6856f557428b8f3e4497",
+    "checks/B.json": "8fab020a8e9711afebf251f87faf55507b8994a91a6c200e0dbf8921644deb58"
+  },
+  "scene_paths": {
+    "A": {
+      "path": "outputs/operator-chair-cost/paired-alignment-003/A/scenes/operator-chair/scene.blend",
+      "sha256": "eb7a7045a6c7bf8e12634df7a55a78d10c2287885c171aae69e9119b0dfdc4e6"
+    },
+    "B": {
+      "path": "outputs/operator-chair-cost/paired-alignment-003/B/scenes/operator-chair/scene.blend",
+      "sha256": "c685bd4598830679dd29547df9de9686f068207f2e146654f1b800e9ae284109"
+    }
+  },
+  "evaluation_frames": [
+    45,
+    240,
+    302
+  ],
+  "static_diagnostics_fully_accepted": false,
+  "geometry_changes": false,
+  "placement_changes": false
+}

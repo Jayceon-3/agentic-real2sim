@@ -1,6 +1,6 @@
 # SAM 3D Objects: Integration Progress and Performance Evaluation
 
-Updated: November 29, 2026. Dates in the narrative use America/New_York;
+Updated: December 2, 2026. Dates in the narrative use America/New_York;
 raw reports retain their original timestamps. This is a report and presentation
 source document, based on repository code, commit history, local artifacts and
 the supplied Great Lakes failure logs. It is not a claim of final scene acceptance.
@@ -9,6 +9,25 @@ Compact Git-reporting archives are available for the
 [original fixed-A comparison](../experiments/office48-sam3d-ab/results/a-run-001/README.md)
 and [new three-object evaluation](../experiments/sam3d-structure-complexity/results/evaluation-001/README.md).
 Full `outputs/` artifact links below require separately transferred local data.
+
+The dedicated [Direction 1 results document](DIRECTION1_SAM3D_INTEGRATION_RESULTS.md)
+consolidates all five Office48 targets as main integration/effectiveness cases,
+using seed 42 and explicit A provenance. It separates SAM runtime/reuse evidence
+from the subsequent known-chair supplement's recorded asset-phase cost comparison.
+That supplement shows fewer measured task tokens with slower cold production;
+complete workflow savings remain unmeasured. This is the current reporting
+deliverable; additional cohorts are optional future studies.
+
+December 1 protocol clarification: the +0.181362 guest-chair gain uses historical
+A and a three-seed B mean; +0.056229 for the operator chair uses fresh unblinded
+A and one B seed. These are two local observations, not identical baseline trials.
+The [protocol audit](STATIC_AB_PROTOCOL_AUDIT.md) distinguishes common pipeline
+stages from baseline identity and reports a seed-42 cross-check (+0.192804 for
+the historical guest chair). No frozen result was changed. The user selected fresh
+procedural A for future primary cohorts on December 1; the
+[adopted main protocol](STATIC_AB_MAIN_PROTOCOL.md) and
+[quality/cost plan](SAM3D_QUALITY_COST_PLAN.md) govern new work. Existing rows retain
+their historical/unblinded status and incomplete cost coverage.
 
 ## 1. Executive summary
 
@@ -314,6 +333,83 @@ Evidence: [final report](../outputs/sam3d-structure-complexity/evaluation-001/RE
 [plot](../outputs/sam3d-structure-complexity/evaluation-001/figures/comparison.png),
 [operation log](../outputs/sam3d-structure-complexity/evaluation-001/OPERATION_LOG.md),
 and [evaluation procedure](../experiments/sam3d-structure-complexity/EVALUATION.md).
+
+### 1.6 December 1: prospective workflow cost collector
+
+Added [costs.py](../scripts/sam3d_objects/costs.py) and its
+[usage guide](../scripts/sam3d_objects/COST_COLLECTION.md) for the adopted fresh-A
+main protocol. The collector records inclusive asset/post clocks, diagnostic
+tool spans, actual raw provider usage/mappings, failed calls and separate manual/
+device observations. Explicit call-count attestations and candidate-freeze hashes
+prevent missing usage or unrelated quality evidence from silently supporting a
+cost-win report. Missing data remain null, not zero.
+
+The B runner has an optional terminal-batch import hook; newly packed bundles
+bind the collector source. Initialization is apportioned over actual attempted
+new requests, including failures. Reports preserve cold estimates, resident costs,
+the enrolled roster and failed/unstarted cases, with separate time/token outcomes
+under the existing 0.02 quality margins and static gate. Runtime-only receipts
+cannot become full workflow clocks.
+
+This is measurement infrastructure, not a new efficiency result. CPU tests cover
+accounting, failure preservation, concurrent writers and the optional B hook.
+No model generation, provider API call, alignment or evaluation was launched.
+An actual isolated-agent/provider integration and measurement rehearsal are still
+needed before a fully instrumented cohort; old missing authoring costs remain
+unmeasured.
+
+### 1.7 December 1: operator-chair cost supplement prepared
+
+Prepared the [single-chair B runbook](../experiments/sam3d-structure-complexity/OPERATOR_CHAIR_COST_B.md)
+and a generation-only one-request bundle at
+`outputs/operator-chair-cost/b-inputs-001`. The packer/runner now accepts a frozen
+case subset, preserving the default three-case route. This supplement uses the
+same operator-chair frame-225 RGB/mask and seed 42, with a new output directory
+and full cold initialization charged to N=1.
+
+Added [codex_usage.py](../scripts/sam3d_objects/codex_usage.py) to capture a fresh
+CLI task's raw stream, prompt, wall time and task-level terminal usage without
+mislabeling it as a single API call. The B dispatch prompt/schema limits evidence
+to the frozen generation packet. CLI dispatch, GPU execution and later native
+review remain separate measured components. This preparation did not run a
+paid CLI task, submit a GPU job, generate a new mesh or change existing scores.
+
+### 1.8 December 2: known-chair quality and asset-cost supplement completed
+
+Completed the new operator-chair pair through native review, matched import and
+alignment on frames 30/270, pre-evaluation scene rechecks/freeze, and fixed-view
+scoring on frames 45/240/302. Mask IoU is A 0.580797 versus B 0.646048; Boundary
+IoU is 0.184254 versus 0.248763. Both improve for B in all three views. Both
+scenes retain 359 checked non-target objects and the full 303-frame camera track.
+Static checks report zero errors/warnings but retain A's facing/open-geometry
+and B's facing unverified entries; neither is fully accepted.
+
+The retrospective [cost summary](../experiments/sam3d-structure-complexity/cost_summary.py)
+verifies the immutable quality/native identities, original cost-ledger chain,
+usage artifacts and terminal task token summaries. It records asset production
+through native technical/LLM review separately from placement and evaluation:
+
+| Recorded endpoint | A | B |
+| --- | ---: | ---: |
+| Asset component seconds, including known failures/recovery and cold startup | 281.499 | 486.690 |
+| Completed CLI task tokens | 451,954 | 71,506 |
+| Successful placement component seconds | 175.240 | 365.080 |
+| Successful evaluation component seconds | 57.759 | 99.852 |
+
+The engineering quality gate passes. B's recorded task tokens fall 84.18%, while
+cold asset component time increases 72.89%; startup is charged fully to one
+attempt and no warm request was measured. Missing failed-task usage and manual/
+supervisory costs remain unmeasured, not zero. Cached/reasoning subsets and nested
+timers are not double-counted. Earlier diagnostic attempts and the interrupted
+render are disclosed separately. A's external support recovery and B's failed
+dispatch validation remain protocol deviations.
+
+This is one new asset realization of a known physical target, not another object
+or a fully autonomous matched trial. No new generation, paid CLI call, alignment
+or rendering was launched during cost synthesis. The [full quality/cost report](OPERATOR_CHAIR_QUALITY_COST_RESULTS.md)
+and [compact cost archive](../experiments/sam3d-structure-complexity/results/operator-chair-cost-summary-001/README.md)
+preserve the bounded conclusion and reproduction command; original five-case
+results and frozen quality archives remain unchanged.
 
 ## 2. Starting point and contribution relative to AHa-3D
 
@@ -834,22 +930,22 @@ bash -n experiments/sam3d-model-reuse/run.sbatch
 
 ## 9. Next experiments, in priority order
 
-**Active scope update (November 29):** the next study now targets H1/H3 with
-a proposed three-low/three-high shortlist retaining the completed Office48
-cabinet/chair plus four additional targets, with low texture controlled and one
-primary SAM seed (42) per object. See the
-[object shortlist](../experiments/sam3d-structure-complexity/OBJECT_SHORTLIST.md).
-Structure groups need source-only review; the known chair gain cannot determine
-its group. New efficiency evidence initially has four timed A/B pairs; original
-A authoring time for the two old cases remains unmeasured. The
-[active protocol](../experiments/sam3d-structure-complexity/README.md) supersedes
-the earlier four-object/three-seed proposal in the roadmap below. It separates
-complexity-dependent quality gains from quality-qualified workflow-cost savings;
-no future result is claimed.
+**Active scope update (December 1):** future primary cohorts use the adopted
+[fresh-A main protocol](STATIC_AB_MAIN_PROTOCOL.md). The current
+[quality and cost plan](SAM3D_QUALITY_COST_PLAN.md) recommends complete cost
+instrumentation first, followed by source-preselected new chair designs to
+measure both quality replication and comparable-quality time/token savings.
+The November 29 mixed historical/new shortlist, original low/high 3+3 design
+and four-object/three-seed roadmap below remain planning history. They are not
+additional active allocations. The completed cases retain their original
+baseline/exposure limits and missing costs; they cannot become fresh independent
+trials through relabeling. A formal complexity interaction would still require
+balanced eligible low/high enrollment; no future result is claimed.
 
 
-The immediate goal is a stronger, falsifiable quality conclusion or a verified
-system improvement, not a positive result for every target. The detailed
+The earlier roadmap below provides backlog context. The immediate goal is a
+stronger, falsifiable quality conclusion or a verified system improvement, not a
+positive result for every target. The detailed
 [follow-up plan](SAM3D_NEXT_EXPERIMENTS.md) maps the initial five directions onto
 explicit hypotheses, budgets, controls, outcomes and stopping rules.
 

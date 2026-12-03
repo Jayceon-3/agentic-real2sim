@@ -1,9 +1,20 @@
 # Generate the three prepared B assets on Great Lakes
 
+For the December 1 single-operator-chair cost supplement, use
+[OPERATOR_CHAIR_COST_B.md](OPERATOR_CHAIR_COST_B.md). It runs only one request and
+preserves a measured Codex dispatch phase separately from cold SAM runtime.
+
 Scope: desk, operator chair and chandelier, one seed (42) each. A is not run.
 The monitor is deferred. The desk is rubric-borderline and is not a low-group
 H1 target; this can still be an explicitly exploratory asset-generation batch.
 Source-mask/thin/emissive/view limitations remain in the preparation record.
+
+December 1 instrumentation: newly packed bundles also include `code/costs.py`.
+The runner accepts optional `--cost-ledger /absolute/path/to/existing-ledger` to
+import terminal runtime receipts, including failures. See the
+[cost collection guide](../../scripts/sam3d_objects/COST_COLLECTION.md) for
+prospective asset/post clocks and actual LLM usage. This flag alone does not
+measure full B workflow cost; do not rerun the completed pilot for bookkeeping.
 
 ## 1. Portable package
 
@@ -55,7 +66,7 @@ export STRUCT_B_OUT="$STRUCT_B_BASE/B-generation-001"
 )
 ```
 
-Expected: `B_BUNDLE_VERIFIED 3 requests; seed 42; no model or CUDA loaded`.
+Expected: `B_BUNDLE_VERIFIED 3 request(s); seed 42; no model or CUDA loaded`.
 If the archive was already extracted, verify the existing bundle directly;
 do not extract over it. An input-preflight failure is not successful generation.
 No missing environment variable should resolve to `/outputs`; sourcing paths

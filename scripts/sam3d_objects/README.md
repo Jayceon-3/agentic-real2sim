@@ -5,6 +5,10 @@ reference building, GPU allocation and result packaging, start with the
 [staged Great Lakes workflow](WORKFLOW.md). This page documents the lower-level
 single-request inference wrapper, which remains usable independently.
 
+For prospective A/B workflow clocks, actual provider usage and SAM batch startup
+accounting, use [COST_COLLECTION.md](COST_COLLECTION.md). Runtime logs alone do not
+measure the complete agent workflow or establish zero B token use.
+
 This wraps the inference route exercised in the Great Lakes official-input smoke
 test: upstream commit `f91db411c50efee93d8db7aeb323885650f6f722`, Python 3.11,
 Torch 2.5.1+cu121, one A40, cluster CUDA module `cuda/12.1.1`, and locally built

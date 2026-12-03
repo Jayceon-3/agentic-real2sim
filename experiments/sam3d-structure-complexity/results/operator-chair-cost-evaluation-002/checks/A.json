@@ -1,0 +1,81 @@
+{
+  "condition": "A",
+  "scene_sha256": "eb7a7045a6c7bf8e12634df7a55a78d10c2287885c171aae69e9119b0dfdc4e6",
+  "preflight_sha256": "1672fb186d991ebde901ede6a07cecc8aa6a326ac3622f7b53f6689863f6bc57",
+  "integrity": {
+    "status": "passed",
+    "non_target_objects_checked": 359,
+    "non_target_differences": [],
+    "topology_unchanged": true,
+    "max_world_vertex_error_m": 2.605650228915124e-07,
+    "support_min_z": 0.017999999225139618,
+    "camera_check": {
+      "frames_checked": 303,
+      "maximum_c2w_element_error": 4.902082280655584e-07,
+      "maximum_K_element_error_px": 1.0798397972470184,
+      "pixel_aspect_policy": "fixed median fx/fy; keyed lens and shifts",
+      "pixel_aspect_xy": [
+        1.0,
+        1.001308798789978
+      ]
+    },
+    "saved_scene_modified": false
+  },
+  "static": {
+    "summary": {
+      "status": "incomplete",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "unverified": 2
+      },
+      "objects": 37,
+      "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+      "accepted": false
+    },
+    "target_issues": [
+      {
+        "severity": "unverified",
+        "code": "facing",
+        "objects": [
+          "furniture/chair-operator"
+        ],
+        "message": "Orientation not authored or reviewed",
+        "next_action": "Use the existing facing contract and source-view evidence; rerun after correcting the complete root.",
+        "evidence": {}
+      },
+      {
+        "severity": "unverified",
+        "code": "open_geometry",
+        "objects": [
+          "furniture/chair-operator"
+        ],
+        "message": "Some components are not closed two-manifold surfaces; inside/outside tests are unavailable for them.",
+        "next_action": "Review surface-overlap warnings; use closed collision geometry for volume certification.",
+        "evidence": {}
+      }
+    ],
+    "issues": [
+      {
+        "severity": "unverified",
+        "code": "facing",
+        "objects": [
+          "furniture/chair-operator"
+        ],
+        "message": "Orientation not authored or reviewed",
+        "next_action": "Use the existing facing contract and source-view evidence; rerun after correcting the complete root.",
+        "evidence": {}
+      },
+      {
+        "severity": "unverified",
+        "code": "open_geometry",
+        "objects": [
+          "furniture/chair-operator"
+        ],
+        "message": "Some components are not closed two-manifold surfaces; inside/outside tests are unavailable for them.",
+        "next_action": "Review surface-overlap warnings; use closed collision geometry for volume certification.",
+        "evidence": {}
+      }
+    ]
+  }
+}

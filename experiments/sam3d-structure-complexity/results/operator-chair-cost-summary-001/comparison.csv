@@ -1,0 +1,3 @@
+condition,asset_component_seconds,post_component_seconds,evaluation_component_seconds,post_diagnostic_measured_seconds,evaluation_diagnostic_measured_seconds,input_tokens,cached_input_tokens,output_tokens,reasoning_output_tokens,total_tokens
+A,281.49904628099785,175.24021990200163,57.759479838999994,49.26874607699938,16.608243726000012,441491,367104,10463,3101,451954
+B,486.69010952492863,365.07965320199764,99.85231012400004,0,17.379353818000027,70565,23552,941,351,71506
