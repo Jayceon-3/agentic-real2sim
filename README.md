@@ -58,6 +58,16 @@ data/            Data acquisition and provenance instructions
 third_party/aha-3d/  Upstream baseline pinned as a Git submodule
 ```
 
+## Task map
+
+| Task | Topic | Code | Results |
+| --- | --- | --- | --- |
+| 1 | SAM 3D Objects as an asset tool; Office48 A/B | [scripts/sam3d_objects/](scripts/sam3d_objects/README.md) | [A/B pipeline](docs/STATIC_AB_PIPELINE.md), [progress summary](docs/SAM3D_OBJECTS_PROGRESS.md) |
+| 2 | Geometric (silhouette) verifier | [scripts/geometric_verifier/](scripts/geometric_verifier/README.md) | [EXP-002 v6](experiments/geometric-verifier/exp002-v6/README.md) |
+| 3 | Source-frame selection | [experiments/task3_frame_selection/](experiments/task3_frame_selection/README.md) | [report](experiments/task3_frame_selection/REPORT.md) |
+| 4 | Scale and placement audit | [scripts/audit_blender_placement.py](scripts/audit_blender_placement.py), [scripts/eval_pi3x_tum_ate.py](scripts/eval_pi3x_tum_ate.py) | [Task 4 scale audit](experiments/task4-scale-audit/README.md) |
+| 5 | Verifier-guided repair loop | [scripts/repair/](scripts/repair/README.md) | [repair README](scripts/repair/README.md) |
+
 ## Experiment records
 
 For the complete static-object A/B process, start with the
