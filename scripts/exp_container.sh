@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run a command inside the experiment container, with one exp-* worktree writable.
+# Run a command inside the experiment container, with one exp-* checkout writable.
 # Usage: scripts/exp_container.sh [--record DIR] [--input PATH]... WORKTREE_NAME [COMMAND...]
 #   e.g. scripts/exp_container.sh exp-baseline bash
 #        scripts/exp_container.sh --record experiments/EXP-007-x \
@@ -7,8 +7,10 @@
 #            codex exec --dangerously-bypass-approvals-and-sandbox "..."
 #
 # Build the image once: docker build --build-arg USERNAME=$(id -un) --build-arg USER_UID=$(id -u) -t aha3d-exp:latest docker/
-# Writable inside the container: the chosen worktree, its git metadata, a fresh
-# Codex home and the Hugging Face cache. Everything else that is mounted is
+# The checkout must come from scripts/make_exp_worktree.sh (a standalone clone of
+# one commit); the dev checkout and its git history are not mounted.
+# Writable inside the container: the chosen checkout, a fresh Codex home and the
+# Hugging Face cache. Everything else that is mounted is
 # read-only; the rest of the host filesystem is not visible at all.
 #
 # Inputs: nothing from this repository's outputs/, data/ or scripts/ is mounted
@@ -35,14 +37,12 @@ while [[ "${1:-}" == --* ]]; do
 done
 NAME="${1:?worktree name, e.g. exp-baseline}"; shift
 WT="$PROJ/$NAME"
-[[ -d "$WT" && "$NAME" == exp-* ]] || { echo "No exp-* worktree at $WT" >&2; exit 1; }
-DEV="$PROJ/third_party/aha-3d"
-# Worktree metadata lives in the submodule's git dir (under the superproject's .git/modules).
-GIT_COMMON="$(git -C "$DEV" rev-parse --path-format=absolute --git-common-dir)"
+[[ -d "$WT" && "$NAME" == exp-* ]] || { echo "No exp-* checkout at $WT" >&2; exit 1; }
+[[ -d "$WT/.git" ]] || { echo "$WT is a git worktree of the dev checkout, which would expose other conditions; recreate it with scripts/make_exp_worktree.sh" >&2; exit 1; }
 H="$HOME"
 NVM_BIN="$(dirname -- "$(command -v codex)")"
 NVM_ROOT="$(cd -- "$NVM_BIN/../.." && pwd -P)"
-BLENDER_DIR="$(dirname -- "$(source "$DEV/kimodo_blender/env.local.sh" && echo "$BLENDER_BIN")")"
+BLENDER_DIR="$(dirname -- "$(source "$WT/kimodo_blender/env.local.sh" && echo "$BLENDER_BIN")")"
 IMAGE="${EXP_IMAGE:-aha3d-exp:latest}"
 
 # Run records and Codex state are never inputs: they describe other runs.
@@ -73,9 +73,9 @@ auth_at_start="$(sha256sum "$H/.codex/auth.json" | cut -d' ' -f1)"
 awk '/^\[/{exit} /^[A-Za-z_][A-Za-z0-9_]* *=/' "$H/.codex/config.toml" > "$CH/config.toml"
 
 tty=(); [[ -t 0 && -t 1 ]] && tty=(-it)
-# The submodule's .runtime and external/* may be symlinks to an existing install
-# elsewhere; mount their real targets read-only at the same paths.
-for link in "$DEV/.runtime" "$DEV"/external/*; do
+# The checkout's .runtime and external/* are symlinks to the shared install;
+# mount their real targets read-only at the same paths.
+for link in "$WT/.runtime" "$WT"/external/*; do
   if [[ -L "$link" ]]; then
     real="$(readlink -f -- "$link")"
     [[ -e "$real" ]] && extra+=(-v "$real:$real:ro")
@@ -87,12 +87,10 @@ done
 status=0
 docker run --rm "${tty[@]}" --gpus all --init \
   --security-opt seccomp=unconfined --security-opt apparmor=unconfined \
-  --user "$(id -u):$(id -g)" --hostname "aha3d-$NAME" \
+  --user "$(id -u):$(id -g)" --hostname aha3d-exp \
   -e HOME="$H" -e TERM="${TERM:-xterm}" \
   -e PATH="$PROJ/experiments/bin:$NVM_BIN:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
   -e CODEX_SHIM_LOG="$H/.codex/shim.log" \
-  -v "$DEV:$DEV:ro" \
-  -v "$GIT_COMMON:$GIT_COMMON" \
   -v "$WT:$WT" \
   -v "$PROJ/experiments/bin:$PROJ/experiments/bin:ro" \
   "${extra[@]}" \
