@@ -191,8 +191,10 @@ class SilhouetteVerifier:
         for prefix in self.exclude_collections:
             command += ["--exclude-collection", prefix]
         cameras = json.loads((self.prepared_dir / "views.json").read_text()).get("cameras")
-        if cameras and Path(cameras).is_file():
-            command += ["--cameras", str(Path(cameras).resolve())]
+        if cameras:  # a relative name is beside views.json, so a views folder can be copied
+            cameras = self.prepared_dir / cameras
+            if cameras.is_file():
+                command += ["--cameras", str(cameras.resolve())]
         self._run("render_masks_blender.py", command, out_dir)
         return out_dir / "rendered_masks"
 

@@ -97,6 +97,7 @@ class PrepareTest(unittest.TestCase):
 
         views = json.loads((out / "views/views.json").read_text())
         self.assertEqual(views["cameras_sha256"], ov.sha(out / "views/cameras.json"))
+        self.assertEqual(views["cameras"], "cameras.json")  # relative, so the folder can be copied
         self.assertEqual(views["views"][0]["camera"], cameras["frames"][0])
         self.assertEqual(views["views"][1]["image_sha256"], ov.sha(out / "views/source_frames/000002.png"))
 

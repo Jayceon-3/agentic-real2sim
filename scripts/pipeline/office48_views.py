@@ -119,7 +119,7 @@ def prepare(bundle, out, seed=42):
         records.append({"source_frame": frame, "array_slot": slot, "image": name,
                         "image_sha256": images[frame][1], "camera": camera})
     (out / "views" / "views.json").write_text(json.dumps({
-        "schema_version": 1, "image_size_wh": size, "cameras": str(cameras_path),
+        "schema_version": 1, "image_size_wh": size, "cameras": cameras_path.name,  # relative: the folder can be copied
         "cameras_sha256": sha(cameras_path),
         "pixel_policy": "Bundle source frames copied unchanged", "views": records}, indent=2) + "\n")
 
