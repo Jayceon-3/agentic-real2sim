@@ -86,6 +86,39 @@ presentation. Scores in the comparison come from the per-object rooms, and
 objects can occlude each other differently once merged, so score the merged
 room again before quoting a number for it.
 
+## Use by the reconstruction agent
+
+What reaches Codex is a 39-line addition to AHa-3D's `blender-roomkit` skill,
+kept here as [agent/skill-select-repair.patch](agent/skill-select-repair.patch)
+because the AHa-3D submodule points at a repository we cannot push to. Condition
+`cond/select-repair` is AHa-3D `82f4b11` plus that patch:
+
+```bash
+git -C third_party/aha-3d switch -c task5/select-repair 82f4b11
+git -C third_party/aha-3d apply ../../scripts/pipeline/agent/skill-select-repair.patch
+git -C third_party/aha-3d commit -am "feat: select and repair objects in layout review"
+git -C third_party/aha-3d tag cond/select-repair
+git -C third_party/aha-3d switch --detach 82f4b11
+scripts/make_exp_worktree.sh exp-NNN cond/select-repair
+```
+
+The skill tells the agent to run `select_asset.py`, then `repair_object.py`, on
+an object during layout review. It applies only where the run's checkout holds
+these given inputs (prompts do not name the tools):
+
+| Folder in the checkout | Content |
+| --- | --- |
+| `references/object_masks/<scene_id>/<object_id>/` | Development-view masks; required for either tool |
+| `references/object_candidates/<scene_id>/<object_id>/<name>.blend` | Alternative versions of the object, one saved room each; enables selection |
+| `references/object_views/<scene_id>/` | Prepared views, for reconstructions other than AHa-3D TUM runs |
+
+Evaluation masks are never placed in the checkout. Mount the tools with
+`--input scripts/pipeline --input scripts/repair --input scripts/geometric_verifier`
+([run protocol](../../experiments/README.md)). Each alternative is a whole room
+that differs in one object, so a run handles one object; `merge_objects.py`
+combines the results afterwards. This condition replaces the desk-only pilot
+(`ours-v1`, [../repair/agent/skill-ours-v1.patch](../repair/agent/skill-ours-v1.patch)).
+
 ## Tests
 
 ```bash

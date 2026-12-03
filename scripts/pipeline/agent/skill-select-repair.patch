@@ -1,0 +1,50 @@
+diff --git a/.agents/skills/blender-roomkit/SKILL.md b/.agents/skills/blender-roomkit/SKILL.md
+index a0dd31d..f3c7523 100644
+--- a/.agents/skills/blender-roomkit/SKILL.md
++++ b/.agents/skills/blender-roomkit/SKILL.md
+@@ -43,6 +43,45 @@ verdict does not complete this step. Include other dominant and user-flagged ite
+ - Repair a mismatch: hold reviewed cameras fixed, edit one complete object root
+   or structural plane, then compare affected objects in plan and source views.
+   Use separate stable IDs for furniture and structure.
++- Choose and correct an object from reference masks: when
++  `references/object_masks/<scene_id>/<object_id>/` exists, run the silhouette
++  tools on the saved candidate before the image review of that object. They
++  render the object in the source cameras and score it against the masks
++  (mean IoU). Add `--views references/object_views/<scene_id>` to both commands
++  when that folder exists.
++
++  1. Select. If `references/object_candidates/<scene_id>/<object_id>/` holds
++     alternative versions of this object (one saved room per version,
++     `<name>.blend`, for example `sam3d.blend` built with SAM 3D Objects),
++     compare them with your candidate:
++
++     ```bash
++     source kimodo_blender/env.local.sh
++     "$PI3X_MESH_PY" ../scripts/pipeline/select_asset.py --object-id <object_id> \
++       --candidate procedural=<candidate.blend> \
++       --candidate <name>=references/object_candidates/<scene_id>/<object_id>/<name>.blend \
++       --reference references/object_masks/<scene_id>/<object_id> \
++       --out runs/<scene_id>/select/<object_id>_<candidate_version>
++     ```
++
++     Read `selection.json` and continue from `selected_scene`. A generated mesh
++     is not editable part by part; record which version was selected.
++
++  2. Repair. Correct the size and position of the selected version:
++
++     ```bash
++     "$PI3X_MESH_PY" ../scripts/repair/repair_object.py --scene <selected.blend> \
++       --object-id <object_id> \
++       --reference references/object_masks/<scene_id>/<object_id> \
++       --out runs/<scene_id>/repair/<object_id>_<candidate_version>
++     ```
++
++     It tries bounded uniform-scale and translation corrections. Read
++     `report.json`. If `improved` is true, continue from `repaired.blend` as a
++     new distinct candidate; otherwise keep the selected one.
++
++  The tools report scores, not acceptance: all other checks and reviews still
++  apply to the result.
+ 
+ Use [layout inspection](../../../docs/LAYOUT_INSPECTION.md#object-review-default-and-repair-loop)
+ for commands and evidence requirements, from the first reconstruction blockout.
