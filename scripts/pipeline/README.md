@@ -17,6 +17,7 @@ reported on separate evaluation views that neither step has seen.
 | [select_asset.py](select_asset.py) | Score candidate scenes of one object, select the highest | Python + Blender, numpy, Pillow, jsonschema |
 | [../repair/repair_object.py](../repair/repair_object.py) | Repair scale and position of the selected object | same |
 | [compare_policies.py](compare_policies.py) | Main comparison: five conditions per object, scored on held-out views | same |
+| [merge_objects.py](merge_objects.py) | Collect the chosen objects from their rooms into one room | Blender |
 
 ## Select between candidates
 
@@ -64,6 +65,26 @@ The score is the Task 2 CPU silhouette IoU, without ignore regions. Task 1's
 published A/B numbers use a Cycles object-index render and ignore regions, so
 they need not match to the last digit; compare the two on the unrepaired
 candidates before reporting.
+
+## One room with every chosen object
+
+Selection and repair leave each object in its own copy of the room. To show the
+result as one scene:
+
+```bash
+blender -b base/room.blend --python scripts/pipeline/merge_objects.py -- \
+    --take chair_front_guest=outputs/pipeline/main-001/chair/repair-sam3d/repaired.blend \
+    --take desk_front_1=outputs/pipeline/main-001/desk/repair-procedural/repaired.blend \
+    --out outputs/pipeline/final-room
+```
+
+Each taken object replaces the object with the same `instance_id` in the base
+room, keeping its parts, materials and world placement; `merge_log.json` records
+the sources. Nothing else in the base room changes: an object resting on a
+replaced one stays where the base room had it. The merged room is for
+presentation. Scores in the comparison come from the per-object rooms, and
+objects can occlude each other differently once merged, so score the merged
+room again before quoting a number for it.
 
 ## Tests
 
