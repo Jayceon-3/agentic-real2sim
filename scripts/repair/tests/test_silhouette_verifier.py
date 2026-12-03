@@ -164,6 +164,42 @@ class RealSceneTest(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 verifier.verify(SCENE, tmp / "clean")  # outputs are never replaced
 
+    def test_excluded_collection_does_not_occlude(self):
+        """A box around the desk in a reference-only collection hides it unless excluded."""
+        add_box = """
+import bpy, sys
+from mathutils import Vector
+scene = bpy.context.scene
+root = [o for o in scene.objects if o.get("instance_id") == "desk_front_1"][0]
+corners = [o.matrix_world @ Vector(c) for o in [root, *root.children_recursive]
+           if o.type == "MESH" for c in o.bound_box]
+low = Vector(min(c[i] for c in corners) for i in range(3))
+high = Vector(max(c[i] for c in corners) for i in range(3))
+bpy.ops.mesh.primitive_cube_add(size=1, location=(low + high) / 2)
+box = bpy.context.object
+box.scale = (high - low) * 1.1
+for collection in list(box.users_collection):
+    collection.objects.unlink(box)
+reference_only = bpy.data.collections.new("REFERENCE_ONLY - test")
+scene.collection.children.link(reference_only)
+reference_only.objects.link(box)
+bpy.ops.wm.save_as_mainfile(filepath=sys.argv[-1])
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            boxed = tmp / "boxed.blend"
+            subprocess.run([BLENDER, "-b", str(SCENE), "--python-expr", add_box, "--", str(boxed)],
+                           check=True, capture_output=True)
+            verifier = sv.SilhouetteVerifier(BLENDER, tmp / "prepared")
+            verifier.reference_dir = verifier.render(SCENE, tmp / "reference")
+            with self.assertRaisesRegex(RuntimeError, "empty target projection"):
+                verifier.verify(boxed, tmp / "occluded")
+            verifier.exclude_collections = ("REFERENCE_ONLY",)
+            record = verifier.verify(boxed, tmp / "excluded")["objects"][0]
+            self.assertEqual((record["status"], record["score"]), ("pass", 1.0))
+            report = json.loads((tmp / "excluded/render_reports/000000.json").read_text())
+            self.assertEqual(report["excluded_collections"], ["REFERENCE_ONLY"])
+
     def test_other_object_through_prepared_views(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)

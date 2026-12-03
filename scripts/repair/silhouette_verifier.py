@@ -118,10 +118,12 @@ class SilhouetteVerifier:
 
     def __init__(self, blender, prepared_dir, reference_dir=None, pass_iou=PASS_IOU,
                  diagnose=diagnose_metrics.diagnose, baseline_root=None,
-                 object_id=OBJECT_ID, frames=None, views=None):
+                 object_id=OBJECT_ID, frames=None, views=None, exclude_collections=()):
         """`views` is an already prepared views directory; without it the EXP-002
         archive under `baseline_root` is prepared into `prepared_dir`. `frames`
-        defaults to the frames of the reference masks, else FRAMES."""
+        defaults to the frames of the reference masks, else FRAMES.
+        `exclude_collections`: name prefixes of collections left out of the render."""
+        self.exclude_collections = tuple(exclude_collections or ())
         self.blender = str(blender)
         self.views = Path(views).resolve() if views else None
         self.prepared_dir = self.views or Path(prepared_dir).resolve()
@@ -179,6 +181,8 @@ class SilhouetteVerifier:
                    "--python-exit-code", "1", "--python", str(TASK2 / "render_masks_blender.py"),
                    "--", "--scene", str(Path(scene).resolve()), "--object-id", self.object_id,
                    "--frames", ",".join(map(str, self.frames)), "--out", str(out_dir)]
+        for prefix in self.exclude_collections:
+            command += ["--exclude-collection", prefix]
         cameras = json.loads((self.prepared_dir / "views.json").read_text()).get("cameras")
         if cameras and Path(cameras).is_file():
             command += ["--cameras", str(Path(cameras).resolve())]
@@ -212,6 +216,8 @@ def main(argv=None):
     parser.add_argument("--object-id", default=OBJECT_ID, help="authored instance_id of the object")
     parser.add_argument("--frames", help="comma-separated source frames; default: those of --reference")
     parser.add_argument("--views", type=Path, help="prepared views directory (views.json, source_frames/)")
+    parser.add_argument("--exclude-collection", action="append", default=[], metavar="PREFIX",
+                        help="treat collections whose name starts with PREFIX as hidden, e.g. reference-only geometry (repeatable)")
     parser.add_argument("--pass-iou", type=float, default=PASS_IOU)
     parser.add_argument("--blender")
     args = parser.parse_args(argv)
@@ -221,7 +227,8 @@ def main(argv=None):
             raise RuntimeError(f"output already exists: {args.out}")
         verifier = SilhouetteVerifier(find_blender(args.blender), args.out / "prepared",
                                       args.reference, args.pass_iou, object_id=args.object_id,
-                                      frames=frames, views=args.views)
+                                      frames=frames, views=args.views,
+                                      exclude_collections=args.exclude_collection)
         if args.render_reference:
             print(f"silhouette_verifier: reference masks -> {verifier.render(args.scene, args.out)}")
             return 0

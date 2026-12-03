@@ -124,10 +124,12 @@ def target_meshes(root):
     return {o.name for o in [root, *root.children_recursive] if o.type == "MESH"}
 
 
-def collect_geometry(scene, root, expected_parts=None):
+def collect_geometry(scene, root, expected_parts=None, excluded=()):
+    """`excluded`: name prefixes of collections to treat as hidden from render."""
     allowed = set()
     def visit(collection, hidden=False):
-        hidden = hidden or collection.hide_render
+        hidden = (hidden or collection.hide_render
+                  or collection.name.startswith(tuple(excluded)))
         if not hidden:
             allowed.update(o.name for o in collection.objects)
         for child in collection.children:
@@ -240,6 +242,8 @@ def main():
     parser.add_argument("--frames", help="comma-separated source frames; default: every prepared view")
     parser.add_argument("--check-archived-desk", action="store_true",
                         help="also require the archived EXP-002 v6 desk_front_1 parts and triangle count")
+    parser.add_argument("--exclude-collection", action="append", default=[], metavar="PREFIX",
+                        help="treat collections whose name starts with PREFIX as hidden, e.g. reference-only geometry (repeatable)")
     parser.add_argument("--out", type=Path, default=OUTPUT)
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
@@ -274,7 +278,8 @@ def main():
         raise ValueError("Prepared RGB provenance refers to different cameras")
     start = time.monotonic()
     bvh, solo, face_ids, target_ids, components, transforms = collect_geometry(
-        scene, root, ARCHIVED_DESK_PARTS if args.check_archived_desk else None)
+        scene, root, ARCHIVED_DESK_PARTS if args.check_archived_desk else None,
+        args.exclude_collection)
     target_parts = [c for c in components if c["target"]]
     if args.check_archived_desk and sum(c["triangles"] for c in target_parts) != ARCHIVED_DESK_TRIANGLES:
         raise ValueError("Evaluated desk differs from archived 1,128-triangle export")
@@ -315,7 +320,7 @@ def main():
             "scene_sha256_after": sha(args.scene), "cameras_sha256": cameras_hash,
             "authored_instance_id": root["instance_id"], "root_name": root.name,
             "target_components": target_parts, "scene_components": components,
-            "all_geometry_occludes": True, "shader_transparency": "Opaque first-hit surfaces",
+            "all_geometry_occludes": True, "excluded_collections": args.exclude_collection, "shader_transparency": "Opaque first-hit surfaces",
             "world_transform_applied": False, "original_mesh_transforms_unchanged": True,
             "image_size_wh": size, "frame_in_blend": 1, "camera": camera_report,
             "target_foreground_pixels": count, "target_alone_pixels": int(alone.sum()),

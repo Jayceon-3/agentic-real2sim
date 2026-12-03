@@ -87,7 +87,8 @@ def check_views(views, frames):
 
 
 def run(scene, object_id, reference, out, baseline_root=None, blender=None,
-        max_verifications=policy.StopRule().max_verifications, views=None):
+        max_verifications=policy.StopRule().max_verifications, views=None,
+        exclude_collections=()):
     scene, reference, out = Path(scene).resolve(), Path(reference).resolve(), Path(out).resolve()
     frames = silhouette_verifier.mask_frames(reference)
     if not frames:
@@ -105,7 +106,8 @@ def run(scene, object_id, reference, out, baseline_root=None, blender=None,
 
     log = run_loop.run(scene, None, out / "loop", blender=blender, verifier="silhouette",
                        reference=reference, rule=policy.StopRule(max_verifications=max_verifications),
-                       object_id=object_id, views=views)
+                       object_id=object_id, views=views,
+                       exclude_collections=exclude_collections)
     feedbacks = [json.loads(p.read_text()) for p in sorted((out / "loop").glob("verify-*/feedback.json"))]
     report = build_report(log, feedbacks, object_id, out / "repaired.blend")
     if report["improved"]:
@@ -123,11 +125,14 @@ def main(argv=None):
     parser.add_argument("--views", type=Path, help="prepared views directory (views.json, source_frames/)")
     parser.add_argument("--baseline-root", type=Path, help="TUM reconstruction holding runs/tum_office/reference32")
     parser.add_argument("--max-verifications", type=int, default=policy.StopRule().max_verifications)
+    parser.add_argument("--exclude-collection", action="append", default=[], metavar="PREFIX",
+                        help="collections left out of the renders, by name prefix, e.g. REFERENCE_ONLY (repeatable)")
     parser.add_argument("--blender")
     args = parser.parse_args(argv)
     try:
         report = run(args.scene, args.object_id, args.reference, args.out, args.baseline_root,
-                     args.blender, args.max_verifications, args.views)
+                     args.blender, args.max_verifications, args.views,
+                     args.exclude_collection)
     except (RuntimeError, OSError, ValueError) as error:
         print(f"repair_object: {error}", file=sys.stderr)
         return 1

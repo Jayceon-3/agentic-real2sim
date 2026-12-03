@@ -108,13 +108,15 @@ def mock_judge(backend, mode, pass_iou, reference=None, **_):
             mock_verifier.NAME)
 
 
-def silhouette_judge(backend, mode, pass_iou, reference=None, object_id=None, views=None):
+def silhouette_judge(backend, mode, pass_iou, reference=None, object_id=None, views=None,
+                     exclude_collections=()):
     diagnose = {"sized": diagnose_metrics.diagnose,
                 "typed": lambda views: diagnose_metrics.diagnose(views, sizes=False),
                 "score-only": silhouette_verifier.no_diagnosis}[mode]
     verifier = silhouette_verifier.SilhouetteVerifier(
         backend.blender, backend.run_dir / "prepared", pass_iou=pass_iou, diagnose=diagnose,
-        object_id=object_id or silhouette_verifier.OBJECT_ID, views=views)
+        object_id=object_id or silhouette_verifier.OBJECT_ID, views=views,
+        exclude_collections=exclude_collections)
     if reference:
         frames = silhouette_verifier.mask_frames(reference)
         if not frames:
@@ -141,7 +143,7 @@ def default_source():
 
 def run(source, inject, out, mode="sized", blender=None, pass_iou=None,
         limits=policy.Limits(), rule=policy.StopRule(), verifier="mock", reference=None,
-        object_id=None, views=None):
+        object_id=None, views=None, exclude_collections=()):
     """Inject (if a plan is given), repair and log one run. Returns the log dictionary."""
     if verifier not in VERIFIERS:
         raise ValueError(f"verifier must be one of {VERIFIERS}")
@@ -163,7 +165,8 @@ def run(source, inject, out, mode="sized", blender=None, pass_iou=None,
     backend = BlenderBackend(blender, out, verifier=None)
     judge = mock_judge if verifier == "mock" else silhouette_judge
     backend.verifier, verifier_name = judge(backend, mode, pass_iou, reference,
-                                            object_id=object_id, views=views)
+                                            object_id=object_id, views=views,
+                                            exclude_collections=exclude_collections)
     start = backend.apply("source/room.blend", plan, "candidate-000") if plan else "source/room.blend"
     log = loop.run_loop(backend, start, limits, rule)
 
@@ -204,13 +207,16 @@ def main(argv=None):
     parser.add_argument("--max-verifications", type=int, default=policy.StopRule().max_verifications)
     parser.add_argument("--object-id", help="object to verify (silhouette verifier; default desk_front_1)")
     parser.add_argument("--views", type=Path, help="prepared views directory (silhouette verifier)")
+    parser.add_argument("--exclude-collection", action="append", default=[], metavar="PREFIX",
+                        help="collections left out of silhouette renders, by name prefix (repeatable)")
     parser.add_argument("--blender")
     args = parser.parse_args(argv)
     try:
         log = run(args.source, args.inject, args.out, args.mode, args.blender, args.pass_iou,
                   rule=policy.StopRule(max_verifications=args.max_verifications),
                   verifier=args.verifier, reference=args.reference,
-                  object_id=args.object_id, views=args.views)
+                  object_id=args.object_id, views=args.views,
+                  exclude_collections=args.exclude_collection)
     except (RuntimeError, OSError, ValueError) as error:
         print(f"run_loop: {error}", file=sys.stderr)
         return 1

@@ -301,6 +301,8 @@ input of the experiment. `repair_object.py` accepts any object ID; the frames
 scored are those of the reference masks. With `--views DIR` it works on any
 reconstruction whose source views and cameras are prepared in `DIR`; without it,
 on an AHa-3D TUM reconstruction (`--baseline-root`).
+`--exclude-collection PREFIX` leaves collections out of the render by name prefix,
+for scenes that keep reference-only geometry (`REFERENCE_ONLY ...`) visible.
 
 ## Status
 
