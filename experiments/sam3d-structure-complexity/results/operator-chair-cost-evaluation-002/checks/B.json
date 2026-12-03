@@ -1,0 +1,61 @@
+{
+  "condition": "B",
+  "scene_sha256": "c685bd4598830679dd29547df9de9686f068207f2e146654f1b800e9ae284109",
+  "preflight_sha256": "1672fb186d991ebde901ede6a07cecc8aa6a326ac3622f7b53f6689863f6bc57",
+  "integrity": {
+    "status": "passed",
+    "non_target_objects_checked": 359,
+    "non_target_differences": [],
+    "topology_unchanged": true,
+    "max_world_vertex_error_m": 2.671773167151059e-07,
+    "support_min_z": 0.018000004813075066,
+    "camera_check": {
+      "frames_checked": 303,
+      "maximum_c2w_element_error": 4.902082280655584e-07,
+      "maximum_K_element_error_px": 1.0798397972470184,
+      "pixel_aspect_policy": "fixed median fx/fy; keyed lens and shifts",
+      "pixel_aspect_xy": [
+        1.0,
+        1.001308798789978
+      ]
+    },
+    "saved_scene_modified": false
+  },
+  "static": {
+    "summary": {
+      "status": "incomplete",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "unverified": 1
+      },
+      "objects": 37,
+      "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+      "accepted": false
+    },
+    "target_issues": [
+      {
+        "severity": "unverified",
+        "code": "facing",
+        "objects": [
+          "furniture/chair-operator"
+        ],
+        "message": "Orientation not authored or reviewed",
+        "next_action": "Use the existing facing contract and source-view evidence; rerun after correcting the complete root.",
+        "evidence": {}
+      }
+    ],
+    "issues": [
+      {
+        "severity": "unverified",
+        "code": "facing",
+        "objects": [
+          "furniture/chair-operator"
+        ],
+        "message": "Orientation not authored or reviewed",
+        "next_action": "Use the existing facing contract and source-view evidence; rerun after correcting the complete root.",
+        "evidence": {}
+      }
+    ]
+  }
+}

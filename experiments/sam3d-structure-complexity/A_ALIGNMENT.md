@@ -1,5 +1,9 @@
 # Matched A import and alignment
 
+This guide records the completed three-object placement stage. Future primary
+cohorts follow the [adopted main protocol](../../docs/STATIC_AB_MAIN_PROTOCOL.md);
+matching placement does not remove earlier authoring exposure or missing costs.
+
 The A counterpart to `B-alignment-001` is
 `outputs/sam3d-structure-complexity/A-alignment-001/`. It consumes the frozen
 fresh procedural assets from [A_ASSETS.md](A_ASSETS.md), rather than the historical

@@ -1,0 +1,17 @@
+{
+  "status": "reviewed",
+  "reviewer": "Root agent",
+  "evidence": [
+    "evaluation-contact.png",
+    "evaluation-focus.png"
+  ],
+  "observations": [
+    "Confirmed the intended operator chair behind the desk in all three fixed source views.",
+    "Frame 45: B covers more of the reference chair-back silhouette; A misses a larger region along the left/lower outline.",
+    "Frames 240 and 302: both retain caster/base silhouette and chair-back mismatches; frame 302 is the weakest view for both.",
+    "The shared room occluder projections, including the bottle near the back at frame 302, differ visibly from the source photograph. Both routes use the same fixed occluders.",
+    "B native rendered upholstery appears lighter than the source; binary silhouette metrics do not assess material or texture fidelity."
+  ],
+  "post_evaluation_scene_or_mask_edits": false,
+  "limits": "These are three correlated views of one new asset pair, not three independent object trials or proof of a general improvement."
+}

@@ -1,0 +1,106 @@
+{
+  "case": "operator-chair",
+  "condition": "A",
+  "seed": null,
+  "alignment_frames": [
+    30,
+    270
+  ],
+  "initial": {
+    "call": 1,
+    "width": 320,
+    "parameters": [
+      -1.7532211132347586,
+      2.9610000706513118,
+      70,
+      0
+    ],
+    "loss": 0.30969853141950854,
+    "mean_iou": 0.6908695856431457,
+    "per_view_iou": [
+      0.8551724137931035,
+      0.526566757493188
+    ],
+    "wall_violation": 0.0,
+    "elapsed_seconds": 0.017622604998905445
+  },
+  "selected": {
+    "call": 769,
+    "width": 640,
+    "parameters": [
+      -1.7734026972721275,
+      2.9394734952076136,
+      65.21211715306278,
+      -0.018685824558309316
+    ],
+    "loss": 0.291847001405847,
+    "mean_iou": 0.7085515222076768,
+    "per_view_iou": [
+      0.8815352070111816,
+      0.5355678374041719
+    ],
+    "wall_violation": 0.0,
+    "elapsed_seconds": 14.145922437999616
+  },
+  "calls": 807,
+  "wall_seconds": 15.14999425499991,
+  "support_policy": {
+    "kind": "floor_or_rug_contact",
+    "front_direction": [
+      1,
+      0,
+      0
+    ],
+    "whole_object_only": true
+  },
+  "placement": {
+    "schema_version": 1,
+    "coordinate_space": "blender_imported_to_scene_world",
+    "translation_m": [
+      -1.767703874277648,
+      2.9368417316880913,
+      0.017999999225139618
+    ],
+    "rotation_euler_xyz_deg": [
+      0,
+      0,
+      65.21211715306278
+    ],
+    "scale": [
+      0.9878995499859604,
+      0.9878995499859604,
+      0.9878995499859604
+    ],
+    "semantic_class": "furniture/seating/chair",
+    "note": "Uniform whole-object alignment from exactly two frozen alignment views; native geometry/materials retained."
+  },
+  "matrix": [
+    [
+      0.4141868566666378,
+      -0.8968805765691847,
+      0.0,
+      -1.767703874277648
+    ],
+    [
+      0.8968805765691847,
+      0.4141868566666378,
+      0.0,
+      2.9368417316880913
+    ],
+    [
+      0.0,
+      0.0,
+      0.9878995499859604,
+      0.017999999225139618
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "native_geometry_sha256": "3cfadf3e769fb26efc2fedeebe541dc8fa882c8ff71ef4ccd6e7556473b1617c",
+  "orientation_sha256": "a83dba0c109d7892d31e32ed691f1b2286dbf9f204a65dfcaa72e1c0e952ac3e",
+  "scope": "CPU silhouette proxy alignment only. No evaluation inputs, mesh edits or final quality claim."
+}

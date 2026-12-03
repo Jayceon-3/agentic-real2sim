@@ -1,10 +1,25 @@
 # Structural complexity: paired procedural A versus SAM 3D B
 
+Current authority, December 1, 2026: future primary cohorts follow
+[STATIC_AB_MAIN_PROTOCOL.md](../../docs/STATIC_AB_MAIN_PROTOCOL.md),
+`static-fresh-procedural-ab-v1`. The
+[quality and cost plan](../../docs/SAM3D_QUALITY_COST_PLAN.md) proposes the next
+measurement-first replication. This directory retains the November 29 pilot
+and earlier cohort designs; they do not define a new allocation. Known outcomes
+remain exploratory with their recorded authoring exposure and incomplete costs.
+The 3+3 design below is conditional on a separately frozen balanced cohort.
+
+Prospective [cost collection](../../scripts/sam3d_objects/COST_COLLECTION.md)
+now provides phase clocks, provider-usage hooks, SAM batch import and gated
+JSON/CSV reports. New bundles support `run_b.py --cost-ledger PATH`. Real agent
+API integration and a measurement rehearsal are still required before claiming
+complete token coverage; no historical missing costs were filled in.
+
 Protocol draft v1, November 29, 2026 (America/New_York).
-Scope update: the user now retains the two completed Office48 physical targets
-and adds four further objects. See the [six-object shortlist](OBJECT_SHORTLIST.md)
+Historical scope update: the user retained the two completed Office48 physical targets
+and proposed four further objects. See the [six-object shortlist](OBJECT_SHORTLIST.md)
 for exact identities, readiness, provisional structure groups, backup candidates
-and evidence limits. Only four new seed-42 requests are planned. The two old
+and evidence limits. Four new seed-42 requests were proposed. The two old
 cases have measured quality but missing A authoring costs; H3 initially has four
 newly timed pairs, not six. Historical cases are not prospective confirmation.
 
@@ -121,7 +136,7 @@ Start a new object-authoring task using the existing Blender/AHa-3D code-authori
 primitives and helpers. The fresh task receives the generation RGB and reviewed
 mask, source-derived semantic/front/support intent, common room context and the
 same position/size prior supplied to B. Freeze model, reasoning configuration,
-prompt template and enabled tools for all six A tasks. Retain task logs, API
+prompt template and enabled tools for all A tasks in the declared cohort. Retain task logs, API
 latency, tokens when available, commands and saved asset snapshots.
 
 The target is built afresh from primitives/code. No SAM/other image-to-3D route,
@@ -144,9 +159,9 @@ code leaking into another attempt; preserve the same template/configuration.
 Use the same generation RGB/mask and common layout priors, seed 42, one frozen
 source/checkpoint/configuration and one generated asset. No additional seed,
 alternate input frame, score-based regeneration or manual geometric repair.
-Use resident reuse for the six requests. Interleave low/high request order,
+Use resident reuse for the declared batch of new requests. Interleave low/high request order where applicable,
 freeze the order before the run and preserve per-request/session identities.
-Report initialization separately and amortize it over the six attempted targets.
+Report initialization separately and amortize it over the actual N attempted new requests, including failures.
 Do not make the first object's intrinsic cost include all batch startup.
 
 ### Common post-asset stage
@@ -207,11 +222,13 @@ are separate from compute/service latency and should still be reported.
   from time to a frozen candidate, and optionally show full delivery wall time.
 
 For workflow-cost comparison, use each A target's asset plus placement/validation
-time. For B, add its variable asset plus placement/validation time and one-sixth
-of the total shared startup/restart overhead. Also show raw variable cost and
-batch total; the amortization denominator is six attempted targets, not only
-successful outputs. Show cold one-target startup as a separate deployment view,
-not as a new measured six-target run. Do not add nested phase times twice or
+time. For B, add its complete variable asset plus placement/validation time and
+1/N of total shared startup/restart overhead. Complete variable asset cost includes
+agent orchestration/native review, not just the neural request interval. Also show
+raw variable cost and batch total; N is the actual attempted new request count,
+not historical objects or only successful outputs. Use N=6 only for an actual
+six-request batch. Show cold one-target startup as a separate deployment view.
+Do not add nested phase times twice or
 use original A alignment-only time as full A production cost. Record agent
 review/decision time when available; otherwise label that component unmeasured
 and avoid a complete end-to-end latency claim. Keep machine time, human minutes,

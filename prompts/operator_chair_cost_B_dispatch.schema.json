@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "ready": {"type": "boolean"},
+    "object_id": {"type": "string"},
+    "source_frame": {"type": "integer"},
+    "seed": {"type": "integer"},
+    "identity_note": {"type": "string"},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["ready", "object_id", "source_frame", "seed", "identity_note", "limitations"],
+  "additionalProperties": false
+}

@@ -1,5 +1,10 @@
 # Fresh procedural A assets before room import
 
+This records the November 29 exploratory realization. Future primary authoring
+must follow the [adopted main protocol](../../docs/STATIC_AB_MAIN_PROTOCOL.md),
+including isolated agent contexts and complete timing/usage collection. The
+saved builders and receipts alone do not establish those conditions.
+
 The November 29 standalone outputs are under
 `outputs/sam3d-structure-complexity/A-assets-001/`. Each case has an editable
 `asset.blend`, static `object.glb`, evaluated geometry, six native inspection

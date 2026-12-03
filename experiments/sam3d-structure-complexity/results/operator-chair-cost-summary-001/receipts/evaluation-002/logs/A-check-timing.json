@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/mnt/e/Blender Foundation/Blender 5.2/blender.exe",
+    "--background",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\experiments\\sam3d-structure-complexity\\cost_evaluate_blender.py",
+    "--",
+    "--run",
+    "\\\\wsl.localhost\\Ubuntu-22.04\\home\\jason\\EECS442\\project\\agentic-real2sim\\outputs\\operator-chair-cost\\evaluation-002",
+    "--condition",
+    "A",
+    "--stage",
+    "check"
+  ],
+  "wall_seconds": 15.590846363000026,
+  "log_sha256": "0fa4d5a4f8046cf230bad49c64eba9d6d49b3ef1d2f41d7befccafe6e50fe622"
+}

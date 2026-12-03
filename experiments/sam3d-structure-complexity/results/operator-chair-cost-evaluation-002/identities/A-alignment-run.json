@@ -1,0 +1,151 @@
+{
+  "condition": "A",
+  "seed": null,
+  "case": {
+    "id": "operator-chair",
+    "target_id": "furniture/chair-operator",
+    "image_size": [
+      1280,
+      720
+    ],
+    "template": "operator-chair/common-room.blend",
+    "camera": "operator-chair/camera.npz",
+    "shared_priors": {
+      "source": "Historical common-scene target bounds; shared layout prior, not measured geometry truth",
+      "world_bbox_min": [
+        -2.0707169473171234,
+        2.6850000968673613,
+        0.017999999225139618
+      ],
+      "world_bbox_max": [
+        -1.4357252791523938,
+        3.2370000444352622,
+        0.9900000095367432
+      ],
+      "world_bbox_center": [
+        -1.7532211132347586,
+        2.9610000706513118,
+        0.5040000043809414
+      ],
+      "world_bbox_dimensions": [
+        0.6349916681647296,
+        0.5519999475679009,
+        0.9720000103116035
+      ],
+      "root_matrix": [
+        [
+          1.9470718370939721e-07,
+          -1.0,
+          0.0,
+          -1.7200000286102295
+        ],
+        [
+          1.0,
+          1.9470718370939721e-07,
+          0.0,
+          2.940000057220459
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "support_id": null,
+      "front_contract": null
+    },
+    "support_policy": {
+      "kind": "floor_or_rug_contact",
+      "front_direction": [
+        1,
+        0,
+        0
+      ],
+      "whole_object_only": true
+    },
+    "views": [
+      {
+        "frame": 30,
+        "role": "alignment",
+        "reviewed": true,
+        "image": "operator-chair/inputs/01-image.png",
+        "mask": "operator-chair/inputs/01-mask.png",
+        "ignore": "operator-chair/inputs/01-ignore.png",
+        "ignore_reason": "Dark, blurred interleaving of operator base and desk at the lower image edge cannot be assigned confidently from source. Frozen before A/B creation; never a model-error exclusion."
+      },
+      {
+        "frame": 270,
+        "role": "alignment",
+        "reviewed": true,
+        "image": "operator-chair/inputs/02-image.png",
+        "mask": "operator-chair/inputs/02-mask.png"
+      }
+    ]
+  },
+  "freeze": "outputs/sam3d-structure-complexity/preparation-001/frozen-v1",
+  "generation": "outputs/operator-chair-cost/A-generation-001",
+  "glb": "outputs/operator-chair-cost/A-generation-001/object.glb",
+  "inputs": {
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/lock.json": "f2b4f75503edf67ac9b5a05a932d60417f6061931a494dd0fb5b646d9a33a771",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/common-room.blend": "78787d2062645ad6485d6d985d6851b4a8017f079a1c5fc1042458d65eec5a96",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/camera.npz": "3848ea776ff5a61d5fedf50d5f6a7829e27e8519efcd4f80a6fdcf6220f8666c",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/inputs/01-image.png": "cd688699431ce09121f2b611add05a5314dae5385c300272008435ee6af8dad3",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/inputs/01-mask.png": "9f1c254ccaabc91754a401501fe16e8676921b1857c20239da8d4d8a49b0e03a",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/inputs/01-ignore.png": "8f624bef6ff890b0720987cad10332f17ce725215da2383ec420b5a101657652",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/inputs/02-image.png": "b7cf779cf892bc4fb91e31b7b4e1e1df5e4c09d8100d627bed4b154936693867",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/inputs/02-mask.png": "726fb9f8cf74cf180f8dc0012b1a13ef4045bb5de9a69ed58082aaa6dc060609",
+    "experiments/sam3d-structure-complexity/cost_place.py": "7b9cad9d1bfb62fd3b0d188a32c6b7320bd7ee31094557f264e8c93815117603",
+    "experiments/sam3d-structure-complexity/cost_place_blender.py": "3ac7faffc4d74cd92a1be9265d59034908a9fc41525adedf4bbc24066114fdc2",
+    "experiments/sam3d-structure-complexity/post_align.py": "4e2984c919266e86776f29090d7e9c3b32492dca058bda260b0fa46038c04448",
+    "experiments/sam3d-structure-complexity/post_blender.py": "39046ccd43a7762eafb1c799f2621eb33aba12de5f9f3069caae6d6f5d57038e",
+    "experiments/sam3d-structure-complexity/post_common.py": "32f403826b64c48bc9307d31b2c2258d8b9d6519ea9e46e5ba735f97ec231e2a",
+    "experiments/office48-sam3d-ab/a_blender.py": "c5d7b5fcc58de79e6ba758400802c53620fef1df9a248cfaa9c85a36a9bd7863",
+    "third_party/aha-3d/src/aha3d/blender/placement_check.py": "dce55922cf69f719735a85f3ee1e027318635a710883278ef1eb43be2a7586eb",
+    "third_party/aha-3d/src/aha3d/placement/report.py": "23c6d7a10476850c264dbb1f5e5a9c9db532ed551dbd5255505faedd4f52855e",
+    "third_party/aha-3d/src/aha3d/blender/semantics.py": "40220d377c3185d3808d238a0515b6dc7a0f6b0aac41d5a8b9e80ed536556fca",
+    "experiments/office48-sam3d-ab/scene.py": "10e40027a733570b0aebb9cee7e3c420d865aad0db239ac095c35ad7b8a6af98",
+    "experiments/office48-sam3d-ab/reproduction/agent-run-001/raster.cpp": "551e3427ade260ced32f26ef6c80fc05a6ed3d2d6ab70fd3f603f771279ad9db",
+    "outputs/operator-chair-cost/A-native-assets-freeze.json": "ba06259505fb3b520bc2bf52b903c5067508fe54eb13cad8588cf2dfb70dc13b",
+    "outputs/operator-chair-cost/A-generation-001/object.glb": "d7b2a2e84650e5e1f100a6a98f7f0296a1b2fce3048053fcf2e45660d88e605e",
+    "outputs/operator-chair-cost/A-native-001/technical-checks.json": "885b0340b24a9d88065d6bd13619081d6b120985cb815d618cc56e5de8fec2ca",
+    "outputs/operator-chair-cost/A-review-001/decision.json": "ea8d68bcc5eafa4ce3df6cb38bd0223ad13f84f5b7bb93d16b335f295c49ca56",
+    "outputs/operator-chair-cost/A-generation-001/asset.blend": "e97c4dbe819bccf07d5add9fd6da183f38dcaab4d1c22f85cd3dc83a79c33792"
+  },
+  "policy": {
+    "translation_xy_radius_m": [
+      0.5,
+      0.55
+    ],
+    "scale_multiplier": [
+      0.65,
+      1.45
+    ],
+    "pitch_roll_degrees": [
+      0,
+      0
+    ],
+    "optimizer_seed": 442,
+    "global_popsize": 7,
+    "global_iterations": 24,
+    "local_maxfev": 220,
+    "proxy_widths": [
+      320,
+      640
+    ],
+    "support": "Floor min-Z or chandelier max-Z fixed to the shared original target bound.",
+    "yaw": "Native direction inspection precedes a frozen case-specific yaw contract.",
+    "renderer": "Same Cycles object-index renderer as the original A/B experiment; 32 samples."
+  },
+  "placement_input_hashes": {
+    "orientation-review.json": "a83dba0c109d7892d31e32ed691f1b2286dbf9f204a65dfcaa72e1c0e952ac3e",
+    "geometry/export.json": "66ee205f90e33595413083086627042aa081bb83d7ac0bad56757988420e5356"
+  },
+  "scope": "Frozen native geometry; two-view placement only. No evaluation images/masks are included or loaded."
+}

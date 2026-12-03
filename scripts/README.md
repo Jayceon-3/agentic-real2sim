@@ -4,6 +4,11 @@ Run commands from the project root unless a guide says otherwise. SAM 3D Objects
 is an experimental object-generation route; it does not change the pinned AHa-3D
 baseline or automatically replace furniture in an accepted scene.
 
+Start with the [static A/B pipeline guide](../docs/STATIC_AB_PIPELINE.md) for the
+shared inputs, separate asset routes, agent/tool responsibilities, matched
+placement, scene freezes and final evaluation. The table below maps its executable
+entry points; experiment-specific guides supply their required run contracts.
+
 | Location | Purpose | Runtime |
 | --- | --- | --- |
 | [geometric_verifier/](geometric_verifier/README.md) | Task 2 manual instance masks, visible-mask rendering, multi-view metrics, controlled perturbations and exploratory feedback | CPU Python and Blender; external baseline archives, no model inference |

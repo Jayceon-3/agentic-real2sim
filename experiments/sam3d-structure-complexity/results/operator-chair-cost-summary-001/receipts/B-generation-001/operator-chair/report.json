@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "stage": "done",
+  "started_at": "2026-12-02T04:32:00.661544+00:00",
+  "timings_seconds": {
+    "preparation": 8.7292959690094,
+    "runtime_import": 182.73459167778492,
+    "model_init": 178.03678660094738,
+    "inference": 61.93712283298373,
+    "export": 0.09681456163525581,
+    "end_to_end": 431.68571842834353
+  },
+  "timing_scope": "wrapper entry through final artifacts; excludes scheduler queue, shell startup and final report serialization",
+  "quality_acceptance": "not_assessed",
+  "session": {
+    "reused": false,
+    "runtime_origin_out": "/gpfs/accounts/eecs442f26_class_root/eecs442f26_class/dingxuan/real2sim/agentic-real2sim/outputs/operator-chair-cost/B-generation-001/operator-chair"
+  },
+  "gpu": {
+    "name": "NVIDIA A40",
+    "torch": "2.5.1+cu121",
+    "torch_cuda": "12.1",
+    "total_memory_bytes": 47699722240
+  },
+  "cuda_home": "/sw/pkgs/arc/cuda/12.1.1",
+  "memory": {
+    "model_init": {
+      "peak_torch_allocated_bytes": 13702287360,
+      "peak_torch_reserved_bytes": 13788774400
+    },
+    "inference": {
+      "peak_torch_allocated_bytes": 19238828032,
+      "peak_torch_reserved_bytes": 24526192640
+    },
+    "export": {
+      "peak_torch_allocated_bytes": 13794680832,
+      "peak_torch_reserved_bytes": 24526192640
+    }
+  },
+  "output_keys": [
+    "6drotation_normalized",
+    "coords",
+    "coords_original",
+    "downsample_factor",
+    "gaussian",
+    "glb",
+    "gs",
+    "mesh",
+    "pointmap",
+    "pointmap_colors",
+    "rotation",
+    "scale",
+    "shape",
+    "translation",
+    "translation_scale"
+  ],
+  "finished_at": "2026-12-02T04:39:12.308604+00:00",
+  "memory_scope": "PyTorch allocator only; excludes external CUDA allocations. Per-stage peaks include already resident model memory."
+}

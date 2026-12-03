@@ -1,0 +1,27 @@
+{
+  "status": "compact_result_archive",
+  "full_run": "outputs/operator-chair-cost/evaluation-002",
+  "files": {
+    "OPERATION_LOG.md": "3bcb9c8f61cd5cde9d5c9ae3ccf61fd66bfa7a7a5a58c5dbc5a286f09ad890c0",
+    "README.md": "fb32926dfb010b6d08419e43891af2c86f50326f69ba5615ba1875c96d30084e",
+    "checks/A.json": "410c8169a7bc3dfd23c8d738e5dab59a30900d832e9a6856f557428b8f3e4497",
+    "checks/B.json": "8fab020a8e9711afebf251f87faf55507b8994a91a6c200e0dbf8921644deb58",
+    "completion.json": "d965e8e35520761c94642603efd467c8c6f8f80c4f7f7d06a9cd438baf0a898b",
+    "evaluation-focus.png": "b748b6d99b336bae72cd07a5e280db32395aa8b1ef0dc5bd61ad809f267c9777",
+    "evaluation-inputs-freeze.json": "5dbef67b05d848d3ca47479fa4d19830d2b29105c3d85eed97bc80eafcbe5b1e",
+    "identities/A-alignment-run.json": "7a6d35d06b1e34dd18e1e47668b8253c0ce4d25b91de4e973d006eb52c9e61a8",
+    "identities/A-native-assets-freeze.json": "ba06259505fb3b520bc2bf52b903c5067508fe54eb13cad8588cf2dfb70dc13b",
+    "identities/B-alignment-run.json": "5e9be1148840c7b037dd33ca363249be4d1a28ff2c60e56aff7e4b42a9cf64cc",
+    "identities/B-native-assets-freeze.json": "6c241413fe6e35ae29c06b5e164141e1075280ee93e6ac126c69eb05af2649ce",
+    "identities/frozen-alignment-scenes.json": "5453bbb36ae91c2aedb7cab262aa4611cc2f12ed815d470fda56a002e5d46bf3",
+    "metrics/comparison.csv": "e1ed099d1e993c17d0fbfb7bdc1a4a5b5baea965477b05c919feaa021537bfda",
+    "metrics/per-asset.csv": "c83494b48ee8dca8507bad39d0378ac2965972600ac4973c3cc0eccc9755003c",
+    "metrics/per-view.csv": "8afdbebccad0d26c737a4a486667a66d008a0eb46c298804dfe374fcf25a23c7",
+    "metrics/scores.json": "5a4347a59285d1bae2593098f7f35306d38064a82cfdbf1ef1fc5cca53261854",
+    "preflight.json": "1672fb186d991ebde901ede6a07cecc8aa6a326ac3622f7b53f6689863f6bc57",
+    "renders/A/render.json": "6dedaff8f7b7e76db9c81d8562018b8528b4addce49e0c781aa3dab197e1aa57",
+    "renders/B/render.json": "0d6f25d17a5490912860a80e463f1272c5b020f9f15065f351674d2433fbbd84",
+    "visual-review.json": "40428de943d3bb2969ce68b2a6f8274a88b3de19095e8b845543ca179d68b1d1"
+  },
+  "omitted": "Native assets, room scenes, full-resolution RGB/masks, full contact sheet, logs and source snapshots remain under outputs; completion.json identifies full-run files."
+}

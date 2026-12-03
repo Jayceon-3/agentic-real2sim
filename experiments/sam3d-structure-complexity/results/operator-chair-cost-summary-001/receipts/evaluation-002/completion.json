@@ -1,0 +1,57 @@
+{
+  "status": "evaluated_scored_reviewed_and_frozen",
+  "completed_at_utc": "2026-12-02T22:05:44.661232+00:00",
+  "case": "operator-chair",
+  "evaluation_frames": [
+    45,
+    240,
+    302
+  ],
+  "views": 6,
+  "post_freeze_scene_edits": false,
+  "quality_gate": {
+    "margin": 0.02,
+    "metric_pass": {
+      "mask_iou": true,
+      "boundary_iou": true
+    },
+    "static_no_errors_or_warnings": true,
+    "engineering_quality_eligible": true,
+    "full_static_acceptance": false,
+    "quality_qualified_cost_win": null
+  },
+  "files": {
+    "README.md": "fb32926dfb010b6d08419e43891af2c86f50326f69ba5615ba1875c96d30084e",
+    "OPERATION_LOG.md": "3bcb9c8f61cd5cde9d5c9ae3ccf61fd66bfa7a7a5a58c5dbc5a286f09ad890c0",
+    "preflight.json": "1672fb186d991ebde901ede6a07cecc8aa6a326ac3622f7b53f6689863f6bc57",
+    "evaluation-inputs-freeze.json": "5dbef67b05d848d3ca47479fa4d19830d2b29105c3d85eed97bc80eafcbe5b1e",
+    "visual-review.json": "40428de943d3bb2969ce68b2a6f8274a88b3de19095e8b845543ca179d68b1d1",
+    "evaluation-contact.png": "3b1ed35f90258c4b442c5ea5cbabe57e0832a58506d544193e01630a9263751b",
+    "evaluation-focus.png": "b748b6d99b336bae72cd07a5e280db32395aa8b1ef0dc5bd61ad809f267c9777",
+    "metrics/comparison.csv": "e1ed099d1e993c17d0fbfb7bdc1a4a5b5baea965477b05c919feaa021537bfda",
+    "metrics/per-asset.csv": "c83494b48ee8dca8507bad39d0378ac2965972600ac4973c3cc0eccc9755003c",
+    "metrics/per-view.csv": "8afdbebccad0d26c737a4a486667a66d008a0eb46c298804dfe374fcf25a23c7",
+    "metrics/scores.json": "5a4347a59285d1bae2593098f7f35306d38064a82cfdbf1ef1fc5cca53261854",
+    "checks/A.json": "410c8169a7bc3dfd23c8d738e5dab59a30900d832e9a6856f557428b8f3e4497",
+    "checks/B.json": "8fab020a8e9711afebf251f87faf55507b8994a91a6c200e0dbf8921644deb58",
+    "logs/A-check-timing.json": "eb505bc7ea28e21cc936c48c9d69dcbedb025a9d1e11c645b9f350ae97aee217",
+    "logs/A-check.log": "0fa4d5a4f8046cf230bad49c64eba9d6d49b3ef1d2f41d7befccafe6e50fe622",
+    "logs/A-render-timing.json": "041cf2060b7281a98c6556f47d66f2d3406096718bc6bb7362fe9f6e6e57d00f",
+    "logs/A-render.log": "26e333ef6a918f1615ecbb6b4391c53dddbd50993d16741d933a164a597a8173",
+    "logs/B-check-timing.json": "6be7a4d24ff1ae7765c23370f84a505b71e8c6619c42e43f993d0af25625e457",
+    "logs/B-check.log": "096c171f1154290e0e87ab61a0caa3aa8eeacb1482815d3b74a34066ef995cca",
+    "logs/B-render-timing.json": "c88ace18c97cec940b82dc9bd32d8375ba125ddbf998571bc2833a0fadb2fae4",
+    "logs/B-render.log": "86eb3d889748dad625116cc48e7639fc3355bcc8cb7fbe72d32f5d384850e4d6",
+    "source/configs/office48_placement_v1.json": "c11e6e2623bbb93afc11ac355d91a464980d3675e63abe66e55edb4bbd6b2567",
+    "source/experiments/office48-sam3d-ab/run.py": "7a27033807c7b2997fd280d353871bd7693833d280b5fb3b1e0903ffdb0fc306",
+    "source/experiments/office48-sam3d-ab/scene.py": "10e40027a733570b0aebb9cee7e3c420d865aad0db239ac095c35ad7b8a6af98",
+    "source/experiments/office48-sam3d-ab/supplement.py": "63ccfc6385d1b87e93bd2d5447e66bb427bb29b5fc1b07918a3d84c5824fb1d4",
+    "source/experiments/sam3d-structure-complexity/cost_evaluate.py": "9cc0ce919c8a6bc30a57d51c541f97097284c0de57faba63e9769518fdeacd77",
+    "source/experiments/sam3d-structure-complexity/cost_evaluate_blender.py": "19733343351e0751d937bdded4ab23a45f93e662d2d13650de26288cc72d7bee",
+    "source/experiments/sam3d-structure-complexity/evaluate.py": "6772ed91ade76504f23bd1bfc27b4f341c52faf1b87a1b187bda65957c78ffe0",
+    "source/experiments/sam3d-structure-complexity/evaluation_report.py": "efe2b3ac4803f2576518253726a4a02d68cfc855f335c73720342e38b7408f95",
+    "source/experiments/sam3d-structure-complexity/post_report.py": "633e65d28e1c220c366a6bab55ddc4bab6184598ec6f436117b6512a9b07132d",
+    "renders/A/render.json": "6dedaff8f7b7e76db9c81d8562018b8528b4addce49e0c781aa3dab197e1aa57",
+    "renders/B/render.json": "0d6f25d17a5490912860a80e463f1272c5b020f9f15065f351674d2433fbbd84"
+  }
+}
