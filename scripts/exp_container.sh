@@ -22,7 +22,8 @@
 # under outputs/exp-container/), holding only auth.json and the model settings of
 # the host's ~/.codex/config.toml. Earlier sessions, history, memories, rules and
 # project trust entries stay on the host. This run's sessions and the measurement
-# shim's log are written there. A refreshed auth.json is copied back afterwards.
+# shim's log are written there. A refreshed auth.json is copied back afterwards,
+# and the run's copy is deleted.
 # The measurement shim (experiments/bin) is first on PATH.
 set -euo pipefail
 PROJ="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
@@ -109,5 +110,7 @@ if ! cmp -s "$CH/auth.json" "$H/.codex/auth.json"; then
     echo "Warning: ~/.codex/auth.json changed on the host during the run; kept the host copy." >&2
   fi
 fi
+# The record is shared with the team; it must not carry the login token.
+rm -f "$CH/auth.json"
 echo "Codex home of this run: $CH" >&2
 exit "$status"

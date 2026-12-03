@@ -118,7 +118,8 @@ An agent run must not see other runs or other conditions. The container shows it
 Not visible: other records and `index.csv`, earlier Codex sessions, history and
 memories, the dev checkout and its branches and tags, `outputs/`, `data/`,
 `scripts/` (except declared inputs), and the rest of the host. The hostname is
-`aha3d-exp`. A refreshed `auth.json` is copied back to `~/.codex` after the run.
+`aha3d-exp`. After the run a refreshed `auth.json` is copied back to `~/.codex`
+and the run's copy is deleted, so the record carries no login token.
 `scripts/check_exp_isolation.sh` checks all of this from inside the container.
 
 Records EXP-001 to EXP-006 were made before this (December 3, 2026). Their
