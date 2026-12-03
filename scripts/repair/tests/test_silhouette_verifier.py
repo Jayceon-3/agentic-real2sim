@@ -86,6 +86,18 @@ class ScoringTest(unittest.TestCase):
         record = self.feedback([(10, 10, 31, 30)] * 2, diagnose=hook, pass_iou=0.99)
         self.assertEqual(record["diagnoses"], [{"type": "scale_mismatch", "confidence": 0.8}])
 
+    def test_ignore_region_is_left_out_of_both_masks(self):
+        """|G & P & V| / |(G | P) & V| with V the pixels outside ignore/NNNNNN.png."""
+        plain = self.feedback([(10, 10, 40, 30), (10, 10, 30, 30)])
+        self.assertAlmostEqual(plain["metrics"]["iou_f0"], 400 / 600)
+        write_mask(self.ref / sv.IGNORE_DIR, sv.FRAMES[0], (30, 0, 60, 40))  # hides the excess
+        self.out = self.out.with_name("out-ignore")
+        record = self.feedback([(10, 10, 40, 30), (10, 10, 30, 30)])
+        self.assertEqual(record["metrics"]["iou_f0"], 1.0)
+        self.assertEqual(record["metrics"]["area_ratio_f0"], 1.0)
+        self.assertEqual(record["views"], ["0", "193"])  # the ignore folder adds no view
+        self.assertEqual(sv.mask_frames(self.ref), list(sv.FRAMES))
+
     def test_no_valid_view_is_unknown(self):
         for frame in sv.FRAMES:
             write_mask(self.ref, frame, None)

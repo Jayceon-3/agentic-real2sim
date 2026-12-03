@@ -12,7 +12,8 @@ REFERENCE_DIR holds one binary PNG per source frame, named by the zero-padded
 frame number (000000.png, 000193.png): either masks rendered from a trusted
 scene (`--render-reference`) or independent manual source masks. The frames
 scored are those with a reference mask. The score is the equal-view mean
-silhouette IoU.
+silhouette IoU. An optional REFERENCE_DIR/ignore/NNNNNN.png marks pixels of that
+view (white) that are left out of both masks before scoring.
 
 --object-id names the authored `instance_id` root of the object (default
 desk_front_1). The source views come from one of:
@@ -41,6 +42,7 @@ import feedback as feedback_schema  # noqa: E402
 NAME, VERSION = "task2-silhouette", "1"
 OBJECT_ID = "desk_front_1"  # default object and frames: the EXP-002 v6 study
 FRAMES = (0, 193)
+IGNORE_DIR = "ignore"  # optional REFERENCE_DIR/ignore/NNNNNN.png: white pixels are not scored
 PASS_IOU = 0.90  # Task 2's development-only cutoff on mean IoU against rendered references
 VIEW_METRICS = {  # feedback metric name -> key in score_masks output
     "iou": "silhouette_iou", "area_ratio": "area_ratio", "precision": "precision",
@@ -79,6 +81,11 @@ def score_views(reference_dir, rendered_dir, frames=FRAMES):
         for directory in (reference_dir, rendered_dir):
             with Image.open(Path(directory) / mask_name(frame)) as image:
                 pair.append(np.asarray(image.convert("L")) > 0)
+        ignore = Path(reference_dir) / IGNORE_DIR / mask_name(frame)
+        if ignore.is_file():  # pixels a reviewer could not decide: left out of both masks
+            with Image.open(ignore) as image:
+                keep = ~(np.asarray(image.convert("L")) > 0)
+            pair = [mask & keep for mask in pair]
         views.append({"frame_id": frame, **score_iou.score_masks(*pair)})
     return views, score_iou.aggregate_metrics(views)
 
