@@ -10,12 +10,15 @@ all_scenes.csv, outputs/...). Nothing in it is modified. NEW_DIR receives:
       views.json, source_frames/NNNNNN.png
     masks/OBJECT/dev/         alignment-view masks (NNNNNN.png): selection and repair
     masks/OBJECT/eval/        evaluation-view masks: scoring only
+    masks/OBJECT/generation/  the generation-view mask; not part of the main comparison
     masks/OBJECT/*/ignore/    ignore regions of a view, where the bundle has one
     manifest.json             input of compare_policies.py: per object the
                               procedural (A) and SAM 3D (B, --seed) room scenes
 
-Roles come from source_views.csv: `alignment` views become development views,
-`evaluation` views stay held out, the `generation` view is not used here.
+Roles come from source_views.csv: `alignment` views become development views
+and `evaluation` views stay held out. The `generation` view (the image SAM 3D
+was given) is prepared too, for studies that use every annotated view
+(view_count_study.py); the manifest does not refer to it.
 Scenes come from the `original_five_object_study` rows of all_scenes.csv.
 
 camera.npz stores K with the principal point in pixel-boundary coordinates
@@ -34,7 +37,7 @@ import numpy as np
 from PIL import Image
 
 COHORT = "original_five_object_study"
-ROLES = {"alignment": "dev", "evaluation": "eval"}
+ROLES = {"alignment": "dev", "evaluation": "eval", "generation": "generation"}
 CAMERA_NPZ = "outputs/office48-baseline-001/inputs/camera-v001/camera.npz"
 CONVENTION = "camera-to-world OpenCV (right,down,forward); room world Z up"
 
@@ -85,7 +88,7 @@ def prepare(bundle, out, seed=42):
         raise ValueError(f"output already exists: {out}")
     views = [row for row in read_csv(bundle / "source_views.csv") if row["role"] in ROLES]
     if not views:
-        raise ValueError(f"no alignment or evaluation views in {bundle / 'source_views.csv'}")
+        raise ValueError(f"no annotated views in {bundle / 'source_views.csv'}")
     scenes = [row for row in read_csv(bundle / "all_scenes.csv") if row["cohort"] == COHORT]
     frames = sorted({int(row["frame"]) for row in views})
     size, cameras = camera_rows(bundle / CAMERA_NPZ, frames)
@@ -126,7 +129,7 @@ def prepare(bundle, out, seed=42):
         ids = {row["target_id"] for row in rows}
         if len(ids) != 1:
             raise ValueError(f"{name}: more than one target_id: {sorted(ids)}")
-        role_frames = {"dev": [], "eval": []}
+        role_frames = {"dev": [], "eval": [], "generation": []}
         for row in rows:
             role, frame = ROLES[row["role"]], int(row["frame"])
             folder = out / "masks" / name / role

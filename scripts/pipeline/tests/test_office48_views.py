@@ -77,7 +77,8 @@ class PrepareTest(unittest.TestCase):
         manifest = ov.prepare(bundle, out)
         obj = manifest["objects"][0]
         self.assertEqual((obj["name"], obj["object_id"]), ("chair", "furniture/chair"))
-        self.assertEqual((obj["dev_frames"], obj["eval_frames"]), ([2, 5], [7, 9]))  # generation view unused
+        self.assertEqual((obj["dev_frames"], obj["eval_frames"]), ([2, 5], [7, 9]))
+        self.assertEqual([p.name for p in (out / "masks/chair/generation").iterdir()], ["000001.png"])
         self.assertTrue(obj["candidates"]["procedural"].endswith(f"{ov.COHORT}-chair-A.blend"))
         self.assertTrue(obj["candidates"]["sam3d"].endswith(f"{ov.COHORT}-chair-B42.blend"))
         self.assertEqual(sorted(p.name for p in (out / "masks/chair/dev").glob("*.png")),
@@ -88,8 +89,8 @@ class PrepareTest(unittest.TestCase):
         cameras = json.loads((out / "views/cameras.json").read_text())
         self.assertIn("OpenCV", cameras["convention"])
         self.assertEqual(cameras["processed_size_wh"], list(SIZE))
-        self.assertEqual([f["source_frame"] for f in cameras["frames"]], [2, 5, 7, 9])
-        frame = cameras["frames"][1]
+        self.assertEqual([f["source_frame"] for f in cameras["frames"]], [1, 2, 5, 7, 9])
+        frame = cameras["frames"][2]
         self.assertEqual(frame["intrinsics"][0], [10.0, 0.0, 3.5])  # 4.0 at pixel boundaries
         self.assertEqual(frame["intrinsics"][1], [0.0, 10.0, 2.5])
         self.assertEqual((frame["c2w"][0][3], round(frame["timestamp_seconds"] * 30)), (5.0, 5))
@@ -97,7 +98,7 @@ class PrepareTest(unittest.TestCase):
         views = json.loads((out / "views/views.json").read_text())
         self.assertEqual(views["cameras_sha256"], ov.sha(out / "views/cameras.json"))
         self.assertEqual(views["views"][0]["camera"], cameras["frames"][0])
-        self.assertEqual(views["views"][0]["image_sha256"], ov.sha(out / "views/source_frames/000002.png"))
+        self.assertEqual(views["views"][1]["image_sha256"], ov.sha(out / "views/source_frames/000002.png"))
 
         # The manifest is what compare_policies.py reads.
         loaded = cp.load_manifest(out / "manifest.json")
