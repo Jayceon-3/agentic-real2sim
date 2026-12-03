@@ -1,0 +1,239 @@
+{
+  "status": "candidate_hashes_verified",
+  "pair": "outputs/operator-chair-cost/paired-alignment-003",
+  "freeze": "outputs/sam3d-structure-complexity/preparation-001/frozen-v1",
+  "case": {
+    "id": "operator-chair",
+    "target_id": "furniture/chair-operator",
+    "identity_review": "The dark swivel/operator chair behind the desk, distinct from both light upholstered guest chairs.",
+    "frame_count": 303,
+    "image_size": [
+      1280,
+      720
+    ],
+    "candidate_group": "high",
+    "group_status": "source_review_high_with_occlusion_limit",
+    "complexity_review": {
+      "scores": [
+        1,
+        2,
+        1
+      ],
+      "total": 4,
+      "rationale": "Curved back, central seat/base connection and branching caster structure visible below the desk; the complete base is not observed in every frame. Structural label has moderate confidence.",
+      "texture": "Low-pattern surfaces; emission caveat for chandelier"
+    },
+    "support_policy": {
+      "kind": "floor_or_rug_contact",
+      "front_direction": [
+        1,
+        0,
+        0
+      ],
+      "whole_object_only": true
+    },
+    "limitations": [
+      "Desk hides substantial seat/base structure; early views mainly constrain the back silhouette.",
+      "Two early views exclude an explicitly source-ambiguous bottom region using frozen ignore masks, identically for A/B.",
+      "Source blur, shadows and dark overlapping parts create annotation uncertainty; source annotations are not a measured physical silhouette."
+    ],
+    "resources": {
+      "video": {
+        "path": "data/local/office48/source.mp4",
+        "sha256": "993af1f9c6a58d9df39a0d95309e4ed5fec489cce3d25a5d8c7b503827d0a724"
+      },
+      "camera": {
+        "path": "outputs/office48-baseline-001/inputs/camera-v001/camera.npz",
+        "sha256": "3848ea776ff5a61d5fedf50d5f6a7829e27e8519efcd4f80a6fdcf6220f8666c"
+      },
+      "template": {
+        "path": "outputs/sam3d-structure-complexity/preparation-001/templates/operator-chair/common-room.blend",
+        "sha256": "78787d2062645ad6485d6d985d6851b4a8017f079a1c5fc1042458d65eec5a96"
+      },
+      "source_scene": {
+        "path": "outputs/office48-baseline-001/blender/furnished-v006/room.blend",
+        "sha256": "0e4972419b0374b7f07e57be64f0a670f0f05f36f9e5f8e62f1e1b395210bf47"
+      }
+    },
+    "camera": "operator-chair/camera.npz",
+    "template": "operator-chair/common-room.blend",
+    "review_report": "operator-chair/source-review.json",
+    "shared_priors": {
+      "source": "Historical common-scene target bounds; shared layout prior, not measured geometry truth",
+      "world_bbox_min": [
+        -2.0707169473171234,
+        2.6850000968673613,
+        0.017999999225139618
+      ],
+      "world_bbox_max": [
+        -1.4357252791523938,
+        3.2370000444352622,
+        0.9900000095367432
+      ],
+      "world_bbox_center": [
+        -1.7532211132347586,
+        2.9610000706513118,
+        0.5040000043809414
+      ],
+      "world_bbox_dimensions": [
+        0.6349916681647296,
+        0.5519999475679009,
+        0.9720000103116035
+      ],
+      "root_matrix": [
+        [
+          1.9470718370939721e-07,
+          -1.0,
+          0.0,
+          -1.7200000286102295
+        ],
+        [
+          1.0,
+          1.9470718370939721e-07,
+          0.0,
+          2.940000057220459
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "support_id": null,
+      "front_contract": null
+    },
+    "evaluation_view_span_degrees": 47.03895867143363,
+    "template_report": "operator-chair/template-report.json",
+    "views": [
+      {
+        "frame": 225,
+        "role": "generation",
+        "reviewed": true,
+        "image": "operator-chair/inputs/00-image.png",
+        "mask": "operator-chair/inputs/00-mask.png"
+      },
+      {
+        "frame": 30,
+        "role": "alignment",
+        "reviewed": true,
+        "image": "operator-chair/inputs/01-image.png",
+        "mask": "operator-chair/inputs/01-mask.png",
+        "ignore": "operator-chair/inputs/01-ignore.png",
+        "ignore_reason": "Dark, blurred interleaving of operator base and desk at the lower image edge cannot be assigned confidently from source. Frozen before A/B creation; never a model-error exclusion."
+      },
+      {
+        "frame": 270,
+        "role": "alignment",
+        "reviewed": true,
+        "image": "operator-chair/inputs/02-image.png",
+        "mask": "operator-chair/inputs/02-mask.png"
+      },
+      {
+        "frame": 45,
+        "role": "evaluation",
+        "reviewed": true,
+        "image": "operator-chair/inputs/03-image.png",
+        "mask": "operator-chair/inputs/03-mask.png",
+        "ignore": "operator-chair/inputs/03-ignore.png",
+        "ignore_reason": "Dark, blurred interleaving of operator base and desk at the lower image edge cannot be assigned confidently from source. Frozen before A/B creation; never a model-error exclusion."
+      },
+      {
+        "frame": 240,
+        "role": "evaluation",
+        "reviewed": true,
+        "image": "operator-chair/inputs/04-image.png",
+        "mask": "operator-chair/inputs/04-mask.png"
+      },
+      {
+        "frame": 302,
+        "role": "evaluation",
+        "reviewed": true,
+        "image": "operator-chair/inputs/05-image.png",
+        "mask": "operator-chair/inputs/05-mask.png"
+      }
+    ]
+  },
+  "views": [
+    {
+      "frame": 45,
+      "role": "evaluation",
+      "reviewed": true,
+      "image": "operator-chair/inputs/03-image.png",
+      "mask": "operator-chair/inputs/03-mask.png",
+      "ignore": "operator-chair/inputs/03-ignore.png",
+      "ignore_reason": "Dark, blurred interleaving of operator base and desk at the lower image edge cannot be assigned confidently from source. Frozen before A/B creation; never a model-error exclusion."
+    },
+    {
+      "frame": 240,
+      "role": "evaluation",
+      "reviewed": true,
+      "image": "operator-chair/inputs/04-image.png",
+      "mask": "operator-chair/inputs/04-mask.png"
+    },
+    {
+      "frame": 302,
+      "role": "evaluation",
+      "reviewed": true,
+      "image": "operator-chair/inputs/05-image.png",
+      "mask": "operator-chair/inputs/05-mask.png"
+    }
+  ],
+  "inputs": {
+    "outputs/operator-chair-cost/paired-alignment-003/delivery.json": "dedb6c741551d9ab25af54c4a685e80256ee105f897deb7833bb1617f574f747",
+    "outputs/operator-chair-cost/paired-alignment-003/frozen-alignment-scenes.json": "5453bbb36ae91c2aedb7cab262aa4611cc2f12ed815d470fda56a002e5d46bf3",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/common-room.blend": "78787d2062645ad6485d6d985d6851b4a8017f079a1c5fc1042458d65eec5a96",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/camera.npz": "3848ea776ff5a61d5fedf50d5f6a7829e27e8519efcd4f80a6fdcf6220f8666c",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/inputs/03-image.png": "ac7565e1a2aa7a3e59689337c0c5dc6a7fc0e735b1bac4437f5eb3c57e173c81",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/inputs/03-mask.png": "33b8f91b50e700e9539983b19f7c9699acd962b7d52aaa4834d218b29d98df7e",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/inputs/03-ignore.png": "13f4cd3b8f46ae2f595cdd230584fc3ae23147a105d81a97cdf376d3e2bf901f",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/inputs/04-image.png": "db88ff66ee53188e3602e1265f15ac84b18df652c94384749bf3f6cb84f8247a",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/inputs/04-mask.png": "d723c11bae560258ada99f5edc5e78e6c7748a80049a4f41d00cd719815e6eba",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/inputs/05-image.png": "2c7aa9c797ff41b9f35b711a4092ed3e089c738a41960b03715f64982c84df81",
+    "outputs/sam3d-structure-complexity/preparation-001/frozen-v1/operator-chair/inputs/05-mask.png": "255713e182d25d6e7a5d14e3b5ca08039d074686ade6a86e893425d54317db68",
+    "experiments/sam3d-structure-complexity/cost_evaluate.py": "9cc0ce919c8a6bc30a57d51c541f97097284c0de57faba63e9769518fdeacd77",
+    "experiments/sam3d-structure-complexity/cost_evaluate_blender.py": "19733343351e0751d937bdded4ab23a45f93e662d2d13650de26288cc72d7bee",
+    "experiments/sam3d-structure-complexity/evaluate.py": "6772ed91ade76504f23bd1bfc27b4f341c52faf1b87a1b187bda65957c78ffe0",
+    "experiments/sam3d-structure-complexity/evaluation_report.py": "efe2b3ac4803f2576518253726a4a02d68cfc855f335c73720342e38b7408f95",
+    "experiments/sam3d-structure-complexity/post_report.py": "633e65d28e1c220c366a6bab55ddc4bab6184598ec6f436117b6512a9b07132d",
+    "experiments/office48-sam3d-ab/scene.py": "10e40027a733570b0aebb9cee7e3c420d865aad0db239ac095c35ad7b8a6af98",
+    "experiments/office48-sam3d-ab/supplement.py": "63ccfc6385d1b87e93bd2d5447e66bb427bb29b5fc1b07918a3d84c5824fb1d4",
+    "experiments/office48-sam3d-ab/run.py": "7a27033807c7b2997fd280d353871bd7693833d280b5fb3b1e0903ffdb0fc306",
+    "configs/office48_placement_v1.json": "c11e6e2623bbb93afc11ac355d91a464980d3675e63abe66e55edb4bbd6b2567"
+  },
+  "candidates": {
+    "A": {
+      "path": "outputs/operator-chair-cost/paired-alignment-003/A/scenes/operator-chair/scene.blend",
+      "sha256": "eb7a7045a6c7bf8e12634df7a55a78d10c2287885c171aae69e9119b0dfdc4e6"
+    },
+    "B": {
+      "path": "outputs/operator-chair-cost/paired-alignment-003/B/scenes/operator-chair/scene.blend",
+      "sha256": "c685bd4598830679dd29547df9de9686f068207f2e146654f1b800e9ae284109"
+    }
+  },
+  "settings": {
+    "engine": "CYCLES",
+    "device": "CUDA",
+    "samples": 32,
+    "seed": 0,
+    "image_size": [
+      1280,
+      720
+    ]
+  },
+  "boundary_band_pixels": 7,
+  "renderer_sha256": "10e40027a733570b0aebb9cee7e3c420d865aad0db239ac095c35ad7b8a6af98",
+  "quality_margin": 0.02,
+  "geometry_and_placement_changes": false,
+  "evaluation_frames": [
+    45,
+    240,
+    302
+  ]
+}

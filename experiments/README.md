@@ -1,5 +1,10 @@
 # Experiments
 
+Task 2's [EXP-002 v6 geometric verifier record](geometric-verifier/exp002-v6/README.md)
+contains compact measurements and selected figures from existing baseline geometry.
+It is a separate CPU evaluation workflow, not another unattended `EXP-*` run;
+complete archives and generated output bundles remain external to Git.
+
 For the fixed-room Office48 A/B object comparison and the B-group resident SAM
 3D run, see [the protocol](office48-sam3d-ab/README.md). It has a separate frozen
 input and scoring workflow; its seed candidates are not unattended `EXP-*` agent

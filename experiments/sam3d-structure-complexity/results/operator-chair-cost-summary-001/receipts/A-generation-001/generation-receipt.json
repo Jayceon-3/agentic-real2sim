@@ -1,0 +1,45 @@
+{
+  "status": "generated_pending_matched_native_review",
+  "condition": "A",
+  "case": "operator-chair",
+  "files": {
+    "build-receipt.json": "18436b6f3d61287ecaddfd31483f3c4d40e10ed1c6d7348955740754950280fb",
+    "build_snapshot.py": "551a54fc118d0bb45e12d02fc5bcd96193eb364d8f7a20b744174be3569de847",
+    "blender.log": "0b1052d311f3f1f6db3a2d0e1912260bd2499086fcde1776ba98c58cfb82aaa5",
+    "object.glb": "d7b2a2e84650e5e1f100a6a98f7f0296a1b2fce3048053fcf2e45660d88e605e",
+    "asset.blend": "e97c4dbe819bccf07d5add9fd6da183f38dcaab4d1c22f85cd3dc83a79c33792"
+  },
+  "task_contract_sha256": "c8e983a0de8fb138cbdd0a22488e2d314205990264b89ef7285a8b8600b8722d",
+  "author_usage_sha256": "d4b038f67cffd90af58460623d1c57c39768e9213c00e400eac0edde04e5508b",
+  "author_run": "A-author-002",
+  "selected_attempt": "builds/attempt-004",
+  "native_front": "Intended local -Y; Z up; unverified.",
+  "external_recovery": {
+    "status": "completed",
+    "author_run": "A-author-002",
+    "author_usage_sha256": "d4b038f67cffd90af58460623d1c57c39768e9213c00e400eac0edde04e5508b",
+    "author_decision_sha256": "9a6604958b954b8e49e286e5dd4b636df352914e6883d815576220f9014be4d0",
+    "builder_sha256": "551a54fc118d0bb45e12d02fc5bcd96193eb364d8f7a20b744174be3569de847",
+    "original_builder_sha256": "3622b111e054bb6a10c262ee535d8a4d116a193934eea01d88529dd885c4a63f",
+    "support_normalization": true,
+    "translation_z": -0.019999999552965164,
+    "repair_usage_sha256": "9dd78cdd1326f7b8ccf597c3fcbafbfccf935d5b28fda7aa9098ce312c94adb4",
+    "repair_contract": {
+      "original_builder_sha256": "3622b111e054bb6a10c262ee535d8a4d116a193934eea01d88529dd885c4a63f",
+      "minimum_z": 0.019999999552965164,
+      "author_usage_sha256": "d4b038f67cffd90af58460623d1c57c39768e9213c00e400eac0edde04e5508b",
+      "previous_recovery_sha256": "33bd8e6f8dec542e3fa59a6ac6984a8af86eb18d1338b0d4394e694a2173452f",
+      "blender_log_sha256": "557e19401ddd4cd03f2aee32dbba1392bcb1ae91bd4a10c5eb05c52a4c584104"
+    },
+    "adapter_sha256": "9a4bd7498df6766e3168ba20c738ec404f8666bae2809bd2f458753380e3e591",
+    "original_authoring_failed": true,
+    "selected_attempt": "builds/attempt-004",
+    "protocol_deviation": "Metered support-normalization decision, generic rigid-root adapter and external execution after two recorded technical failure stages",
+    "scope": "Original shape construction/export and guard remain unchanged; only root translation and repeated actual bounds evaluation are inserted. No new geometry or manual target redesign.",
+    "wall_seconds": 15.610173679999207,
+    "accounted_active_seconds": 258.15212732599866,
+    "within_original_active_time_cap": true
+  },
+  "scope": "Authoring CLI includes its Blender tool calls; do not add their durations again. Native final review, placement and evaluation are separate.",
+  "limits": "Fresh task on a previously studied object. Source-only permissions are declared, not OS read isolation. All drafts and failed attempts remain in A-task-001."
+}

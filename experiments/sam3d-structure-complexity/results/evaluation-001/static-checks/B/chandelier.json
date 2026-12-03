@@ -1,0 +1,46 @@
+{
+  "target_id": "lighting/chandelier",
+  "summary": {
+    "status": "needs_attention",
+    "counts": {
+      "error": 1,
+      "warning": 0,
+      "unverified": 1
+    },
+    "objects": 37,
+    "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+    "accepted": false
+  },
+  "target_issues": [
+    {
+      "severity": "error",
+      "code": "penetration",
+      "objects": [
+        "architecture/ridge-beam",
+        "lighting/chandelier"
+      ],
+      "message": "Interior geometry sample is 0.0513 m inside the other object.",
+      "next_action": "Inspect this pair in the report and source views; correct the offending complete root or geometry and rerun.",
+      "evidence": {
+        "sampled_interior_depth_m": 0.05132341384887695,
+        "witness_m": [
+          -0.33316146870455193,
+          2.53172651809246,
+          3.9697593705466923
+        ]
+      }
+    },
+    {
+      "severity": "unverified",
+      "code": "open_geometry",
+      "objects": [
+        "lighting/chandelier"
+      ],
+      "message": "Some components are not closed two-manifold surfaces; inside/outside tests are unavailable for them.",
+      "next_action": "Review surface-overlap warnings; use closed collision geometry for volume certification.",
+      "evidence": {}
+    }
+  ],
+  "scene_sha256": "969f83f2e70cb2c725e4dc3376b271a0f35d78fcddfe2bcce42ce70cfbd7035e",
+  "scope": "Static placement diagnostics; no dynamics or quality acceptance."
+}

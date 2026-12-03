@@ -1,0 +1,77 @@
+{
+  "policy_source": "Existing structural-complexity study README Section 5; margins predate evaluation.",
+  "policy_snapshot_sha256": "97638179fad74063d7ea21f87d9ebd1fb1c49675608a84212e5df8c8d0e18a86",
+  "margin": 0.02,
+  "implementation_scope": "Engineering gate applied after scoring under the existing written rule; not a post-result margin change or statistical test.",
+  "attempted_pairs": 3,
+  "quality_eligible_pairs": 1,
+  "pairs": [
+    {
+      "case": "desk",
+      "mask_margin_pass": true,
+      "boundary_margin_pass": false,
+      "static_no_errors_or_warnings": false,
+      "static_counts": {
+        "A": {
+          "error": 2,
+          "warning": 0,
+          "unverified": 1
+        },
+        "B": {
+          "error": 2,
+          "warning": 0,
+          "unverified": 0
+        }
+      },
+      "quality_eligible": false,
+      "full_cost_ratio": null,
+      "quality_qualified_cost_win": null,
+      "cost_status": "Full matched workflow cost is unmeasured; do not infer a speed win."
+    },
+    {
+      "case": "operator-chair",
+      "mask_margin_pass": true,
+      "boundary_margin_pass": true,
+      "static_no_errors_or_warnings": true,
+      "static_counts": {
+        "A": {
+          "error": 0,
+          "warning": 0,
+          "unverified": 2
+        },
+        "B": {
+          "error": 0,
+          "warning": 0,
+          "unverified": 1
+        }
+      },
+      "quality_eligible": true,
+      "full_cost_ratio": null,
+      "quality_qualified_cost_win": null,
+      "cost_status": "Full matched workflow cost is unmeasured; do not infer a speed win."
+    },
+    {
+      "case": "chandelier",
+      "mask_margin_pass": false,
+      "boundary_margin_pass": false,
+      "static_no_errors_or_warnings": false,
+      "static_counts": {
+        "A": {
+          "error": 1,
+          "warning": 0,
+          "unverified": 1
+        },
+        "B": {
+          "error": 1,
+          "warning": 0,
+          "unverified": 1
+        }
+      },
+      "quality_eligible": false,
+      "full_cost_ratio": null,
+      "quality_qualified_cost_win": null,
+      "cost_status": "Full matched workflow cost is unmeasured; do not infer a speed win."
+    }
+  ],
+  "limits": "Unverified facing/volume checks remain visible and are not physical acceptance. Missing complete costs prevent a qualified-cost-win count."
+}

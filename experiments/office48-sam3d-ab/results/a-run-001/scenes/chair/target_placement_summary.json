@@ -1,0 +1,17 @@
+{
+  "summary": {
+    "status": "no_issues_detected",
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "unverified": 0
+    },
+    "objects": 37,
+    "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+    "accepted": false
+  },
+  "target": "furniture/chair-guest-1",
+  "target_issues": [],
+  "scene_sha256": "a1b1bb2b8b5a25aa8fc3733d218feaff272d7de0184f5b013d26b568b0629b98",
+  "scope": "Static diagnostics only; unresolved issues require recorded review."
+}

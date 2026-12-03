@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "condition": "A",
+  "status": "frozen",
+  "phase": "native_assets_before_room_import",
+  "frozen_at": "2026-11-30T02:41:03.357886+00:00",
+  "source_freeze_sha256": "f2b4f75503edf67ac9b5a05a932d60417f6061931a494dd0fb5b646d9a33a771",
+  "run_sha256": "df87f5924ed2967ddb906d2a4652e9cbf453d9df2fdd1f24aa9d2a0496c58cf1",
+  "assets": [
+    {
+      "case": "desk",
+      "object_id": "furniture/desk",
+      "asset": "desk/asset.blend",
+      "asset_sha256": "5b306e4a58a32ff8fe0a777cf861c39691b65c25f9ddf9979a7d9bfb073e1285",
+      "glb": "desk/object.glb",
+      "glb_sha256": "39bc2e90edfcbea15c2f93dc530a1a852e991312a5c3db74393cebe7f797ed00",
+      "geometry": "desk/geometry.npz",
+      "geometry_sha256": "b127c94025d3de45f15b802d09125b255678d01745eb0f4c85652480d1e80990",
+      "review_sha256": "eb776e842ea4a7555c95c9ecc864d3b61e745f607a00940afcddcf08997d070d",
+      "validation_sha256": "36c387e11f46bc1866396cd968d3374b850bd1dc1ce558869090cff66d66a7de",
+      "bounds": {
+        "min": [
+          -0.75,
+          -0.33000001311302185,
+          0.0
+        ],
+        "max": [
+          0.75,
+          0.33000001311302185,
+          0.7300000190734863
+        ],
+        "dimensions": [
+          1.5,
+          0.6600000262260437,
+          0.7300000190734863
+        ]
+      },
+      "native_front": "-Y",
+      "native_up": "Z",
+      "dispatch_to_first_review_seconds": 162.156409
+    },
+    {
+      "case": "operator-chair",
+      "object_id": "furniture/chair-operator",
+      "asset": "operator-chair/asset.blend",
+      "asset_sha256": "f3f9370700fe017ff26fbfc8504580047a3a99640d413cec4cc028012996d321",
+      "glb": "operator-chair/object.glb",
+      "glb_sha256": "eb1e92862da43d6501f2d8a16352a9f11de4dbfda8ac5a0e4bdd97ed8ee11add",
+      "geometry": "operator-chair/geometry.npz",
+      "geometry_sha256": "2eb654597acb84ac3a20df984fa9af51bd60f2ba35c4d5ae8ad8f71b280ac243",
+      "review_sha256": "0ec5c9b8859b0eeba2a92bd074a2f4a88a2c167ee3db6b21211289b1aa3f1dfe",
+      "validation_sha256": "a7c65ba24eeee35f267ace6f9c9053a21c432d244e5903dac96739d867e28a0f",
+      "bounds": {
+        "min": [
+          -0.29338905215263367,
+          -0.2574999928474426,
+          -8.471862100734029e-10
+        ],
+        "max": [
+          0.29338905215263367,
+          0.27299997210502625,
+          0.972000002861023
+        ],
+        "dimensions": [
+          0.5867781043052673,
+          0.5304999351501465,
+          0.972000002861023
+        ]
+      },
+      "native_front": "-Y",
+      "native_up": "Z",
+      "dispatch_to_first_review_seconds": 90.864644
+    },
+    {
+      "case": "chandelier",
+      "object_id": "lighting/chandelier",
+      "asset": "chandelier/asset.blend",
+      "asset_sha256": "113d5cf0d6129061b4ecd14a1d03dfdc493e9e1eeb19d109f4c0bd9c4a4b8ba8",
+      "glb": "chandelier/object.glb",
+      "glb_sha256": "d75104fec273491a541e0d6a2c4d543ed17117fcd3f89c71d23e453b15936a16",
+      "geometry": "chandelier/geometry.npz",
+      "geometry_sha256": "4c295a7d25dadfe4b6924f64db6ea301fa96cd678633da3d4ed63b8299645d5e",
+      "review_sha256": "6a36c0feed832c5ab7dda8bc06f53f5e16538de0108968055f08ef8bf43d9c03",
+      "validation_sha256": "8deb9c28adae0a4bc6a8eb8dfcd9dc43f147cb383d6ed4ed192dbbd148ae088f",
+      "bounds": {
+        "min": [
+          -0.41499996185302734,
+          -0.39625459909439087,
+          0.0030000004917383194
+        ],
+        "max": [
+          0.41499996185302734,
+          0.39625459909439087,
+          1.541412353515625
+        ],
+        "dimensions": [
+          0.8299999237060547,
+          0.7925091981887817,
+          1.53841233253479
+        ]
+      },
+      "native_front": "-Y",
+      "native_up": "Z",
+      "dispatch_to_first_review_seconds": 123.283302
+    }
+  ],
+  "validation_sha256": "54f8d35d651e47dc70013c1bc1b2c747bcf96b6d2ec989ceb8e1cad24ae01fa4",
+  "roundtrip_check_sha256": "40fc92e49691e096cc9c79895239c42811bf38cadb3738666a3b1803ee4eb717",
+  "source_inventory_sha256": "6289582b4e6005a320639453b189168348f61e920a250fd79ccd4072b1eea3f5",
+  "prior_conversation_exposure": "The current parent conversation has already inspected B outputs and alignment views. This is not a blinded or independent-agent baseline. Restrict current authoring reads to generation packets and report this limitation.",
+  "quality_acceptance": "pending_common_placement_and_matched_evaluation",
+  "room_imported": false
+}

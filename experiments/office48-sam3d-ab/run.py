@@ -334,7 +334,7 @@ def summarize(args):
         seen.add(identity)
         groups.setdefault((item["object"], item["label"][0]), []).append(item["mean_iou"])
     args.out.mkdir(parents=True, exist_ok=False)
-    rows = [{"object": obj, "method": method, "scored_runs": len(values), "planned_runs": 3,
+    rows = [{"object": obj, "method": method, "scored_runs": len(values), "planned_runs": getattr(args, "a_runs", 1) if method == "A" else 3,
              "mean_iou": statistics.mean(values),
              "sample_std_iou": statistics.stdev(values) if len(values) > 1 else None}
             for (obj, method), values in sorted(groups.items())]
@@ -379,6 +379,8 @@ def main():
     p = sub.add_parser("summarize", help="Aggregate per-run view means, keeping A and B separate")
     p.add_argument("--scores", nargs="+", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--a-runs", type=int, choices=[1, 2, 3], default=1,
+                   help="Planned independent A runs; fixed-original A uses one")
     p.set_defaults(action=summarize)
     args = parser.parse_args()
     args.root = args.root.resolve()

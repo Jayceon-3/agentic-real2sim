@@ -1,0 +1,476 @@
+{
+  "status": "retrospective_component_audit_completed",
+  "created_at_utc": "2026-12-02T22:25:09.749200+00:00",
+  "case": "operator-chair",
+  "quality": {
+    "mask_iou": {
+      "A": 0.5807974584303631,
+      "B": 0.6460478411608115,
+      "B_minus_A": 0.06525038273044836
+    },
+    "boundary_iou": {
+      "A": 0.18425430806531648,
+      "B": 0.2487632809050503,
+      "B_minus_A": 0.06450897283973381
+    },
+    "precision": {
+      "A": 0.7986751382450118,
+      "B": 0.7913196593824766,
+      "B_minus_A": -0.007355478862535181
+    },
+    "recall": {
+      "A": 0.6710783518722919,
+      "B": 0.7599203558824589,
+      "B_minus_A": 0.08884200401016695
+    }
+  },
+  "static_quality_gate": {
+    "margin": 0.02,
+    "metric_pass": {
+      "mask_iou": true,
+      "boundary_iou": true
+    },
+    "static_no_errors_or_warnings": true,
+    "engineering_quality_eligible": true,
+    "full_static_acceptance": false,
+    "quality_qualified_cost_win": null
+  },
+  "cost_scope": "Observed non-overlapping asset-production components through native inspection/review; import/alignment/evaluation excluded.",
+  "observed": {
+    "A": {
+      "asset_component_seconds": 281.49904628099785,
+      "tokens": {
+        "observed": {
+          "input_tokens": 441491,
+          "cached_input_tokens": 367104,
+          "output_tokens": 10463,
+          "reasoning_output_tokens": 3101,
+          "total_tokens": 451954
+        },
+        "metered_tasks": 3,
+        "missing_usage_tasks": 1,
+        "all_listed_tasks_have_usage": false
+      },
+      "post_component_seconds": 175.24021990200163,
+      "evaluation_component_seconds": 57.759479838999994,
+      "post_diagnostic_measured_seconds": 49.26874607699938,
+      "evaluation_diagnostic_measured_seconds": 16.608243726000012
+    },
+    "B": {
+      "asset_component_seconds": 486.69010952492863,
+      "tokens": {
+        "observed": {
+          "input_tokens": 70565,
+          "cached_input_tokens": 23552,
+          "output_tokens": 941,
+          "reasoning_output_tokens": 351,
+          "total_tokens": 71506
+        },
+        "metered_tasks": 2,
+        "missing_usage_tasks": 1,
+        "all_listed_tasks_have_usage": false
+      },
+      "post_component_seconds": 365.07965320199764,
+      "evaluation_component_seconds": 99.85231012400004,
+      "post_diagnostic_measured_seconds": 0,
+      "evaluation_diagnostic_measured_seconds": 17.379353818000027
+    }
+  },
+  "comparison": {
+    "quality_eligible": true,
+    "B_over_A_time": 1.7289227652981285,
+    "A_over_B_time": 0.5783948364099214,
+    "measured_cold_time_win": false,
+    "time_win_ratio_threshold": 1.25,
+    "recorded_task_token_reduction_fraction": 0.8417847834071609,
+    "recorded_task_token_win": true,
+    "uncached_input_plus_output": {
+      "A": 84850,
+      "B": 47954
+    },
+    "uncached_input_plus_output_reduction_fraction": 0.43483794932233355,
+    "complete_asset_phase_time_win": null,
+    "complete_asset_phase_token_win": null,
+    "monetary_savings": null
+  },
+  "B_runtime": {
+    "deployment": {
+      "name": "NVIDIA A40",
+      "torch": "2.5.1+cu121",
+      "torch_cuda": "12.1",
+      "total_memory_bytes": 47699722240
+    },
+    "attempts": 1,
+    "reused": false,
+    "startup_seconds": 360.7713782787323,
+    "timings_seconds": {
+      "preparation": 8.7292959690094,
+      "runtime_import": 182.73459167778492,
+      "model_init": 178.03678660094738,
+      "inference": 61.93712283298373,
+      "export": 0.09681456163525581,
+      "end_to_end": 431.68571842834353
+    },
+    "startup_already_included": true,
+    "observed_warm_request_seconds": null
+  },
+  "components": [
+    {
+      "condition": "A",
+      "phase": "asset",
+      "component": "A-author-001",
+      "wall_seconds": 0.0011687250002978544,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/A-author-001/usage-receipt.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "asset",
+      "component": "A-author-002",
+      "wall_seconds": 222.54759491700042,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/A-author-002/usage-receipt.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "asset",
+      "component": "A-support-review-001",
+      "wall_seconds": 9.246580908999022,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/A-support-review-001/usage-receipt.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "asset",
+      "component": "A-review-001",
+      "wall_seconds": 15.078638543000125,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/A-review-001/usage-receipt.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "B",
+      "phase": "asset",
+      "component": "B-dispatch-001",
+      "wall_seconds": 4.974755214998368,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/B-dispatch-001/usage-receipt.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "B",
+      "phase": "asset",
+      "component": "B-dispatch-002",
+      "wall_seconds": 17.46502903200053,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/B-dispatch-002/usage-receipt.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "B",
+      "phase": "asset",
+      "component": "B-review-001",
+      "wall_seconds": 14.708112975000404,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/B-review-001/usage-receipt.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "asset",
+      "component": "A-recovery-001",
+      "wall_seconds": 10.74777782000001,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/A-recovery-001/recovery-receipt.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "asset",
+      "component": "A-support-recovery-001",
+      "wall_seconds": 15.610173679999207,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/A-support-recovery-001/recovery-receipt.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "B",
+      "phase": "asset",
+      "component": "B-generation-001",
+      "wall_seconds": 432.3445859309286,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/B-generation-001/batch.json",
+      "field": "total_wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "asset",
+      "component": "A-native-001",
+      "wall_seconds": 8.26711168699876,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/A-native-001/tool-receipt.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "B",
+      "phase": "asset",
+      "component": "B-native-001",
+      "wall_seconds": 17.19762637200074,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/B-native-001/tool-receipt.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "post",
+      "component": "export",
+      "wall_seconds": 6.331563405001361,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/paired-alignment-003/A/logs/export-timing.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "post",
+      "component": "import",
+      "wall_seconds": 42.82507490500029,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/paired-alignment-003/A/logs/import-timing.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "post",
+      "component": "render",
+      "wall_seconds": 110.93358733700006,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/paired-alignment-003/A/logs/render-timing.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "post",
+      "component": "alignment-fit",
+      "wall_seconds": 15.14999425499991,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/paired-alignment-003/A/optimization/operator-chair.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "evaluation",
+      "component": "check",
+      "wall_seconds": 15.590846363000026,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/evaluation-002/logs/A-check-timing.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "evaluation",
+      "component": "render",
+      "wall_seconds": 42.16863347599997,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/evaluation-002/logs/A-render-timing.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "B",
+      "phase": "post",
+      "component": "export",
+      "wall_seconds": 28.451110000998597,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/paired-alignment-003/B/logs/export-timing.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "B",
+      "phase": "post",
+      "component": "import",
+      "wall_seconds": 69.82819325899982,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/paired-alignment-003/B/logs/import-timing.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "B",
+      "phase": "post",
+      "component": "render",
+      "wall_seconds": 105.9164293140002,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/paired-alignment-003/B/logs/render-timing.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "B",
+      "phase": "post",
+      "component": "alignment-fit",
+      "wall_seconds": 160.88392062799903,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/paired-alignment-003/B/optimization/operator-chair.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "B",
+      "phase": "evaluation",
+      "component": "check",
+      "wall_seconds": 42.28711960800001,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/evaluation-002/logs/B-check-timing.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "B",
+      "phase": "evaluation",
+      "component": "render",
+      "wall_seconds": 57.56519051600003,
+      "primary": true,
+      "source": "outputs/operator-chair-cost/evaluation-002/logs/B-render-timing.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "post-diagnostic-attempt",
+      "component": "paired-alignment-001/export-timing",
+      "wall_seconds": 0.015849871999307652,
+      "primary": false,
+      "source": "outputs/operator-chair-cost/paired-alignment-001/A/logs/export-timing.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "post-diagnostic-attempt",
+      "component": "paired-alignment-002/export-timing",
+      "wall_seconds": 6.769179397000698,
+      "primary": false,
+      "source": "outputs/operator-chair-cost/paired-alignment-002/A/logs/export-timing.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "post-diagnostic-attempt",
+      "component": "paired-alignment-002/import-timing",
+      "wall_seconds": 27.9249132799996,
+      "primary": false,
+      "source": "outputs/operator-chair-cost/paired-alignment-002/A/logs/import-timing.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "post-diagnostic-attempt",
+      "component": "paired-alignment-002/alignment-fit",
+      "wall_seconds": 14.558803527999771,
+      "primary": false,
+      "source": "outputs/operator-chair-cost/paired-alignment-002/A/optimization/operator-chair.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "A",
+      "phase": "evaluation-diagnostic-attempt",
+      "component": "A-check-timing",
+      "wall_seconds": 16.608243726000012,
+      "primary": false,
+      "source": "outputs/operator-chair-cost/evaluation-001/logs/A-check-timing.json",
+      "field": "wall_seconds"
+    },
+    {
+      "condition": "B",
+      "phase": "evaluation-diagnostic-attempt",
+      "component": "B-check-timing",
+      "wall_seconds": 17.379353818000027,
+      "primary": false,
+      "source": "outputs/operator-chair-cost/evaluation-001/logs/B-check-timing.json",
+      "field": "wall_seconds"
+    }
+  ],
+  "missing_and_limits": [
+    "No inclusive cross-host asset coordinator clock: sums exclude manual work, gaps, transfer/queue/environment/setup and supervising-agent tokens.",
+    "A-author-001 and B-dispatch-001 preserve null token usage; failed setup/API requests are not silently assigned zero.",
+    "No nested Blender tool duration, A accounted_active_seconds, B startup or B request duration is added again to an inclusive parent component.",
+    "Cached input is a subset of input; reasoning output is a subset of output. Task totals are input plus output and are not monetary charges.",
+    "Same configured model gpt-6.1-sol/high, but CLI version changed; A required external execution and metered support normalization.",
+    "B dispatch returned ready=false after read-only validation failed; later generation/native validation proceeded externally. Retain this deviation.",
+    "A Blender tools ran locally on Windows/WSL; B neural generation ran on cluster A40. This is a deployment observation, not hardware-independent speed.",
+    "Post-stage compiler/report/scorer and coordinator review are not completely timed or token-metered. The interrupted A render in paired-alignment-003 has no completed outer timer.",
+    "Earlier diagnostic attempt subtotals are additional observations, not hidden in generation cost or a complete total. Some checks ran concurrently.",
+    "One known object and one cold SAM request; no measured warm request or independent new physical-object replication."
+  ],
+  "inputs": {
+    "experiments/sam3d-structure-complexity/cost_summary.py": "5919feae0c5d4141b2996852e4d58f63115825ea07553521575ea382ccd759af",
+    "scripts/sam3d_objects/codex_usage.py": "8a633f717ff53b374cbfb9f8e92c54f5c2c4b44d8d3a4022fefbd889536611c7",
+    "scripts/sam3d_objects/costs.py": "f74289345f37d2b25728888510af9ae3970ced8a8584e213296acc47e44e4461",
+    "outputs/operator-chair-cost/ledger/events.jsonl": "e1d7652c9328e4a430d08ac487c9b449b3cdc75436975ba7a45239c21bfb3d14",
+    "outputs/operator-chair-cost/ledger/collector_snapshot.py": "f74289345f37d2b25728888510af9ae3970ced8a8584e213296acc47e44e4461",
+    "outputs/operator-chair-cost/A-author-001/usage-receipt.json": "a07559618aa2b6c386ea32e84e0c5a78e1c34ca6afd1e36f2b5c73066bf0b63f",
+    "outputs/operator-chair-cost/A-author-001/events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs/operator-chair-cost/A-author-001/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs/operator-chair-cost/A-author-001/prompt.md": "2637d9c58fc4891dc39885a2240f627dab5a9c2d1ea01894cd049b05b60eb121",
+    "outputs/operator-chair-cost/A-author-001/capture_snapshot.py": "8a633f717ff53b374cbfb9f8e92c54f5c2c4b44d8d3a4022fefbd889536611c7",
+    "outputs/operator-chair-cost/A-author-002/usage-receipt.json": "d4b038f67cffd90af58460623d1c57c39768e9213c00e400eac0edde04e5508b",
+    "outputs/operator-chair-cost/A-author-002/events.jsonl": "27e42fa92c3db583ba8fcdba3ed926cb9f8796a693eba566932b4b37c1ff514d",
+    "outputs/operator-chair-cost/A-author-002/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs/operator-chair-cost/A-author-002/prompt.md": "2637d9c58fc4891dc39885a2240f627dab5a9c2d1ea01894cd049b05b60eb121",
+    "outputs/operator-chair-cost/A-author-002/capture_snapshot.py": "8a633f717ff53b374cbfb9f8e92c54f5c2c4b44d8d3a4022fefbd889536611c7",
+    "outputs/operator-chair-cost/A-support-review-001/usage-receipt.json": "9dd78cdd1326f7b8ccf597c3fcbafbfccf935d5b28fda7aa9098ce312c94adb4",
+    "outputs/operator-chair-cost/A-support-review-001/events.jsonl": "dc46d9287f4d4ea2549c60744bd40dbf9c93c670e6c914b343eb401898ec4f97",
+    "outputs/operator-chair-cost/A-support-review-001/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs/operator-chair-cost/A-support-review-001/prompt.md": "94a325c08468a6f6088d3d44c842e6cc2ef5eadb7759687239daa1c381deedc3",
+    "outputs/operator-chair-cost/A-support-review-001/capture_snapshot.py": "8a633f717ff53b374cbfb9f8e92c54f5c2c4b44d8d3a4022fefbd889536611c7",
+    "outputs/operator-chair-cost/A-review-001/usage-receipt.json": "c2ae0dab3f03be76537ffd8359976a78f15cd01ffe37fb784e6f65b752c91078",
+    "outputs/operator-chair-cost/A-review-001/events.jsonl": "0c07ea7b44539945641eeda08c7a5ac22c34a7268907bfa16efeb760082f6dc2",
+    "outputs/operator-chair-cost/A-review-001/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs/operator-chair-cost/A-review-001/prompt.md": "fd5f40ce5192652a74a212c06ebd8e80852858b34c948ce8718921cc6f479bd3",
+    "outputs/operator-chair-cost/A-review-001/capture_snapshot.py": "8a633f717ff53b374cbfb9f8e92c54f5c2c4b44d8d3a4022fefbd889536611c7",
+    "outputs/operator-chair-cost/B-dispatch-001/usage-receipt.json": "6b8dc5a4ce19991216651a3c607e6ab7a2359c73576fdb4facc1dd68021ffee7",
+    "outputs/operator-chair-cost/B-dispatch-001/events.jsonl": "843ee7de6cecddc8e3c316547f4185681be0984a31cc0bdee83bd4d0226179b5",
+    "outputs/operator-chair-cost/B-dispatch-001/stderr.log": "8734f7ea3e1a65b5007d72f8d708d85006039e6e3fd40f8fe7decfe50c409dae",
+    "outputs/operator-chair-cost/B-dispatch-001/prompt.md": "02ccd9b1aea3aff72f7238d174055ae8dd13f1ad0c2570cdbb2ff032af23db54",
+    "outputs/operator-chair-cost/B-dispatch-001/capture_snapshot.py": "8a633f717ff53b374cbfb9f8e92c54f5c2c4b44d8d3a4022fefbd889536611c7",
+    "outputs/operator-chair-cost/B-dispatch-002/usage-receipt.json": "2785ce47af82ff2978ba83f5884c76cbbccd689a53b1c3aadbf777121a32c795",
+    "outputs/operator-chair-cost/B-dispatch-002/events.jsonl": "c3cfb1bc117387ee0eeb07e9ddad2d6b6befadb3da0a3e8c3bbe500a6430c1aa",
+    "outputs/operator-chair-cost/B-dispatch-002/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs/operator-chair-cost/B-dispatch-002/prompt.md": "02ccd9b1aea3aff72f7238d174055ae8dd13f1ad0c2570cdbb2ff032af23db54",
+    "outputs/operator-chair-cost/B-dispatch-002/capture_snapshot.py": "8a633f717ff53b374cbfb9f8e92c54f5c2c4b44d8d3a4022fefbd889536611c7",
+    "outputs/operator-chair-cost/B-review-001/usage-receipt.json": "f053e0f7998226145b39e9669dc332146c52996a38a47bbba83662e2cde352b6",
+    "outputs/operator-chair-cost/B-review-001/events.jsonl": "ffa5321353fb2cdc1799a0c2f67650820ef519e19d4e6a11aae0bbe31814731b",
+    "outputs/operator-chair-cost/B-review-001/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs/operator-chair-cost/B-review-001/prompt.md": "600c2ee7ba6ad5a576014fef37cbdb4595ff2da89f1bd0674ee8d4115b9b0102",
+    "outputs/operator-chair-cost/B-review-001/capture_snapshot.py": "8a633f717ff53b374cbfb9f8e92c54f5c2c4b44d8d3a4022fefbd889536611c7",
+    "outputs/operator-chair-cost/A-recovery-001/recovery-receipt.json": "33bd8e6f8dec542e3fa59a6ac6984a8af86eb18d1338b0d4394e694a2173452f",
+    "outputs/operator-chair-cost/A-support-recovery-001/recovery-receipt.json": "fe190fd37ad0d508ffbf88b417075f7eec9d4b8b79fa279d5a0d778d2f8b5b39",
+    "outputs/operator-chair-cost/B-generation-001/batch.json": "23e953ae153095215830a945b3a3fbd428e29cb945dc3201921932faad75fa1c",
+    "outputs/operator-chair-cost/B-generation-001/operator-chair/report.json": "818f45292ca03019f2d6cc53969011932713e6c2cea1abf402c5b51fd938fc65",
+    "outputs/operator-chair-cost/A-native-001/tool-receipt.json": "8005cdfe450f472b5da0a64e636ba0d5c19ecdfbfd0308d211425ab93b86555d",
+    "outputs/operator-chair-cost/A-native-assets-freeze.json": "ba06259505fb3b520bc2bf52b903c5067508fe54eb13cad8588cf2dfb70dc13b",
+    "outputs/operator-chair-cost/A-generation-001/object.glb": "d7b2a2e84650e5e1f100a6a98f7f0296a1b2fce3048053fcf2e45660d88e605e",
+    "outputs/operator-chair-cost/B-native-001/tool-receipt.json": "186ef1b5baf49d7893e1e0b7da2d49d08a6dd368a0c744fcd9c8da09d419ec1c",
+    "outputs/operator-chair-cost/B-native-assets-freeze.json": "6c241413fe6e35ae29c06b5e164141e1075280ee93e6ac126c69eb05af2649ce",
+    "outputs/operator-chair-cost/B-generation-001/operator-chair/object.glb": "4a32e1e3d6c23564a1aad0be5dbbb09595aff1244bcb62853bccb2d5d8655122",
+    "outputs/operator-chair-cost/A-generation-001/generation-receipt.json": "ee2c0330f4024d1e4527ef0900f943ed47cc7e793d125679ee697225a5090a30",
+    "outputs/operator-chair-cost/paired-alignment-003/A/logs/export-timing.json": "0827f12c784741d87e0da995995d54fb9179273c2da2a4a85f5e51faf1a128a5",
+    "outputs/operator-chair-cost/paired-alignment-003/A/logs/import-timing.json": "ebbb8b7c9b01df9c6dee408458de895a08d0501bf6a28a9d8f5e47afc17b8008",
+    "outputs/operator-chair-cost/paired-alignment-003/A/logs/render-timing.json": "27d6e81a78ebd769ee09246921e7d0baf4173d04a45e3a652295a07793bf0689",
+    "outputs/operator-chair-cost/paired-alignment-003/A/optimization/operator-chair.json": "1f5c5a690b8a88464f804d14c3c38004589ecf8a0cb5c5fe53064daf2327ae5d",
+    "outputs/operator-chair-cost/evaluation-002/logs/A-check-timing.json": "eb505bc7ea28e21cc936c48c9d69dcbedb025a9d1e11c645b9f350ae97aee217",
+    "outputs/operator-chair-cost/evaluation-002/logs/A-render-timing.json": "041cf2060b7281a98c6556f47d66f2d3406096718bc6bb7362fe9f6e6e57d00f",
+    "outputs/operator-chair-cost/paired-alignment-003/B/logs/export-timing.json": "1e4a25e86db0b14e38b25df463bdc57983ee2c7903352a8e1878bff687868d11",
+    "outputs/operator-chair-cost/paired-alignment-003/B/logs/import-timing.json": "0153ea1352832c9c21cf3ee1cd37a313dfa69b8a75de1cd5cc5abdb3cfa71057",
+    "outputs/operator-chair-cost/paired-alignment-003/B/logs/render-timing.json": "7c7c908a17c713743ef5164453f5028ee879e15800447b5385ab1e21133eb0be",
+    "outputs/operator-chair-cost/paired-alignment-003/B/optimization/operator-chair.json": "a3e27c624a06f4fb14158dfbed30ae2feb79032e30d6544b87be3b86ce880ed6",
+    "outputs/operator-chair-cost/evaluation-002/logs/B-check-timing.json": "6be7a4d24ff1ae7765c23370f84a505b71e8c6619c42e43f993d0af25625e457",
+    "outputs/operator-chair-cost/evaluation-002/logs/B-render-timing.json": "c88ace18c97cec940b82dc9bd32d8375ba125ddbf998571bc2833a0fadb2fae4",
+    "outputs/operator-chair-cost/paired-alignment-001/A/logs/export-timing.json": "b1db4bbd24bb896203905f4e0ef451b63603290f661bf32b85f8282173bf76d8",
+    "outputs/operator-chair-cost/paired-alignment-002/A/logs/export-timing.json": "8b81265bd671e3cdc74b93274a99fbae586ee00719f2a6b1a280600b098e44a7",
+    "outputs/operator-chair-cost/paired-alignment-002/A/logs/import-timing.json": "55a12fefa35260121b8f7388865c1fcbd49ffd1e8c3164bdbd336d636f7c3173",
+    "outputs/operator-chair-cost/paired-alignment-002/A/optimization/operator-chair.json": "edde2d75f3d4b06a129f6dcbfacd5e48bbb3c6f8fadd557526329b6f665fd1ac",
+    "outputs/operator-chair-cost/evaluation-001/logs/A-check-timing.json": "aaaac40b3bb32119f31e3c4dfbd7f0f0e53c6a47fc16a1a8c302dfe43c88c07b",
+    "outputs/operator-chair-cost/evaluation-001/logs/B-check-timing.json": "d1f0bd31a739f07a76f8d94ed1923ad61f57ff49eaf3884adc8f5e9ee56356c8",
+    "outputs/operator-chair-cost/evaluation-002/metrics/scores.json": "5a4347a59285d1bae2593098f7f35306d38064a82cfdbf1ef1fc5cca53261854",
+    "outputs/operator-chair-cost/evaluation-002/completion.json": "d965e8e35520761c94642603efd467c8c6f8f80c4f7f7d06a9cd438baf0a898b",
+    "outputs/operator-chair-cost/evaluation-002/evaluation-inputs-freeze.json": "5dbef67b05d848d3ca47479fa4d19830d2b29105c3d85eed97bc80eafcbe5b1e",
+    "outputs/operator-chair-cost/paired-alignment-003/frozen-alignment-scenes.json": "5453bbb36ae91c2aedb7cab262aa4611cc2f12ed815d470fda56a002e5d46bf3"
+  }
+}

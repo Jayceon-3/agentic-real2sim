@@ -1,0 +1,28 @@
+{
+  "target_id": "furniture/chair-operator",
+  "summary": {
+    "status": "incomplete",
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "unverified": 1
+    },
+    "objects": 37,
+    "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+    "accepted": false
+  },
+  "target_issues": [
+    {
+      "severity": "unverified",
+      "code": "facing",
+      "objects": [
+        "furniture/chair-operator"
+      ],
+      "message": "Orientation not authored or reviewed",
+      "next_action": "Use the existing facing contract and source-view evidence; rerun after correcting the complete root.",
+      "evidence": {}
+    }
+  ],
+  "scene_sha256": "c8f26b3b73de8d7857a5cd020a6d4af3a865839c123b8d70aca09fa133fee15f",
+  "scope": "Static placement diagnostics; no dynamics or quality acceptance."
+}

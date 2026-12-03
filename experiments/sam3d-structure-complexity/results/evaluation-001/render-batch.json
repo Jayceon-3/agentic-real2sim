@@ -1,0 +1,43 @@
+{
+  "status": "completed",
+  "pid": 28524,
+  "tasks": [
+    {
+      "case": "desk",
+      "condition": "A",
+      "status": "completed",
+      "wall_seconds": 27.985967199998413
+    },
+    {
+      "case": "desk",
+      "condition": "B",
+      "status": "completed",
+      "wall_seconds": 26.651396999997814
+    },
+    {
+      "case": "operator-chair",
+      "condition": "A",
+      "status": "completed",
+      "wall_seconds": 25.910255200000393
+    },
+    {
+      "case": "operator-chair",
+      "condition": "B",
+      "status": "completed",
+      "wall_seconds": 27.296100199997454
+    },
+    {
+      "case": "chandelier",
+      "condition": "A",
+      "status": "completed",
+      "wall_seconds": 28.989699499998096
+    },
+    {
+      "case": "chandelier",
+      "condition": "B",
+      "status": "completed",
+      "wall_seconds": 24.419429099998524
+    }
+  ],
+  "wall_seconds": 168.58053669999936
+}

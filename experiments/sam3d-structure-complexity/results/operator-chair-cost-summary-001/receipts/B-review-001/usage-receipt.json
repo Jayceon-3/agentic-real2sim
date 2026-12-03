@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "phase": "B-operator-chair-native-review",
+  "command": [
+    "/home/jason/.vscode-server/extensions/openai.chatgpt-26.1120.50957-linux-x64/bin/linux-x86_64/codex",
+    "exec",
+    "--json",
+    "--sandbox",
+    "read-only",
+    "--skip-git-repo-check",
+    "--model",
+    "gpt-6.1-sol",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "--cd",
+    "/home/jason/EECS442/project/agentic-real2sim/outputs/operator-chair-cost/B-native-001",
+    "--image",
+    "/home/jason/EECS442/project/agentic-real2sim/outputs/operator-chair-cost/B-native-001/native-contact.png",
+    "--output-schema",
+    "/home/jason/EECS442/project/agentic-real2sim/outputs/operator-chair-cost/B-native-001/review-schema.json",
+    "--output-last-message",
+    "/home/jason/EECS442/project/agentic-real2sim/outputs/operator-chair-cost/B-review-001/decision.json",
+    "-"
+  ],
+  "fresh_session_asserted": true,
+  "status": "completed",
+  "usage": {
+    "unit": "codex_cli_turn_summary",
+    "raw_usage": {
+      "input_tokens": 23295,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 453,
+      "reasoning_output_tokens": 214
+    },
+    "tokens": {
+      "input_tokens": 23295,
+      "cached_input_tokens": 0,
+      "output_tokens": 453,
+      "reasoning_output_tokens": 214,
+      "total_tokens": 23748
+    },
+    "source_sha256": "ffa5321353fb2cdc1799a0c2f67650820ef519e19d4e6a11aae0bbe31814731b",
+    "api_call_count": null,
+    "aggregation": "One terminal task summary, not the sum of streaming/cumulative records"
+  },
+  "scope": "This CLI phase only; GPU inference, later review, human work and other phases are separate",
+  "prompt_sha256": "600c2ee7ba6ad5a576014fef37cbdb4595ff2da89f1bd0674ee8d4115b9b0102",
+  "api_call_count": null,
+  "exit_code": 0,
+  "wall_seconds": 14.708112975000404,
+  "artifacts": {
+    "events.jsonl": "ffa5321353fb2cdc1799a0c2f67650820ef519e19d4e6a11aae0bbe31814731b",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "prompt.md": "600c2ee7ba6ad5a576014fef37cbdb4595ff2da89f1bd0674ee8d4115b9b0102",
+    "capture_snapshot.py": "8a633f717ff53b374cbfb9f8e92c54f5c2c4b44d8d3a4022fefbd889536611c7"
+  }
+}

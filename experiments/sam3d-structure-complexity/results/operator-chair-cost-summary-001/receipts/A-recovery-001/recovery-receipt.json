@@ -1,0 +1,13 @@
+{
+  "status": "failed",
+  "author_run": "A-author-002",
+  "author_usage_sha256": "d4b038f67cffd90af58460623d1c57c39768e9213c00e400eac0edde04e5508b",
+  "author_decision_sha256": "9a6604958b954b8e49e286e5dd4b636df352914e6883d815576220f9014be4d0",
+  "builder_sha256": "3622b111e054bb6a10c262ee535d8a4d116a193934eea01d88529dd885c4a63f",
+  "protocol_deviation": "External terminal execution of unchanged authored code after WSL launch failure inside the CLI task",
+  "llm_invoked_by_recovery": false,
+  "original_authoring_failed": true,
+  "wall_seconds": 10.74777782000001,
+  "author_plus_recovery_seconds": 233.29537273700043,
+  "within_original_active_time_cap": true
+}

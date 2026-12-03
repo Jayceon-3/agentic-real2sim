@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "mode": "resident_reuse",
+  "started_at": "2026-12-02T04:32:00.548930+00:00",
+  "pid": 2855866,
+  "session_object_id": 23090398906320,
+  "bundle_manifest_sha256": "d6ceaf07f3f4ab1c3a07afae6b7ab32650b9b3201f76c2cb790e0b46890ee8d6",
+  "source_freeze_sha256": "f2b4f75503edf67ac9b5a05a932d60417f6061931a494dd0fb5b646d9a33a771",
+  "slurm_job_id": "71367",
+  "planned_attempts": 1,
+  "quality_acceptance": "not_assessed",
+  "requests": [
+    {
+      "case": "operator-chair",
+      "object_id": "furniture/chair-operator",
+      "seed": 42,
+      "status": "completed",
+      "session_object_id": 23090398906320,
+      "reused": false,
+      "model_instance_id": 23083293292304,
+      "torch_allocated_after_cleanup_bytes": 13794680832,
+      "torch_reserved_after_cleanup_bytes": 24526192640,
+      "wall_with_cleanup_seconds": 432.3217121325433,
+      "timings_seconds": {
+        "preparation": 8.7292959690094,
+        "runtime_import": 182.73459167778492,
+        "model_init": 178.03678660094738,
+        "inference": 61.93712283298373,
+        "export": 0.09681456163525581,
+        "end_to_end": 431.68571842834353
+      }
+    }
+  ],
+  "finished_at": "2026-12-02T04:39:12.945588+00:00",
+  "total_wall_seconds": 432.3445859309286,
+  "timing_scope": "Batch after immutable-bundle preflight through request cleanup; includes first runtime import/model load, excludes queue/interpreter startup. Do not sum nested phases.",
+  "startup_accounting": "Charge startup to the actual attempted requests, including failures; do not divide by historical or not-started targets."
+}

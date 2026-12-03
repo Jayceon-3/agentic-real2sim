@@ -1,0 +1,38 @@
+{
+  "roles": [
+    "generation",
+    "alignment-1",
+    "alignment-2",
+    "evaluation-1",
+    "evaluation-2",
+    "evaluation-3"
+  ],
+  "frames": {
+    "desk": [
+      225,
+      45,
+      270,
+      15,
+      240,
+      302
+    ],
+    "operator-chair": [
+      225,
+      30,
+      270,
+      45,
+      240,
+      302
+    ],
+    "chandelier": [
+      78,
+      45,
+      120,
+      30,
+      90,
+      146
+    ]
+  },
+  "selection": "Source-only visible coverage review before new A/B assets",
+  "limits": "Operator-chair base is partly occluded by desk; desk has frame-edge truncation in some views; chandelier chain/bulbs require explicit annotation convention."
+}

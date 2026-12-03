@@ -1,0 +1,114 @@
+{
+  "status": "completed_with_recorded_limitations",
+  "completed_at": "2026-11-29T17:00:51.332618+00:00",
+  "scope": "Fixed A original geometry versus six frozen SAM B candidates under matched post-asset alignment and evaluation",
+  "technical_validation": "passed",
+  "A_selected_scenes": 2,
+  "A_alignment_pairs": 4,
+  "A_evaluation_pairs": 6,
+  "B_evaluation_pairs_revalidated": 18,
+  "B_frozen_scenes_unchanged": 6,
+  "lock_sha256": "3ddca3bfe840d75e1c01369fe19ac9b5ad139feacd134df3a4f84268d01aa36f",
+  "evidence": [
+    {
+      "object": "cabinet",
+      "scene": "scenes/cabinet/scene.blend",
+      "scene_sha256": "c6b8caf5355408f71733edc2fd54d1b1fbcc299bb780f622a5201df10eaafbec",
+      "static_checks": {
+        "summary": {
+          "status": "no_issues_detected",
+          "counts": {
+            "error": 0,
+            "warning": 0,
+            "unverified": 0
+          },
+          "objects": 37,
+          "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+          "accepted": false
+        },
+        "target": "furniture/cabinet",
+        "target_issues": [],
+        "scene_sha256": "c6b8caf5355408f71733edc2fd54d1b1fbcc299bb780f622a5201df10eaafbec",
+        "scope": "Static diagnostics only; unresolved issues require recorded review."
+      }
+    },
+    {
+      "object": "chair",
+      "scene": "scenes/chair/scene.blend",
+      "scene_sha256": "a1b1bb2b8b5a25aa8fc3733d218feaff272d7de0184f5b013d26b568b0629b98",
+      "static_checks": {
+        "summary": {
+          "status": "no_issues_detected",
+          "counts": {
+            "error": 0,
+            "warning": 0,
+            "unverified": 0
+          },
+          "objects": 37,
+          "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+          "accepted": false
+        },
+        "target": "furniture/chair-guest-1",
+        "target_issues": [],
+        "scene_sha256": "a1b1bb2b8b5a25aa8fc3733d218feaff272d7de0184f5b013d26b568b0629b98",
+        "scope": "Static diagnostics only; unresolved issues require recorded review."
+      }
+    }
+  ],
+  "comparison": [
+    {
+      "object": "cabinet",
+      "A": {
+        "object": "cabinet",
+        "method": "A",
+        "scored_runs": 1,
+        "planned_runs": 1,
+        "mean_iou": 0.2571975618134496,
+        "sample_std_iou": null
+      },
+      "B": {
+        "object": "cabinet",
+        "method": "B",
+        "scored_runs": 3,
+        "planned_runs": 3,
+        "mean_iou": 0.2586280861359606,
+        "sample_std_iou": 0.004557322616837734
+      },
+      "delta_B_minus_A": 0.0014305243225110065
+    },
+    {
+      "object": "chair",
+      "A": {
+        "object": "chair",
+        "method": "A",
+        "scored_runs": 1,
+        "planned_runs": 1,
+        "mean_iou": 0.685508348376498,
+        "sample_std_iou": null
+      },
+      "B": {
+        "object": "chair",
+        "method": "B",
+        "scored_runs": 3,
+        "planned_runs": 3,
+        "mean_iou": 0.8668701635889503,
+        "sample_std_iou": 0.010135408691110005
+      },
+      "delta_B_minus_A": 0.18136181521245232
+    }
+  ],
+  "limitations": [
+    "One fixed original A asset per object; B seeds measure SAM asset variability, not independent agent runs.",
+    "Fixed evaluation views were visible in earlier annotation; this is not a strictly unseen test.",
+    "The common approximate room is unchanged; its occluder errors affect visible-mask IoU, especially for the cabinet.",
+    "The original A authoring cost is not measured by this continuation; no end-to-end cost/success-rate claim is made.",
+    "B chair seed 44 has open mesh components and incomplete volume collision verification; it was retained.",
+    "Static checks are not dynamics certification or full-room acceptance. Source dimensions remain uncalibrated predicted metres.",
+    "All placements are frozen; evaluation findings were not used for subsequent adjustment."
+  ],
+  "full_room_acceptance": "not_assessed",
+  "interpretation": {
+    "chair": "All 9 matched seed/view comparisons improve over the fixed A asset; descriptive local evidence only.",
+    "cabinet": "Mean difference 0.00143 is small compared with B seed SD 0.00456; no clear improvement."
+  }
+}

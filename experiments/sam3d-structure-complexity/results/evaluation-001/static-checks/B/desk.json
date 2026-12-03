@@ -1,0 +1,54 @@
+{
+  "target_id": "furniture/desk",
+  "summary": {
+    "status": "needs_attention",
+    "counts": {
+      "error": 2,
+      "warning": 0,
+      "unverified": 0
+    },
+    "objects": 37,
+    "source_fidelity": "Not assessed; retain Pi3X and native source-view review",
+    "accepted": false
+  },
+  "target_issues": [
+    {
+      "severity": "error",
+      "code": "penetration",
+      "objects": [
+        "decor/folio-0",
+        "furniture/desk"
+      ],
+      "message": "Interior geometry sample is 0.0119 m inside the other object.",
+      "next_action": "Inspect this pair in the report and source views; correct the offending complete root or geometry and rerun.",
+      "evidence": {
+        "sampled_interior_depth_m": 0.011906864121556282,
+        "witness_m": [
+          -0.9800000041723251,
+          2.1999999582767487,
+          0.7449999870732427
+        ]
+      }
+    },
+    {
+      "severity": "error",
+      "code": "penetration",
+      "objects": [
+        "decor/folio-1",
+        "furniture/desk"
+      ],
+      "message": "Interior geometry sample is 0.0119 m inside the other object.",
+      "next_action": "Inspect this pair in the report and source views; correct the offending complete root or geometry and rerun.",
+      "evidence": {
+        "sampled_interior_depth_m": 0.011925692670047283,
+        "witness_m": [
+          -1.0933333188295364,
+          3.051666647195816,
+          0.7449999870732427
+        ]
+      }
+    }
+  ],
+  "scene_sha256": "08eb5977e6b4842b14669ae91e8e8b3f111ac5f635915dac9d0b60c5f9b3adcd",
+  "scope": "Static placement diagnostics; no dynamics or quality acceptance."
+}

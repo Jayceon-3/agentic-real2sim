@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "phase": "fixed_preregistered_evaluation",
+  "created_at": "2026-11-30T03:03:09.475353+00:00",
+  "shared_freeze": "outputs/sam3d-structure-complexity/preparation-001/frozen-v1",
+  "shared_freeze_sha256": "f2b4f75503edf67ac9b5a05a932d60417f6061931a494dd0fb5b646d9a33a771",
+  "candidates": {
+    "A": {
+      "run": "outputs/sam3d-structure-complexity/A-alignment-001",
+      "freeze_sha256": "038b803db17642a068e99535f1b3699d46ee6196505b395472fea330cfc792c5"
+    },
+    "B": {
+      "run": "outputs/sam3d-structure-complexity/B-alignment-001",
+      "freeze_sha256": "6a2910e1fce2f70eeff6cf2d3b8db872bd9f42038860679045e554f87d2ece3b"
+    }
+  },
+  "cases": [
+    {
+      "id": "desk",
+      "target_id": "furniture/desk",
+      "views": [
+        {
+          "frame": 15,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "desk/inputs/03-image.png",
+          "mask": "desk/inputs/03-mask.png"
+        },
+        {
+          "frame": 240,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "desk/inputs/04-image.png",
+          "mask": "desk/inputs/04-mask.png"
+        },
+        {
+          "frame": 302,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "desk/inputs/05-image.png",
+          "mask": "desk/inputs/05-mask.png"
+        }
+      ]
+    },
+    {
+      "id": "operator-chair",
+      "target_id": "furniture/chair-operator",
+      "views": [
+        {
+          "frame": 45,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "operator-chair/inputs/03-image.png",
+          "mask": "operator-chair/inputs/03-mask.png",
+          "ignore": "operator-chair/inputs/03-ignore.png",
+          "ignore_reason": "Dark, blurred interleaving of operator base and desk at the lower image edge cannot be assigned confidently from source. Frozen before A/B creation; never a model-error exclusion."
+        },
+        {
+          "frame": 240,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "operator-chair/inputs/04-image.png",
+          "mask": "operator-chair/inputs/04-mask.png"
+        },
+        {
+          "frame": 302,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "operator-chair/inputs/05-image.png",
+          "mask": "operator-chair/inputs/05-mask.png"
+        }
+      ]
+    },
+    {
+      "id": "chandelier",
+      "target_id": "lighting/chandelier",
+      "views": [
+        {
+          "frame": 30,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "chandelier/inputs/03-image.png",
+          "mask": "chandelier/inputs/03-mask.png"
+        },
+        {
+          "frame": 90,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "chandelier/inputs/04-image.png",
+          "mask": "chandelier/inputs/04-mask.png"
+        },
+        {
+          "frame": 146,
+          "role": "evaluation",
+          "reviewed": true,
+          "image": "chandelier/inputs/05-image.png",
+          "mask": "chandelier/inputs/05-mask.png"
+        }
+      ]
+    }
+  ],
+  "order": [
+    {
+      "case": "desk",
+      "condition": "A"
+    },
+    {
+      "case": "desk",
+      "condition": "B"
+    },
+    {
+      "case": "operator-chair",
+      "condition": "A"
+    },
+    {
+      "case": "operator-chair",
+      "condition": "B"
+    },
+    {
+      "case": "chandelier",
+      "condition": "A"
+    },
+    {
+      "case": "chandelier",
+      "condition": "B"
+    }
+  ],
+  "settings": {
+    "engine": "CYCLES",
+    "device": "CUDA",
+    "samples": 32,
+    "seed": 0,
+    "image_size": [
+      1280,
+      720
+    ],
+    "mask": "Binary Object Index pass; no antialiasing; fixed full-room occlusion."
+  },
+  "metrics": [
+    "mask_iou",
+    "boundary_iou",
+    "precision",
+    "recall"
+  ],
+  "boundary_diagonal_ratio": 0.005,
+  "boundary_band_pixels": 7,
+  "aggregation": "Equal-weight mean over all three fixed evaluation views per object and condition; no view/seed selection or pixel-pooled headline.",
+  "undefined_policy": "Retain undefined values and defined-view counts; do not silently omit a view.",
+  "renderer_sha256": "10e40027a733570b0aebb9cee7e3c420d865aad0db239ac095c35ad7b8a6af98",
+  "scorer_sha256": "63ccfc6385d1b87e93bd2d5447e66bb427bb29b5fc1b07918a3d84c5824fb1d4",
+  "no_placement_changes": true,
+  "B_seed": 42,
+  "limitations": [
+    "One physical scene and one new B seed per object; no seed variance or independent-view significance test.",
+    "A was authored by a parent agent previously exposed to B/development evidence; unblinded exploratory comparison.",
+    "Fixed preregistered views, not a claim of strictly unseen source content.",
+    "Hand-reviewed source masks, occlusion/calibration and thin/emissive edge uncertainty remain.",
+    "Desk is borderline, monitor deferred; binary 3+3 H1 enrollment and complete H3 cost are unavailable."
+  ]
+}

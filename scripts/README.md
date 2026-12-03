@@ -4,8 +4,14 @@ Run commands from the project root unless a guide says otherwise. SAM 3D Objects
 is an experimental object-generation route; it does not change the pinned AHa-3D
 baseline or automatically replace furniture in an accepted scene.
 
+Start with the [static A/B pipeline guide](../docs/STATIC_AB_PIPELINE.md) for the
+shared inputs, separate asset routes, agent/tool responsibilities, matched
+placement, scene freezes and final evaluation. The table below maps its executable
+entry points; experiment-specific guides supply their required run contracts.
+
 | Location | Purpose | Runtime |
 | --- | --- | --- |
+| [geometric_verifier/](geometric_verifier/README.md) | Task 2 manual instance masks, visible-mask rendering, multi-view metrics, controlled perturbations and exploratory feedback | CPU Python and Blender; external baseline archives, no model inference |
 | [sam3d_objects/infer.py](sam3d_objects/infer.py) | Single-image/mask generation, provenance and profiling | Dedicated SAM 3D Objects GPU environment; validation only needs NumPy/Pillow |
 | [Office48 A/B experiment](../experiments/office48-sam3d-ab/README.md) | Frozen views/masks, six mixed-input reuse requests, single-object replacement, visible-mask rendering and IoU | CPU Python, ffmpeg, SAM 3D GPU environment and Blender |
 | [sam3d_objects/import_blender.py](sam3d_objects/import_blender.py) | Import a generated static GLB into a saved room with explicit placement and AHa-3D semantics | Background Blender; no model inference |
@@ -23,6 +29,7 @@ baseline or automatically replace furniture in an accepted scene.
 | [tum_contact_sheet.py](tum_contact_sheet.py), [tum_to_mp4.py](tum_to_mp4.py) | Pick a TUM RGB-D clip and write it as mp4 plus a frame/timestamp map | OpenCV |
 | [audit_blender_placement.py](audit_blender_placement.py) | Audit object dimensions, world transform and support clearance with an optional controlled correction | Background Blender or `bpy` |
 | [eval_pi3x_tum_ate.py](eval_pi3x_tum_ate.py) | Compare rigid and similarity camera alignment against TUM ground truth, with optional held-out evaluation | NumPy |
+| [repair/](repair/README.md) | Verification-guided repair loop: feedback format, bounded scale/position corrections, Blender apply step, mock verifier, Task 2 silhouette verifier adapter | Python with `jsonschema`; background Blender on CPU |
 | Existing `*office48*.py` files below | Historical Office48 baseline authoring and review | See table |
 
 The existing Office48 entry points remain at their original paths because scripts,

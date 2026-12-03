@@ -1,0 +1,28 @@
+diff --git a/.agents/skills/blender-roomkit/SKILL.md b/.agents/skills/blender-roomkit/SKILL.md
+index a0dd31d..a803833 100644
+--- a/.agents/skills/blender-roomkit/SKILL.md
++++ b/.agents/skills/blender-roomkit/SKILL.md
+@@ -43,6 +43,23 @@ verdict does not complete this step. Include other dominant and user-flagged ite
+ - Repair a mismatch: hold reviewed cameras fixed, edit one complete object root
+   or structural plane, then compare affected objects in plan and source views.
+   Use separate stable IDs for furniture and structure.
++- Correct size and position from reference masks: when
++  `references/object_masks/<scene_id>/<object_id>/` exists, run the silhouette
++  repair tool on the saved candidate before the image review of that object:
++
++  ```bash
++  source kimodo_blender/env.local.sh
++  "$PI3X_MESH_PY" ../scripts/repair/repair_object.py --scene <candidate.blend> \
++    --object-id <object_id> \
++    --reference references/object_masks/<scene_id>/<object_id> \
++    --out runs/<scene_id>/repair/<object_id>_<candidate_version>
++  ```
++
++  It compares the object's rendered silhouette with the masks in the source
++  cameras and tries bounded uniform-scale and translation corrections. Read
++  `report.json`. If `improved` is true, continue from `repaired.blend` as a new
++  distinct candidate; otherwise keep the candidate. The tool reports a score,
++  not acceptance: all other checks and reviews still apply.
+ 
+ Use [layout inspection](../../../docs/LAYOUT_INSPECTION.md#object-review-default-and-repair-loop)
+ for commands and evidence requirements, from the first reconstruction blockout.

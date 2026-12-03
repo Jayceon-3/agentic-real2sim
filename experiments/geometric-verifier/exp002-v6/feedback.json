@@ -1,0 +1,3250 @@
+{
+  "schema_version": 1,
+  "analysis_scope": "development_only",
+  "object_id": "desk_front_1",
+  "records": [
+    {
+      "case_id": "unchanged_v6",
+      "source_experiment_ids": [
+        "scale_1p000",
+        "translation_x_0p000",
+        "rotation_z_0p000"
+      ],
+      "evaluation_target": "synthetic_geometry_difference",
+      "reference_kind": "synthetic_rendered_baseline",
+      "failure_status": "pass",
+      "status_meaning": "Development-only changed-geometry flag against the unmodified synthetic reference; pass means no flag under this rule, not proven geometric correctness.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 70513,
+            "union_pixels": 70513,
+            "silhouette_iou": 1.0,
+            "area_ratio": 1.0,
+            "centroid_displacement_pixels": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "source_foreground_pixels": 70513,
+            "rendered_foreground_pixels": 70513
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 33636,
+            "union_pixels": 33636,
+            "silhouette_iou": 1.0,
+            "area_ratio": 1.0,
+            "centroid_displacement_pixels": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "source_foreground_pixels": 33636,
+            "rendered_foreground_pixels": 33636
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 1.0,
+          "pooled_intersection_over_union": 1.0,
+          "minimum_view_iou": 1.0,
+          "mean_area_ratio": 1.0,
+          "mean_absolute_area_ratio_error": 0.0,
+          "mean_centroid_displacement_pixels": 0.0,
+          "mean_precision": 1.0,
+          "mean_recall": 1.0,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "dev_mean_iou_lt_0p90",
+        "threshold": 0.9,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "unchanged_v6",
+      "source_experiment_ids": [
+        "scale_1p000",
+        "translation_x_0p000",
+        "rotation_z_0p000"
+      ],
+      "evaluation_target": "real_source_acceptability",
+      "reference_kind": "independent_manual_source",
+      "failure_status": "uncertain",
+      "status_meaning": "Acceptability is undetermined: independent quality labels and an explicit acceptance criterion are unavailable.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 55820,
+            "union_pixels": 74557,
+            "silhouette_iou": 0.7486889225693094,
+            "area_ratio": 1.1778865428304157,
+            "centroid_displacement_pixels": 18.811017412858355,
+            "precision": 0.7916270758583523,
+            "recall": 0.9324468795937458,
+            "source_foreground_pixels": 59864,
+            "rendered_foreground_pixels": 70513
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 31668,
+            "union_pixels": 41346,
+            "silhouette_iou": 0.7659265708895661,
+            "area_ratio": 0.8541825384732592,
+            "centroid_displacement_pixels": 13.267806111559915,
+            "precision": 0.9414912593649661,
+            "recall": 0.8042053938747524,
+            "source_foreground_pixels": 39378,
+            "rendered_foreground_pixels": 33636
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.7573077467294378,
+          "pooled_intersection_over_union": 0.7548380973745287,
+          "minimum_view_iou": 0.7486889225693094,
+          "mean_area_ratio": 1.0160345406518374,
+          "mean_absolute_area_ratio_error": 0.16185200217857826,
+          "mean_centroid_displacement_pixels": 16.039411762209134,
+          "mean_precision": 0.8665591676116593,
+          "mean_recall": 0.8683261367342492,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "no_real_quality_policy",
+        "threshold": null,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.2513110774306906,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.1778865428304157,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 18.811017412858355,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.23407342911043394,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.8541825384732592,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 13.267806111559915,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "scale_0p800",
+      "source_experiment_ids": [
+        "scale_0p800"
+      ],
+      "evaluation_target": "synthetic_geometry_difference",
+      "reference_kind": "synthetic_rendered_baseline",
+      "failure_status": "fail",
+      "status_meaning": "Development-only changed-geometry flag against the unmodified synthetic reference; pass means no flag under this rule, not proven geometric correctness.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 46961,
+            "union_pixels": 73841,
+            "silhouette_iou": 0.6359745940602105,
+            "area_ratio": 0.7131876391587367,
+            "centroid_displacement_pixels": 22.237147744696152,
+            "precision": 0.9338225059158066,
+            "recall": 0.6659906683873895,
+            "source_foreground_pixels": 70513,
+            "rendered_foreground_pixels": 50289
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 16315,
+            "union_pixels": 38006,
+            "silhouette_iou": 0.4292743251065621,
+            "area_ratio": 0.6149661077417053,
+            "centroid_displacement_pixels": 19.533230614930268,
+            "precision": 0.7887357988880832,
+            "recall": 0.48504578427874895,
+            "source_foreground_pixels": 33636,
+            "rendered_foreground_pixels": 20685
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.5326244595833863,
+          "pooled_intersection_over_union": 0.5657371230341448,
+          "minimum_view_iou": 0.4292743251065621,
+          "mean_area_ratio": 0.664076873450221,
+          "mean_absolute_area_ratio_error": 0.33592312654977896,
+          "mean_centroid_displacement_pixels": 20.88518917981321,
+          "mean_precision": 0.861279152401945,
+          "mean_recall": 0.5755182263330693,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "dev_mean_iou_lt_0p90",
+        "threshold": 0.9,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.3640254059397895,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 0,
+          "value": 0.7131876391587367,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 22.237147744696152,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.570725674893438,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.6149661077417053,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 19.533230614930268,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "scale_0p800",
+      "source_experiment_ids": [
+        "scale_0p800"
+      ],
+      "evaluation_target": "real_source_acceptability",
+      "reference_kind": "independent_manual_source",
+      "failure_status": "uncertain",
+      "status_meaning": "Acceptability is undetermined: independent quality labels and an explicit acceptance criterion are unavailable.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 35257,
+            "union_pixels": 74896,
+            "silhouette_iou": 0.47074610126041444,
+            "area_ratio": 0.8400541226780703,
+            "centroid_displacement_pixels": 29.998125292770535,
+            "precision": 0.7010877130187516,
+            "recall": 0.5889516236803422,
+            "source_foreground_pixels": 59864,
+            "rendered_foreground_pixels": 50289
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 17918,
+            "union_pixels": 42145,
+            "silhouette_iou": 0.42515126349507654,
+            "area_ratio": 0.5252933109858297,
+            "centroid_displacement_pixels": 9.676707016822702,
+            "precision": 0.8662315687696398,
+            "recall": 0.4550256488394535,
+            "source_foreground_pixels": 39378,
+            "rendered_foreground_pixels": 20685
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.4479486823777455,
+          "pooled_intersection_over_union": 0.45432797054023805,
+          "minimum_view_iou": 0.42515126349507654,
+          "mean_area_ratio": 0.68267371683195,
+          "mean_absolute_area_ratio_error": 0.31732628316805,
+          "mean_centroid_displacement_pixels": 19.837416154796617,
+          "mean_precision": 0.7836596408941957,
+          "mean_recall": 0.5219886362598978,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "no_real_quality_policy",
+        "threshold": null,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.5292538987395856,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 0,
+          "value": 0.8400541226780703,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 29.998125292770535,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.5748487365049235,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.5252933109858297,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 9.676707016822702,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "scale_0p900",
+      "source_experiment_ids": [
+        "scale_0p900"
+      ],
+      "evaluation_target": "synthetic_geometry_difference",
+      "reference_kind": "synthetic_rendered_baseline",
+      "failure_status": "fail",
+      "status_meaning": "Development-only changed-geometry flag against the unmodified synthetic reference; pass means no flag under this rule, not proven geometric correctness.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 57719,
+            "union_pixels": 73128,
+            "silhouette_iou": 0.7892872771031616,
+            "area_ratio": 0.855643640179825,
+            "centroid_displacement_pixels": 12.964958105648233,
+            "precision": 0.9566579374813537,
+            "recall": 0.818558280033469,
+            "source_foreground_pixels": 70513,
+            "rendered_foreground_pixels": 60334
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 22551,
+            "union_pixels": 37529,
+            "silhouette_iou": 0.6008953076287671,
+            "area_ratio": 0.7861814722321322,
+            "centroid_displacement_pixels": 9.237776595731306,
+            "precision": 0.8527832400544547,
+            "recall": 0.670442383160899,
+            "source_foreground_pixels": 33636,
+            "rendered_foreground_pixels": 26444
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.6950912923659643,
+          "pooled_intersection_over_union": 0.7253946880902248,
+          "minimum_view_iou": 0.6008953076287671,
+          "mean_area_ratio": 0.8209125562059786,
+          "mean_absolute_area_ratio_error": 0.17908744379402142,
+          "mean_centroid_displacement_pixels": 11.10136735068977,
+          "mean_precision": 0.9047205887679042,
+          "mean_recall": 0.744500331597184,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "dev_mean_iou_lt_0p90",
+        "threshold": 0.9,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.2107127228968384,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 0,
+          "value": 0.855643640179825,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 12.964958105648233,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.3991046923712329,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.7861814722321322,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 9.237776595731306,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "scale_0p900",
+      "source_experiment_ids": [
+        "scale_0p900"
+      ],
+      "evaluation_target": "real_source_acceptability",
+      "reference_kind": "independent_manual_source",
+      "failure_status": "uncertain",
+      "status_meaning": "Acceptability is undetermined: independent quality labels and an explicit acceptance criterion are unavailable.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 45367,
+            "union_pixels": 74831,
+            "silhouette_iou": 0.6062594379334768,
+            "area_ratio": 1.0078511292262462,
+            "centroid_displacement_pixels": 22.77831677200368,
+            "precision": 0.75193091789041,
+            "recall": 0.7578344246959775,
+            "source_foreground_pixels": 59864,
+            "rendered_foreground_pixels": 60334
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 24264,
+            "union_pixels": 41558,
+            "silhouette_iou": 0.5838587034987247,
+            "area_ratio": 0.6715424856518868,
+            "centroid_displacement_pixels": 6.391137238478621,
+            "precision": 0.9175616396914233,
+            "recall": 0.6161816242571995,
+            "source_foreground_pixels": 39378,
+            "rendered_foreground_pixels": 26444
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.5950590707161008,
+          "pooled_intersection_over_union": 0.5982610040467742,
+          "minimum_view_iou": 0.5838587034987247,
+          "mean_area_ratio": 0.8396968074390665,
+          "mean_absolute_area_ratio_error": 0.1681543217871797,
+          "mean_centroid_displacement_pixels": 14.58472700524115,
+          "mean_precision": 0.8347462787909167,
+          "mean_recall": 0.6870080244765885,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "no_real_quality_policy",
+        "threshold": null,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.3937405620665232,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.0078511292262462,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 22.77831677200368,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.4161412965012753,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.6715424856518868,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 6.391137238478621,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "scale_1p100",
+      "source_experiment_ids": [
+        "scale_1p100"
+      ],
+      "evaluation_target": "synthetic_geometry_difference",
+      "reference_kind": "synthetic_rendered_baseline",
+      "failure_status": "fail",
+      "status_meaning": "Development-only changed-geometry flag against the unmodified synthetic reference; pass means no flag under this rule, not proven geometric correctness.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 67542,
+            "union_pixels": 82602,
+            "silhouette_iou": 0.8176799593230188,
+            "area_ratio": 1.1293094890303916,
+            "centroid_displacement_pixels": 15.936796185027971,
+            "precision": 0.8481872637540656,
+            "recall": 0.9578659254321898,
+            "source_foreground_pixels": 70513,
+            "rendered_foreground_pixels": 79631
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 28087,
+            "union_pixels": 47363,
+            "silhouette_iou": 0.5930156451238309,
+            "area_ratio": 1.243132358187656,
+            "centroid_displacement_pixels": 12.225027168739338,
+            "precision": 0.6717128234562587,
+            "recall": 0.8350279462480675,
+            "source_foreground_pixels": 33636,
+            "rendered_foreground_pixels": 41814
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.7053478022234249,
+          "pooled_intersection_over_union": 0.7358057938675797,
+          "minimum_view_iou": 0.5930156451238309,
+          "mean_area_ratio": 1.186220923609024,
+          "mean_absolute_area_ratio_error": 0.18622092360902387,
+          "mean_centroid_displacement_pixels": 14.080911676883655,
+          "mean_precision": 0.7599500436051622,
+          "mean_recall": 0.8964469358401287,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "dev_mean_iou_lt_0p90",
+        "threshold": 0.9,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.18232004067698115,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.1293094890303916,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 15.936796185027971,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.40698435487616913,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 193,
+          "value": 1.243132358187656,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 12.225027168739338,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "scale_1p100",
+      "source_experiment_ids": [
+        "scale_1p100"
+      ],
+      "evaluation_target": "real_source_acceptability",
+      "reference_kind": "independent_manual_source",
+      "failure_status": "uncertain",
+      "status_meaning": "Acceptability is undetermined: independent quality labels and an explicit acceptance criterion are unavailable.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 58790,
+            "union_pixels": 80705,
+            "silhouette_iou": 0.7284554860293662,
+            "area_ratio": 1.3301984498195911,
+            "centroid_displacement_pixels": 27.561342047858236,
+            "precision": 0.7382803179666211,
+            "recall": 0.9820593344915141,
+            "source_foreground_pixels": 59864,
+            "rendered_foreground_pixels": 79631
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 29926,
+            "union_pixels": 51266,
+            "silhouette_iou": 0.5837397105293957,
+            "area_ratio": 1.061861953374981,
+            "centroid_displacement_pixels": 24.245646765313747,
+            "precision": 0.7156933084612809,
+            "recall": 0.7599674945400985,
+            "source_foreground_pixels": 39378,
+            "rendered_foreground_pixels": 41814
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.6560975982793809,
+          "pooled_intersection_over_union": 0.6722385978737753,
+          "minimum_view_iou": 0.5837397105293957,
+          "mean_area_ratio": 1.196030201597286,
+          "mean_absolute_area_ratio_error": 0.196030201597286,
+          "mean_centroid_displacement_pixels": 25.903494406585992,
+          "mean_precision": 0.726986813213951,
+          "mean_recall": 0.8710134145158063,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "no_real_quality_policy",
+        "threshold": null,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.27154451397063384,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.3301984498195911,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 27.561342047858236,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.41626028947060434,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 193,
+          "value": 1.061861953374981,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 24.245646765313747,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "scale_1p200",
+      "source_experiment_ids": [
+        "scale_1p200"
+      ],
+      "evaluation_target": "synthetic_geometry_difference",
+      "reference_kind": "synthetic_rendered_baseline",
+      "failure_status": "fail",
+      "status_meaning": "Development-only changed-geometry flag against the unmodified synthetic reference; pass means no flag under this rule, not proven geometric correctness.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 65301,
+            "union_pixels": 91120,
+            "silhouette_iou": 0.7166483757682177,
+            "area_ratio": 1.2183285351637287,
+            "centroid_displacement_pixels": 34.152621490820586,
+            "precision": 0.7601271127252409,
+            "recall": 0.9260845517847772,
+            "source_foreground_pixels": 70513,
+            "rendered_foreground_pixels": 85908
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 25274,
+            "union_pixels": 56765,
+            "silhouette_iou": 0.44523914383863294,
+            "area_ratio": 1.439023665120704,
+            "centroid_displacement_pixels": 22.282370830784913,
+            "precision": 0.5221577174968494,
+            "recall": 0.7513973124033774,
+            "source_foreground_pixels": 33636,
+            "rendered_foreground_pixels": 48403
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.5809437598034253,
+          "pooled_intersection_over_union": 0.6124691483247118,
+          "minimum_view_iou": 0.44523914383863294,
+          "mean_area_ratio": 1.3286761001422165,
+          "mean_absolute_area_ratio_error": 0.3286761001422164,
+          "mean_centroid_displacement_pixels": 28.21749616080275,
+          "mean_precision": 0.6411424151110452,
+          "mean_recall": 0.8387409320940773,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "dev_mean_iou_lt_0p90",
+        "threshold": 0.9,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.2833516242317823,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.2183285351637287,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 34.152621490820586,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.554760856161367,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 193,
+          "value": 1.439023665120704,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 22.282370830784913,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "scale_1p200",
+      "source_experiment_ids": [
+        "scale_1p200"
+      ],
+      "evaluation_target": "real_source_acceptability",
+      "reference_kind": "independent_manual_source",
+      "failure_status": "uncertain",
+      "status_meaning": "Acceptability is undetermined: independent quality labels and an explicit acceptance criterion are unavailable.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 58491,
+            "union_pixels": 87281,
+            "silhouette_iou": 0.6701458507578969,
+            "area_ratio": 1.4350527863156488,
+            "centroid_displacement_pixels": 43.728695424200055,
+            "precision": 0.6808562648414583,
+            "recall": 0.9770646799412,
+            "source_foreground_pixels": 59864,
+            "rendered_foreground_pixels": 85908
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 25378,
+            "union_pixels": 62403,
+            "silhouette_iou": 0.406679166065734,
+            "area_ratio": 1.2291888871958963,
+            "centroid_displacement_pixels": 34.4293925603779,
+            "precision": 0.524306344648059,
+            "recall": 0.6444715323276957,
+            "source_foreground_pixels": 39378,
+            "rendered_foreground_pixels": 48403
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.5384125084118154,
+          "pooled_intersection_over_union": 0.5603070468453543,
+          "minimum_view_iou": 0.406679166065734,
+          "mean_area_ratio": 1.3321208367557724,
+          "mean_absolute_area_ratio_error": 0.33212083675577253,
+          "mean_centroid_displacement_pixels": 39.07904399228897,
+          "mean_precision": 0.6025813047447587,
+          "mean_recall": 0.8107681061344478,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "no_real_quality_policy",
+        "threshold": null,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.3298541492421031,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.4350527863156488,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 43.728695424200055,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.5933208339342659,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 193,
+          "value": 1.2291888871958963,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 34.4293925603779,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "translation_x_m0p200",
+      "source_experiment_ids": [
+        "translation_x_m0p200"
+      ],
+      "evaluation_target": "synthetic_geometry_difference",
+      "reference_kind": "synthetic_rendered_baseline",
+      "failure_status": "fail",
+      "status_meaning": "Development-only changed-geometry flag against the unmodified synthetic reference; pass means no flag under this rule, not proven geometric correctness.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 62566,
+            "union_pixels": 72236,
+            "silhouette_iou": 0.8661332299684368,
+            "area_ratio": 0.911732588317048,
+            "centroid_displacement_pixels": 21.85076674561339,
+            "precision": 0.9731991475991227,
+            "recall": 0.8872973777884929,
+            "source_foreground_pixels": 70513,
+            "rendered_foreground_pixels": 64289
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 29970,
+            "union_pixels": 51100,
+            "silhouette_iou": 0.5864970645792563,
+            "area_ratio": 1.4102152455702224,
+            "centroid_displacement_pixels": 35.21239162671459,
+            "precision": 0.6318252730109204,
+            "recall": 0.891009632536568,
+            "source_foreground_pixels": 33636,
+            "rendered_foreground_pixels": 47434
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.7263151472738465,
+          "pooled_intersection_over_union": 0.7502756697152494,
+          "minimum_view_iou": 0.5864970645792563,
+          "mean_area_ratio": 1.160973916943635,
+          "mean_absolute_area_ratio_error": 0.2492413286265872,
+          "mean_centroid_displacement_pixels": 28.53157918616399,
+          "mean_precision": 0.8025122103050215,
+          "mean_recall": 0.8891535051625304,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "dev_mean_iou_lt_0p90",
+        "threshold": 0.9,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.13386677003156322,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 0,
+          "value": 0.911732588317048,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 21.85076674561339,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.4135029354207437,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 193,
+          "value": 1.4102152455702224,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 35.21239162671459,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "translation_x_m0p200",
+      "source_experiment_ids": [
+        "translation_x_m0p200"
+      ],
+      "evaluation_target": "real_source_acceptability",
+      "reference_kind": "independent_manual_source",
+      "failure_status": "uncertain",
+      "status_meaning": "Acceptability is undetermined: independent quality labels and an explicit acceptance criterion are unavailable.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 49920,
+            "union_pixels": 74233,
+            "silhouette_iou": 0.6724772001670416,
+            "area_ratio": 1.0739175464385942,
+            "centroid_displacement_pixels": 18.077139641212437,
+            "precision": 0.7764936458803217,
+            "recall": 0.8338901510089536,
+            "source_foreground_pixels": 59864,
+            "rendered_foreground_pixels": 64289
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 32268,
+            "union_pixels": 54544,
+            "silhouette_iou": 0.591595775887357,
+            "area_ratio": 1.204581238254863,
+            "centroid_displacement_pixels": 23.02817054930206,
+            "precision": 0.6802715351857318,
+            "recall": 0.8194423282035654,
+            "source_foreground_pixels": 39378,
+            "rendered_foreground_pixels": 47434
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.6320364880271994,
+          "pooled_intersection_over_union": 0.6382195578402976,
+          "minimum_view_iou": 0.591595775887357,
+          "mean_area_ratio": 1.1392493923467286,
+          "mean_absolute_area_ratio_error": 0.13924939234672862,
+          "mean_centroid_displacement_pixels": 20.55265509525725,
+          "mean_precision": 0.7283825905330268,
+          "mean_recall": 0.8266662396062595,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "no_real_quality_policy",
+        "threshold": null,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.3275227998329584,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.0739175464385942,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 18.077139641212437,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.408404224112643,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 193,
+          "value": 1.204581238254863,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 23.02817054930206,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "translation_x_m0p100",
+      "source_experiment_ids": [
+        "translation_x_m0p100"
+      ],
+      "evaluation_target": "synthetic_geometry_difference",
+      "reference_kind": "synthetic_rendered_baseline",
+      "failure_status": "fail",
+      "status_meaning": "Development-only changed-geometry flag against the unmodified synthetic reference; pass means no flag under this rule, not proven geometric correctness.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 66186,
+            "union_pixels": 72295,
+            "silhouette_iou": 0.9154989971643959,
+            "area_ratio": 0.9639073645994356,
+            "centroid_displacement_pixels": 11.59293355297539,
+            "precision": 0.973781779661017,
+            "recall": 0.9386354289279991,
+            "source_foreground_pixels": 70513,
+            "rendered_foreground_pixels": 67968
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 30896,
+            "union_pixels": 42739,
+            "silhouette_iou": 0.7228994595100494,
+            "area_ratio": 1.1891723153763825,
+            "centroid_displacement_pixels": 17.193199954483482,
+            "precision": 0.772419310482762,
+            "recall": 0.918539659888215,
+            "source_foreground_pixels": 33636,
+            "rendered_foreground_pixels": 39999
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.8191992283372227,
+          "pooled_intersection_over_union": 0.8439417911226246,
+          "minimum_view_iou": 0.7228994595100494,
+          "mean_area_ratio": 1.076539839987909,
+          "mean_absolute_area_ratio_error": 0.11263247538847343,
+          "mean_centroid_displacement_pixels": 14.393066753729435,
+          "mean_precision": 0.8731005450718895,
+          "mean_recall": 0.9285875444081071,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "dev_mean_iou_lt_0p90",
+        "threshold": 0.9,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.08450100283560413,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 0,
+          "value": 0.9639073645994356,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 11.59293355297539,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.2771005404899506,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 193,
+          "value": 1.1891723153763825,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 17.193199954483482,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "translation_x_m0p100",
+      "source_experiment_ids": [
+        "translation_x_m0p100"
+      ],
+      "evaluation_target": "real_source_acceptability",
+      "reference_kind": "independent_manual_source",
+      "failure_status": "uncertain",
+      "status_meaning": "Acceptability is undetermined: independent quality labels and an explicit acceptance criterion are unavailable.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 53334,
+            "union_pixels": 74498,
+            "silhouette_iou": 0.7159118365593707,
+            "area_ratio": 1.1353735132968061,
+            "centroid_displacement_pixels": 14.93409531784784,
+            "precision": 0.7846927966101694,
+            "recall": 0.8909194173459842,
+            "source_foreground_pixels": 59864,
+            "rendered_foreground_pixels": 67968
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 32680,
+            "union_pixels": 46697,
+            "silhouette_iou": 0.6998308242499518,
+            "area_ratio": 1.0157702270303215,
+            "centroid_displacement_pixels": 6.473849844475872,
+            "precision": 0.8170204255106378,
+            "recall": 0.8299050231093504,
+            "source_foreground_pixels": 39378,
+            "rendered_foreground_pixels": 39999
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.7078713304046613,
+          "pooled_intersection_over_union": 0.7097157473493131,
+          "minimum_view_iou": 0.6998308242499518,
+          "mean_area_ratio": 1.075571870163564,
+          "mean_absolute_area_ratio_error": 0.07557187016356381,
+          "mean_centroid_displacement_pixels": 10.703972581161857,
+          "mean_precision": 0.8008566110604036,
+          "mean_recall": 0.8604122202276674,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "no_real_quality_policy",
+        "threshold": null,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.28408816344062926,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.1353735132968061,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 14.93409531784784,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.3001691757500482,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 193,
+          "value": 1.0157702270303215,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 6.473849844475872,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "translation_x_0p100",
+      "source_experiment_ids": [
+        "translation_x_0p100"
+      ],
+      "evaluation_target": "synthetic_geometry_difference",
+      "reference_kind": "synthetic_rendered_baseline",
+      "failure_status": "fail",
+      "status_meaning": "Development-only changed-geometry flag against the unmodified synthetic reference; pass means no flag under this rule, not proven geometric correctness.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 62791,
+            "union_pixels": 73926,
+            "silhouette_iou": 0.8493764034304575,
+            "area_ratio": 0.9388907010054883,
+            "centroid_displacement_pixels": 20.484013365761296,
+            "precision": 0.948447223732705,
+            "recall": 0.8904882787571086,
+            "source_foreground_pixels": 70513,
+            "rendered_foreground_pixels": 66204
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 26078,
+            "union_pixels": 35826,
+            "silhouette_iou": 0.7279071065706471,
+            "area_ratio": 0.840409085503627,
+            "centroid_displacement_pixels": 14.426653281569635,
+            "precision": 0.922527239281166,
+            "recall": 0.7753002735164705,
+            "source_foreground_pixels": 33636,
+            "rendered_foreground_pixels": 28268
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.7886417550005522,
+          "pooled_intersection_over_union": 0.8097255630876886,
+          "minimum_view_iou": 0.7279071065706471,
+          "mean_area_ratio": 0.8896498932545577,
+          "mean_absolute_area_ratio_error": 0.11035010674544232,
+          "mean_centroid_displacement_pixels": 17.455333323665464,
+          "mean_precision": 0.9354872315069355,
+          "mean_recall": 0.8328942761367895,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "dev_mean_iou_lt_0p90",
+        "threshold": 0.9,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.1506235965695425,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 0,
+          "value": 0.9388907010054883,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 20.484013365761296,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.27209289342935294,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.840409085503627,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 14.426653281569635,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "translation_x_0p100",
+      "source_experiment_ids": [
+        "translation_x_0p100"
+      ],
+      "evaluation_target": "real_source_acceptability",
+      "reference_kind": "independent_manual_source",
+      "failure_status": "uncertain",
+      "status_meaning": "Acceptability is undetermined: independent quality labels and an explicit acceptance criterion are unavailable.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 49611,
+            "union_pixels": 76457,
+            "silhouette_iou": 0.6488745307820082,
+            "area_ratio": 1.1059067219029801,
+            "centroid_displacement_pixels": 34.09265277372873,
+            "precision": 0.7493655972448795,
+            "recall": 0.8287284511559535,
+            "source_foreground_pixels": 59864,
+            "rendered_foreground_pixels": 66204
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 24443,
+            "union_pixels": 43203,
+            "silhouette_iou": 0.5657708955396616,
+            "area_ratio": 0.7178627660114785,
+            "centroid_displacement_pixels": 27.287595586258572,
+            "precision": 0.8646879864157351,
+            "recall": 0.6207273096652953,
+            "source_foreground_pixels": 39378,
+            "rendered_foreground_pixels": 28268
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.607322713160835,
+          "pooled_intersection_over_union": 0.6188701320407822,
+          "minimum_view_iou": 0.5657708955396616,
+          "mean_area_ratio": 0.9118847439572293,
+          "mean_absolute_area_ratio_error": 0.19402197794575082,
+          "mean_centroid_displacement_pixels": 30.690124179993653,
+          "mean_precision": 0.8070267918303073,
+          "mean_recall": 0.7247278804106244,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "no_real_quality_policy",
+        "threshold": null,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.3511254692179918,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.1059067219029801,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 34.09265277372873,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.43422910446033836,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.7178627660114785,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 27.287595586258572,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "translation_x_0p200",
+      "source_experiment_ids": [
+        "translation_x_0p200"
+      ],
+      "evaluation_target": "synthetic_geometry_difference",
+      "reference_kind": "synthetic_rendered_baseline",
+      "failure_status": "fail",
+      "status_meaning": "Development-only changed-geometry flag against the unmodified synthetic reference; pass means no flag under this rule, not proven geometric correctness.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 54403,
+            "union_pixels": 76736,
+            "silhouette_iou": 0.708963198498749,
+            "area_ratio": 0.859784720547984,
+            "centroid_displacement_pixels": 47.16136411037034,
+            "precision": 0.8973542704450236,
+            "recall": 0.7715314906471147,
+            "source_foreground_pixels": 70513,
+            "rendered_foreground_pixels": 60626
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 21363,
+            "union_pixels": 36145,
+            "silhouette_iou": 0.5910361045787799,
+            "area_ratio": 0.7097157807111428,
+            "centroid_displacement_pixels": 27.433491436708625,
+            "precision": 0.8948977882037533,
+            "recall": 0.6351230824117018,
+            "source_foreground_pixels": 33636,
+            "rendered_foreground_pixels": 23872
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.6499996515387645,
+          "pooled_intersection_over_union": 0.6712024167043169,
+          "minimum_view_iou": 0.5910361045787799,
+          "mean_area_ratio": 0.7847502506295634,
+          "mean_absolute_area_ratio_error": 0.21524974937043656,
+          "mean_centroid_displacement_pixels": 37.29742777353948,
+          "mean_precision": 0.8961260293243885,
+          "mean_recall": 0.7033272865294082,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "dev_mean_iou_lt_0p90",
+        "threshold": 0.9,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.291036801501251,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 0,
+          "value": 0.859784720547984,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 47.16136411037034,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.40896389542122014,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.7097157807111428,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 27.433491436708625,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "translation_x_0p200",
+      "source_experiment_ids": [
+        "translation_x_0p200"
+      ],
+      "evaluation_target": "real_source_acceptability",
+      "reference_kind": "independent_manual_source",
+      "failure_status": "uncertain",
+      "status_meaning": "Acceptability is undetermined: independent quality labels and an explicit acceptance criterion are unavailable.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 42120,
+            "union_pixels": 78370,
+            "silhouette_iou": 0.5374505550593339,
+            "area_ratio": 1.01272885206468,
+            "centroid_displacement_pixels": 60.069023534576885,
+            "precision": 0.6947514267805892,
+            "recall": 0.7035948149138046,
+            "source_foreground_pixels": 59864,
+            "rendered_foreground_pixels": 60626
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 19906,
+            "union_pixels": 43344,
+            "silhouette_iou": 0.4592561830933924,
+            "area_ratio": 0.606226827162375,
+            "centroid_displacement_pixels": 40.19677947572538,
+            "precision": 0.8338639410187667,
+            "recall": 0.5055106912489207,
+            "source_foreground_pixels": 39378,
+            "rendered_foreground_pixels": 23872
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.4983533690763632,
+          "pooled_intersection_over_union": 0.5096044826396307,
+          "minimum_view_iou": 0.4592561830933924,
+          "mean_area_ratio": 0.8094778396135275,
+          "mean_absolute_area_ratio_error": 0.2032510124511525,
+          "mean_centroid_displacement_pixels": 50.13290150515113,
+          "mean_precision": 0.764307683899678,
+          "mean_recall": 0.6045527530813626,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "no_real_quality_policy",
+        "threshold": null,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.4625494449406661,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.01272885206468,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 60.069023534576885,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.5407438169066077,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.606226827162375,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 40.19677947572538,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "rotation_z_m20p000",
+      "source_experiment_ids": [
+        "rotation_z_m20p000"
+      ],
+      "evaluation_target": "synthetic_geometry_difference",
+      "reference_kind": "synthetic_rendered_baseline",
+      "failure_status": "fail",
+      "status_meaning": "Development-only changed-geometry flag against the unmodified synthetic reference; pass means no flag under this rule, not proven geometric correctness.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 57402,
+            "union_pixels": 76517,
+            "silhouette_iou": 0.7501862331246651,
+            "area_ratio": 0.8992100747379915,
+            "centroid_displacement_pixels": 29.124884325759893,
+            "precision": 0.9053086458694761,
+            "recall": 0.8140626551132415,
+            "source_foreground_pixels": 70513,
+            "rendered_foreground_pixels": 63406
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 25164,
+            "union_pixels": 38965,
+            "silhouette_iou": 0.6458103426151675,
+            "area_ratio": 0.9065584492805328,
+            "centroid_displacement_pixels": 8.050080896828014,
+            "precision": 0.8252385793460795,
+            "recall": 0.7481270067784517,
+            "source_foreground_pixels": 33636,
+            "rendered_foreground_pixels": 30493
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.6979982878699162,
+          "pooled_intersection_over_union": 0.7149685665298489,
+          "minimum_view_iou": 0.6458103426151675,
+          "mean_area_ratio": 0.9028842620092621,
+          "mean_absolute_area_ratio_error": 0.09711573799073786,
+          "mean_centroid_displacement_pixels": 18.587482611293954,
+          "mean_precision": 0.8652736126077778,
+          "mean_recall": 0.7810948309458465,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "dev_mean_iou_lt_0p90",
+        "threshold": 0.9,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.24981376687533485,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 0,
+          "value": 0.8992100747379915,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 29.124884325759893,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.35418965738483255,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.9065584492805328,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 8.050080896828014,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "rotation_z_m20p000",
+      "source_experiment_ids": [
+        "rotation_z_m20p000"
+      ],
+      "evaluation_target": "real_source_acceptability",
+      "reference_kind": "independent_manual_source",
+      "failure_status": "uncertain",
+      "status_meaning": "Acceptability is undetermined: independent quality labels and an explicit acceptance criterion are unavailable.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 47917,
+            "union_pixels": 75353,
+            "silhouette_iou": 0.6359003622947992,
+            "area_ratio": 1.0591674462114125,
+            "centroid_displacement_pixels": 43.31880283941863,
+            "precision": 0.7557171245623443,
+            "recall": 0.8004309768809301,
+            "source_foreground_pixels": 59864,
+            "rendered_foreground_pixels": 63406
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 25213,
+            "union_pixels": 44658,
+            "silhouette_iou": 0.5645796945676027,
+            "area_ratio": 0.7743663974808268,
+            "centroid_displacement_pixels": 17.589940566774214,
+            "precision": 0.8268455055258584,
+            "recall": 0.640281375387272,
+            "source_foreground_pixels": 39378,
+            "rendered_foreground_pixels": 30493
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.600240028431201,
+          "pooled_intersection_over_union": 0.6093608085925457,
+          "minimum_view_iou": 0.5645796945676027,
+          "mean_area_ratio": 0.9167669218461196,
+          "mean_absolute_area_ratio_error": 0.14240052436529282,
+          "mean_centroid_displacement_pixels": 30.45437170309642,
+          "mean_precision": 0.7912813150441014,
+          "mean_recall": 0.7203561761341011,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "no_real_quality_policy",
+        "threshold": null,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.3640996377052008,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.0591674462114125,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 43.31880283941863,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.4354203054323973,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.7743663974808268,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 17.589940566774214,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "rotation_z_m10p000",
+      "source_experiment_ids": [
+        "rotation_z_m10p000"
+      ],
+      "evaluation_target": "synthetic_geometry_difference",
+      "reference_kind": "synthetic_rendered_baseline",
+      "failure_status": "fail",
+      "status_meaning": "Development-only changed-geometry flag against the unmodified synthetic reference; pass means no flag under this rule, not proven geometric correctness.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 62642,
+            "union_pixels": 74794,
+            "silhouette_iou": 0.8375270743642538,
+            "area_ratio": 0.949087402322976,
+            "centroid_displacement_pixels": 12.753543132263905,
+            "precision": 0.9360309609551275,
+            "recall": 0.8883751932267808,
+            "source_foreground_pixels": 70513,
+            "rendered_foreground_pixels": 66923
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 27378,
+            "union_pixels": 37137,
+            "silhouette_iou": 0.7372162533322563,
+            "area_ratio": 0.9180342490189083,
+            "centroid_displacement_pixels": 5.623733622244549,
+            "precision": 0.8866219761002623,
+            "recall": 0.8139493399928648,
+            "source_foreground_pixels": 33636,
+            "rendered_foreground_pixels": 30879
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.7873716638482551,
+          "pooled_intersection_over_union": 0.8042454726572621,
+          "minimum_view_iou": 0.7372162533322563,
+          "mean_area_ratio": 0.9335608256709421,
+          "mean_absolute_area_ratio_error": 0.06643917432905788,
+          "mean_centroid_displacement_pixels": 9.188638377254227,
+          "mean_precision": 0.9113264685276949,
+          "mean_recall": 0.8511622666098229,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "dev_mean_iou_lt_0p90",
+        "threshold": 0.9,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.16247292563574622,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 0,
+          "value": 0.949087402322976,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 12.753543132263905,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.26278374666774373,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.9180342490189083,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 5.623733622244549,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "rotation_z_m10p000",
+      "source_experiment_ids": [
+        "rotation_z_m10p000"
+      ],
+      "evaluation_target": "real_source_acceptability",
+      "reference_kind": "independent_manual_source",
+      "failure_status": "uncertain",
+      "status_meaning": "Acceptability is undetermined: independent quality labels and an explicit acceptance criterion are unavailable.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 53398,
+            "union_pixels": 73389,
+            "silhouette_iou": 0.7276022292169126,
+            "area_ratio": 1.1179172791661098,
+            "centroid_displacement_pixels": 27.541036818903223,
+            "precision": 0.7979020665540995,
+            "recall": 0.8919885072831752,
+            "source_foreground_pixels": 59864,
+            "rendered_foreground_pixels": 66923
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 27264,
+            "union_pixels": 42993,
+            "silhouette_iou": 0.6341497453073757,
+            "area_ratio": 0.7841688252323632,
+            "centroid_displacement_pixels": 18.67817780972751,
+            "precision": 0.8829301467016419,
+            "recall": 0.6923662959012646,
+            "source_foreground_pixels": 39378,
+            "rendered_foreground_pixels": 30879
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.6808759872621442,
+          "pooled_intersection_over_union": 0.6930796858620749,
+          "minimum_view_iou": 0.6341497453073757,
+          "mean_area_ratio": 0.9510430521992366,
+          "mean_absolute_area_ratio_error": 0.16687422696687332,
+          "mean_centroid_displacement_pixels": 23.10960731431537,
+          "mean_precision": 0.8404161066278707,
+          "mean_recall": 0.7921774015922199,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "no_real_quality_policy",
+        "threshold": null,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.27239777078308736,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.1179172791661098,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 27.541036818903223,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.36585025469262433,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.7841688252323632,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 18.67817780972751,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "rotation_z_10p000",
+      "source_experiment_ids": [
+        "rotation_z_10p000"
+      ],
+      "evaluation_target": "synthetic_geometry_difference",
+      "reference_kind": "synthetic_rendered_baseline",
+      "failure_status": "fail",
+      "status_meaning": "Development-only changed-geometry flag against the unmodified synthetic reference; pass means no flag under this rule, not proven geometric correctness.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 64327,
+            "union_pixels": 77274,
+            "silhouette_iou": 0.8324533478272123,
+            "area_ratio": 1.0081545246975736,
+            "centroid_displacement_pixels": 5.756960512677611,
+            "precision": 0.9048925275714608,
+            "recall": 0.912271496036192,
+            "source_foreground_pixels": 70513,
+            "rendered_foreground_pixels": 71088
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 27665,
+            "union_pixels": 39312,
+            "silhouette_iou": 0.7037291412291412,
+            "area_ratio": 0.9912296349149721,
+            "centroid_displacement_pixels": 8.330408704011859,
+            "precision": 0.8297591553942594,
+            "recall": 0.8224818646688072,
+            "source_foreground_pixels": 33636,
+            "rendered_foreground_pixels": 33341
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.7680912445281767,
+          "pooled_intersection_over_union": 0.7890484277700581,
+          "minimum_view_iou": 0.7037291412291412,
+          "mean_area_ratio": 0.9996920798062728,
+          "mean_absolute_area_ratio_error": 0.008462444891300769,
+          "mean_centroid_displacement_pixels": 7.043684608344735,
+          "mean_precision": 0.8673258414828601,
+          "mean_recall": 0.8673766803524996,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "dev_mean_iou_lt_0p90",
+        "threshold": 0.9,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.16754665217278775,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.0081545246975736,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 5.756960512677611,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.2962708587708588,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.9912296349149721,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 8.330408704011859,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "rotation_z_10p000",
+      "source_experiment_ids": [
+        "rotation_z_10p000"
+      ],
+      "evaluation_target": "real_source_acceptability",
+      "reference_kind": "independent_manual_source",
+      "failure_status": "uncertain",
+      "status_meaning": "Acceptability is undetermined: independent quality labels and an explicit acceptance criterion are unavailable.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 51714,
+            "union_pixels": 79238,
+            "silhouette_iou": 0.6526414094247709,
+            "area_ratio": 1.1874916477348656,
+            "centroid_displacement_pixels": 20.7735749865876,
+            "precision": 0.7274645509790681,
+            "recall": 0.8638580783108379,
+            "source_foreground_pixels": 59864,
+            "rendered_foreground_pixels": 71088
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 28665,
+            "union_pixels": 44054,
+            "silhouette_iou": 0.6506787124892178,
+            "area_ratio": 0.8466910457615928,
+            "centroid_displacement_pixels": 15.532056066095203,
+            "precision": 0.8597522569808944,
+            "recall": 0.7279445375590431,
+            "source_foreground_pixels": 39378,
+            "rendered_foreground_pixels": 33341
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.6516600609569944,
+          "pooled_intersection_over_union": 0.651940109658372,
+          "minimum_view_iou": 0.6506787124892178,
+          "mean_area_ratio": 1.0170913467482292,
+          "mean_absolute_area_ratio_error": 0.1704003009866364,
+          "mean_centroid_displacement_pixels": 18.152815526341403,
+          "mean_precision": 0.7936084039799813,
+          "mean_recall": 0.7959013079349405,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "no_real_quality_policy",
+        "threshold": null,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.3473585905752291,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.1874916477348656,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 20.7735749865876,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.3493212875107822,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.8466910457615928,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 15.532056066095203,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "rotation_z_20p000",
+      "source_experiment_ids": [
+        "rotation_z_20p000"
+      ],
+      "evaluation_target": "synthetic_geometry_difference",
+      "reference_kind": "synthetic_rendered_baseline",
+      "failure_status": "fail",
+      "status_meaning": "Development-only changed-geometry flag against the unmodified synthetic reference; pass means no flag under this rule, not proven geometric correctness.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 60910,
+            "union_pixels": 80292,
+            "silhouette_iou": 0.7586060877796045,
+            "area_ratio": 1.0024959936465616,
+            "centroid_displacement_pixels": 8.569727895736253,
+            "precision": 0.8616616446689018,
+            "recall": 0.8638123466594813,
+            "source_foreground_pixels": 70513,
+            "rendered_foreground_pixels": 70689
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 25482,
+            "union_pixels": 40901,
+            "silhouette_iou": 0.6230165521625388,
+            "area_ratio": 0.9735699845403734,
+            "centroid_displacement_pixels": 15.581226656149964,
+            "precision": 0.7781476165755642,
+            "recall": 0.7575811630396004,
+            "source_foreground_pixels": 33636,
+            "rendered_foreground_pixels": 32747
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.6908113199710717,
+          "pooled_intersection_over_union": 0.7128464515277285,
+          "minimum_view_iou": 0.6230165521625388,
+          "mean_area_ratio": 0.9880329890934675,
+          "mean_absolute_area_ratio_error": 0.014463004553094128,
+          "mean_centroid_displacement_pixels": 12.075477275943108,
+          "mean_precision": 0.8199046306222331,
+          "mean_recall": 0.8106967548495408,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "dev_mean_iou_lt_0p90",
+        "threshold": 0.9,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.24139391222039552,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.0024959936465616,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 8.569727895736253,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.3769834478374612,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.9735699845403734,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 15.581226656149964,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    },
+    {
+      "case_id": "rotation_z_20p000",
+      "source_experiment_ids": [
+        "rotation_z_20p000"
+      ],
+      "evaluation_target": "real_source_acceptability",
+      "reference_kind": "independent_manual_source",
+      "failure_status": "uncertain",
+      "status_meaning": "Acceptability is undetermined: independent quality labels and an explicit acceptance criterion are unavailable.",
+      "input_validity": {
+        "status": "valid",
+        "provenance_verified": true,
+        "dimensions_and_binary_values_verified": true,
+        "errors": []
+      },
+      "metrics": {
+        "per_view": [
+          {
+            "frame_id": 0,
+            "valid": true,
+            "intersection_pixels": 49104,
+            "union_pixels": 81449,
+            "silhouette_iou": 0.6028803300224681,
+            "area_ratio": 1.1808265401576907,
+            "centroid_displacement_pixels": 24.715281147486383,
+            "precision": 0.6946483894240971,
+            "recall": 0.8202592543097688,
+            "source_foreground_pixels": 59864,
+            "rendered_foreground_pixels": 70689
+          },
+          {
+            "frame_id": 193,
+            "valid": true,
+            "intersection_pixels": 25801,
+            "union_pixels": 46324,
+            "silhouette_iou": 0.5569683101631984,
+            "area_ratio": 0.8316064807760678,
+            "centroid_displacement_pixels": 20.494380449182387,
+            "precision": 0.7878889669282683,
+            "recall": 0.6552135710295088,
+            "source_foreground_pixels": 39378,
+            "rendered_foreground_pixels": 32747
+          }
+        ],
+        "aggregate": {
+          "equal_view_mean_iou": 0.5799243200928332,
+          "pooled_intersection_over_union": 0.586234963568203,
+          "minimum_view_iou": 0.5569683101631984,
+          "mean_area_ratio": 1.0062165104668792,
+          "mean_absolute_area_ratio_error": 0.17461002969081146,
+          "mean_centroid_displacement_pixels": 22.604830798334383,
+          "mean_precision": 0.7412686781761827,
+          "mean_recall": 0.7377364126696389,
+          "valid_view_count": 2,
+          "invalid_view_count": 0
+        }
+      },
+      "decision_policy": {
+        "rule_id": "no_real_quality_policy",
+        "threshold": null,
+        "deployable": false,
+        "quality_criteria_defined": false,
+        "quality_ground_truth_available": false
+      },
+      "mismatch_evidence": [
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 0,
+          "value": 0.3971196699775319,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_excess",
+          "frame_id": 0,
+          "value": 1.1808265401576907,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 0,
+          "value": 24.715281147486383,
+          "unit": "pixels"
+        },
+        {
+          "code": "silhouette_disagreement",
+          "frame_id": 193,
+          "value": 0.44303168983680163,
+          "unit": "IoU_loss"
+        },
+        {
+          "code": "projected_area_deficit",
+          "frame_id": 193,
+          "value": 0.8316064807760678,
+          "unit": "rendered_over_reference_area"
+        },
+        {
+          "code": "centroid_separation",
+          "frame_id": 193,
+          "value": 20.494380449182387,
+          "unit": "pixels"
+        }
+      ],
+      "causal_attribution": {
+        "status": "not_inferred",
+        "error_type": null,
+        "reason": "Low IoU, area changes and centroid separation are not uniquely attributable to scale, position or rotation errors."
+      },
+      "reliability": {
+        "calibration_status": "not_calibrated",
+        "confidence_probability": null,
+        "deterministic_repeat_verified": true,
+        "view_count": 2,
+        "independent_scene_object_pairs": 1,
+        "held_out_evaluated": false,
+        "annotation_reliability": "not_quantified",
+        "limitations": [
+          "One unique unchanged control; 12 related injected geometries",
+          "Two development views; repeat renders are not independent samples",
+          "The unmodeled teddy bear occludes the real desk in frame 0; the render cannot reproduce this source occlusion.",
+          "Manual source labels include some tabletop clutter; source foreground is not a perfectly isolated visible furniture silhouette.",
+          "Original desk boundaries, legs and apron differ between reconstruction and source observations.",
+          "Scores combine geometry, estimated camera, modeled/unmodeled occlusion and annotation effects; they do not isolate geometry error.",
+          "Two views of one desk establish only this baseline's 2D projected agreement, not 3D accuracy, metric scale, hidden geometry, other objects, or generalization."
+        ]
+      }
+    }
+  ]
+}

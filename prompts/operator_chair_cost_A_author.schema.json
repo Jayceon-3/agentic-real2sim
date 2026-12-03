@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {"type": "string", "enum": ["completed", "failed"]},
+    "selected_attempt": {"type": "string"},
+    "native_front": {"type": "string"},
+    "observations": {"type": "array", "items": {"type": "string"}},
+    "inferred_geometry": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["status", "selected_attempt", "native_front", "observations", "inferred_geometry", "limitations"],
+  "additionalProperties": false
+}

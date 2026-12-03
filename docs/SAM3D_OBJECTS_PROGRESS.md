@@ -1,9 +1,33 @@
 # SAM 3D Objects: Integration Progress and Performance Evaluation
 
-Updated: November 22, 2026. Dates in the narrative use America/New_York;
+Updated: December 2, 2026. Dates in the narrative use America/New_York;
 raw reports retain their original timestamps. This is a report and presentation
 source document, based on repository code, commit history, local artifacts and
 the supplied Great Lakes failure logs. It is not a claim of final scene acceptance.
+
+Compact Git-reporting archives are available for the
+[original fixed-A comparison](../experiments/office48-sam3d-ab/results/a-run-001/README.md)
+and [new three-object evaluation](../experiments/sam3d-structure-complexity/results/evaluation-001/README.md).
+Full `outputs/` artifact links below require separately transferred local data.
+
+The dedicated [Direction 1 results document](DIRECTION1_SAM3D_INTEGRATION_RESULTS.md)
+consolidates all five Office48 targets as main integration/effectiveness cases,
+using seed 42 and explicit A provenance. It separates SAM runtime/reuse evidence
+from the subsequent known-chair supplement's recorded asset-phase cost comparison.
+That supplement shows fewer measured task tokens with slower cold production;
+complete workflow savings remain unmeasured. This is the current reporting
+deliverable; additional cohorts are optional future studies.
+
+December 1 protocol clarification: the +0.181362 guest-chair gain uses historical
+A and a three-seed B mean; +0.056229 for the operator chair uses fresh unblinded
+A and one B seed. These are two local observations, not identical baseline trials.
+The [protocol audit](STATIC_AB_PROTOCOL_AUDIT.md) distinguishes common pipeline
+stages from baseline identity and reports a seed-42 cross-check (+0.192804 for
+the historical guest chair). No frozen result was changed. The user selected fresh
+procedural A for future primary cohorts on December 1; the
+[adopted main protocol](STATIC_AB_MAIN_PROTOCOL.md) and
+[quality/cost plan](SAM3D_QUALITY_COST_PLAN.md) govern new work. Existing rows retain
+their historical/unblinded status and incomplete cost coverage.
 
 ## 1. Executive summary
 
@@ -21,7 +45,7 @@ that runtime import and model initialization dominated, accounting for roughly
 three independent processes with one process retaining its model for three
 serial requests.
 
-The latest AB and BA experiments measured **2.58x and 2.60x speedups**, respectively,
+The latest performance AB and BA experiments measured **2.58x and 2.60x speedups**, respectively,
 for completing the same three cabinet requests. Total process time decreased by
 approximately **61%**. Later requests in the resident process spent approximately
 **12.5 seconds in inference**. Post-cleanup PyTorch allocated memory remained
@@ -32,11 +56,360 @@ universal speedup across objects and machines.
 | Question | Current answer | Evidence boundary |
 | --- | --- | --- |
 | Can SAM 3D Objects run in the project environment? | Yes, official-input and cabinet outputs were generated on A40 | Specific recorded environment and upstream revision |
-| Can its GLB enter an AHa-3D-compatible Blender scene? | Yes, imports, semantics and reopen checks completed | Supplied placement; no automatic alignment or visual acceptance |
+| Can its GLB enter an AHa-3D-compatible Blender scene? | Yes; six Office48 B replacements were subsequently aligned, inspected and scored | Fixed room, reviewed masks and bounded post-asset search; no full-room acceptance |
 | Is fresh-process startup significant? | Yes, startup dominated repeated cabinet runs | Fresh process is not a cold filesystem/cache |
 | Does model reuse help? | Yes, approximately 2.6x in the latest three-request AB/BA comparisons | Fixed cabinet, seed 42, serial execution, two allocations |
-| Does retained memory grow after every request? | No growth in allocated memory was observed over these three-request runs | Longer and mixed-input sequences remain untested |
-| Are outputs identical? | Pose files match; GLB and splat bytes differ | Geometric and visual equivalence remain unmeasured |
+| Does retained memory grow after every request? | No allocated-memory growth in the three-request pilots or the later six-request chair/cabinet batch | Longer sequences and controlled mixed-input state-equivalence tests remain open |
+| Are fresh/reused outputs identical? | Pose files match in the repeated-input reuse pilots; GLB and splat bytes differ | Geometric and visual fresh/reused equivalence remain unmeasured |
+| Does SAM improve object quality? | Fixed Office48 chair mean IoU improves by 0.1814; cabinet changes by only 0.0014 | One physical target per category; fixed views, not an independent agent benchmark |
+
+### 1.1 November 26–29 update: matched Office48 object evaluation
+
+The project now has a staged quality comparison in addition to the earlier
+startup/reuse measurements. These are different experiments: in Section 7,
+performance A/B means **fresh process versus resident process**; below, quality
+A/B means **original procedural geometry versus SAM-generated geometry**.
+Do not combine their denominators, timing scopes or claims.
+
+The fixed original A cabinet and guest chair were authored by the earlier agent
+with Blender Python/RoomKit geometry, not SAM 3D and not a newly rerun baseline
+agent. The historical agent searched the asset index and authored source-shaped
+parts when inspected candidates did not match. B uses one reviewed RGB/mask
+input per target and SAM seeds 42/43/44. One A asset per object is compared with
+three B assets per object; repeating A renders would not create independent runs.
+
+| Object | Original A mean IoU | SAM B mean IoU +/- sample SD | B minus A |
+| --- | ---: | ---: | ---: |
+| Floor cabinet | 0.257198 | 0.258628 +/- 0.004557 | +0.001431 |
+| Entrance-side guest chair | 0.685508 | 0.866870 +/- 0.010135 | +0.181362 |
+
+Each asset's score is the equal-weight mean over its three fixed evaluation
+views. B mean/std summarize the three per-seed means; A has no estimated sample
+SD. All nine chair seed/view comparisons exceed A. The chair improvement is
+18.14 percentage points of IoU. The cabinet's small mean difference is below B's
+seed SD; it is descriptive evidence of no clear improvement, not a significance
+test. Do not pool these two categories to conceal the cabinet result.
+
+**What was controlled.** Both conditions use the same locked room, source cameras,
+reviewed visible masks, target IDs, development views, non-target occluders,
+numeric transform/loss/search calls and final renderer. Assets receive positive
+uniform scale, upright yaw, whole-object translation and original support-height
+constraints. A original-world triangles are normalized to the B native-front
+convention; original mesh data is preserved. The A loss/transform, differential
+evolution/Powell calls and renderer ASTs match the selected B snapshots. This
+is post-asset alignment fairness; original A authoring and B single-image
+conditioning did not have identical generation evidence or authoring histories.
+
+| Target | Generation frame for B | Development frames | Evaluation frames |
+| --- | ---: | --- | --- |
+| `furniture/cabinet` | 302 | 240, 270 | 210, 255, 285 |
+| `furniture/chair-guest-1` | 225 | 0, 270 | 30, 195, 240 |
+
+B placements/scenes were frozen on November 26 and A on November 29, each before
+its own evaluation renders. No subsequent evaluation-based placement changes
+were made. Actual source-aligned and isolated plan/front/side views were inspected.
+Production rendering used Blender 5.2.1 LTS, NVIDIA T550 Laptop GPU CUDA, Cycles,
+1280 x 720, 32 samples and render seed 0. Source frame n maps to Blender n+1;
+all 303 source-camera poses were checked by the shared renderer.
+
+**What the metric measures.** The primary metric is visible Mask IoU:
+`|rendered_mask intersect reviewed_source_mask| / |rendered_mask union reviewed_source_mask|`.
+It measures 2D projected visible-region agreement under the fixed camera and
+occlusion, including shape and placement effects. It does not measure hidden
+surface correctness, texture fidelity, calibrated 3D dimensions or full-room
+accuracy. Cabinet source 210 has little visible target area; common-room
+occluder mismatch and mask uncertainty matter. Boundary IoU and precision/recall
+are post-hoc secondary analyses, not already computed results. The standalone
+[secondary scorer](../experiments/office48-sam3d-ab/SECONDARY_METRICS.md) is now
+implemented with a fixed seven-pixel boundary band, empty/ignore handling,
+primary-score consistency checks and cabinet visibility/error diagnostics.
+Synthetic tests and real 8-candidate/24-view identity preflight pass; this code
+validation does not constitute measured real secondary scores.
+
+**Validity and limitations.** Both A scenes and five B scenes have no reported
+static placement issues. B chair seed 44 contains open components, so volume
+inside/outside checks are incomplete; it remains in the score set. Static checks
+are not dynamics certification. Original target bounds are shared layout priors,
+not geometric ground truth. Fixed evaluation views were visible during earlier
+annotation, and the ongoing agent session was not blinded. Seeds/views are not
+independent rooms or independent AHa-3D agent sessions. These results support a
+local chair silhouette improvement, not universal SAM quality gains or agent
+success-rate/cost claims. Historical A authoring costs are not available and
+must not be treated as zero.
+
+**Operational evidence.** The mixed-object B generation batch completed all six
+requests in one resident session in 423.34 s, including first model initialization
+and request cleanup but excluding queue/process startup. Only the first request
+reports `reused=false`; the remaining five report true. Allocated cleanup memory
+is constant across these six requests, while reserved memory increases once and
+then plateaus. There is no matched fresh-process mixed-input control, long-run
+leak estimate or demonstrated absence of state contamination. The batch's
+historical `quality_acceptance: not_assessed` is an inference-stage record;
+subsequent scene evaluation is recorded separately and does not rewrite it.
+
+A freeze initially failed on Windows-style inspection paths under Linux. Original
+receipts were retained and only path separators normalized. An initial evaluation
+invocation stopped before rendering because the freeze did not yet exist. The
+successful freeze predates all scored renders; no geometric retry followed.
+B also retains development/debug attempts in its operation journal.
+
+Evidence: [A/B report](../outputs/office48-sam3d-ab/a-run-001/README.md),
+[summary CSV](../outputs/office48-sam3d-ab/a-run-001/summary/summary.csv),
+[paired-view CSV](../outputs/office48-sam3d-ab/a-run-001/summary/paired-views.csv),
+[A operation log](../outputs/office48-sam3d-ab/a-run-001/OPERATION_LOG.md),
+[B report/log entry](../outputs/office48-sam3d-ab/agent-run-001/README.md),
+[policy equivalence audit](../outputs/office48-sam3d-ab/a-run-001/policy-equivalence-audit.json).
+Compact B records and historical scripts are archived under
+[results](../experiments/office48-sam3d-ab/results/agent-run-001/README.md) and
+[reproduction](../experiments/office48-sam3d-ab/reproduction/agent-run-001/README.md).
+The latest A evidence is currently in ignored local outputs; an ordinary Git
+clone does not include it. Preserve/distribute that evidence separately.
+
+### 1.2 November 29: three new B assets imported and aligned
+
+The user deferred the TUM monitor and completed three seed-42 SAM requests for
+Office48 desk, operator chair and chandelier. Downloaded batch 66998716 retains
+one process/session/model, reuse false/true/true, and total batch wall time
+476.247 s including first runtime/model startup and cleanup. Raw generation
+records and native assets are preserved. A new post-asset entry point inspects
+native geometry, fits whole-object transforms using only the two frozen
+alignment views, imports each asset into a separate target-removed common room,
+and renders/checks those development views.
+
+| Object | Mean alignment Mask IoU | Mean alignment Boundary IoU | Current limitation |
+| --- | ---: | ---: | --- |
+| Desk | 0.657328 | 0.291165 | Approximately 11.9 mm sampled penetration into each of two fixed folios |
+| Operator chair | 0.706140 | 0.321088 | No collision error; stock checker lacks a saved orientation tag despite external native-view review |
+| Chandelier | 0.218472 | 0.218093 | Native chain gap/open geometry and approximately 51.3 mm sampled ridge-beam penetration |
+
+These means describe two optimized **alignment** views, not final evaluation
+or an A/B quality gain. Native masks are 1280 x 720; Boundary IoU uses the same
+seven-pixel band. Original non-target objects, all 303 camera poses and imported
+native vertex/topology binding pass their checks. Native materials are retained;
+no mesh repair, quality-driven regeneration, prop movement or bound expansion
+followed inspection. Static diagnostics do not grant room acceptance. Scene and
+placement hashes were frozen after review and before any final evaluation.
+
+The desk remains borderline/middle complexity rather than an enrolled low-group
+H1 object. This three-object B subset does not complete the 3+3 binary pilot.
+Matched fresh A authoring/cost and final evaluation remain pending, so H3
+quality-qualified efficiency is not yet measured. Hash verification reads frozen
+files as bytes; no evaluation image/mask was decoded or visually inspected in
+this stage. Two report-only scorer-adapter errors were corrected and retained
+in the journal without changing any scene or rerendering.
+
+Evidence: [B alignment report](../outputs/sam3d-structure-complexity/B-alignment-001/README.md),
+[operation log](../outputs/sam3d-structure-complexity/B-alignment-001/OPERATION_LOG.md),
+[alignment CSV](../outputs/sam3d-structure-complexity/B-alignment-001/alignment-metrics.csv),
+[candidate freeze](../outputs/sam3d-structure-complexity/B-alignment-001/frozen-candidates.json),
+and [post-asset code/procedure](../experiments/sam3d-structure-complexity/POST_ASSET.md).
+Large artifacts remain local ignored outputs and require separate distribution.
+
+### 1.3 November 29: fresh standalone A assets, before room import
+
+Three fresh procedural A assets are saved and native-frozen in
+`outputs/sam3d-structure-complexity/A-assets-001/`: desk, operator chair and
+chandelier. New Blender/RoomKit code uses generation-frame RGB/masks and shared
+numeric priors; no B mesh/placement, historical target builder/mesh, catalog
+target or image-to-3D route is used for current construction. Each target is
+built in a separate empty Blender process and saved as editable `asset.blend`
+and static `object.glb`. No common room, A placement or final evaluation is part
+of this stage. Hidden chair parts and uncertain candle count are explicitly
+inferred completions rather than recovered geometry.
+
+Actual save/reopen, semantic-scope and GLB round-trip checks pass for all three.
+Two-way nearest-vertex export errors are at most 1.20e-7 m. Six native views and
+source/native contact sheets per object were inspected. The first desk geometry
+validator was sensitive to object enumeration order; its failure/log was kept,
+the check was corrected, and export resumed from the unchanged saved asset.
+No quality-based geometry regeneration occurred. Native hashes were frozen
+before room import; the prior B scenes/freeze remain unchanged.
+
+**Methodological limit:** the same parent conversation had already seen B and
+alignment views. Fresh Blender processes/builders do not constitute isolated
+blind authoring-agent sessions. Treat this as an unblinded exploratory procedural
+A realization, not the preregistered ideal independent-agent benchmark. Exact
+model deployment/reasoning configuration, API latency and tokens are unavailable.
+Measured dispatch-to-first-review intervals are 162.16/90.86/123.28 s respectively,
+including the desk technical failure; shared scaffolding is separately recorded
+as 97.27 s. Initial instruction reading and later shared validation/freeze are
+outside those per-target intervals. These are incomplete workflow costs, not
+complete H3 latency or evidence of an efficiency gain. All first reviews meet
+the declared 20-minute cap. Matched A room import/alignment and final evaluation
+remain pending; desk remains borderline and monitor deferred.
+
+Evidence: [A asset report](../outputs/sam3d-structure-complexity/A-assets-001/README.md),
+[operation log](../outputs/sam3d-structure-complexity/A-assets-001/OPERATION_LOG.md),
+[native freeze](../outputs/sam3d-structure-complexity/A-assets-001/native-assets-freeze.json),
+and [authoring code/procedure](../experiments/sam3d-structure-complexity/A_ASSETS.md).
+
+### 1.4 November 29: A reaches the same frozen alignment stage as B
+
+The three fresh A assets are now imported into separate target-removed common
+rooms and aligned using the same two development views, constraints, objective,
+optimizer budgets and renderer as B. A's native editable geometry/modifiers and
+materials are retained. The 23-check parity audit verifies objective/transform/
+raster/optimizer AST equality against the actual B snapshot, equal policies/yaw
+bounds, exact camera/occluder arrays and unchanged final renderer identity.
+Native asset and prior B freezes remain unchanged.
+
+| Object | A mean alignment Mask IoU | A mean alignment Boundary IoU |
+| --- | ---: | ---: |
+| Desk | 0.655974 | 0.274267 |
+| Operator chair | 0.709510 | 0.333802 |
+| Chandelier | 0.254742 | 0.255010 |
+
+These are means over two optimized alignment views, not final evaluation scores
+or evidence for a quality/efficiency conclusion. Six native-resolution RGB/Object
+Index mask pairs were rendered with the same Blender 5.2.1/Cycles CUDA/32-sample
+pipeline as B. Every source/render/overlay sheet was visually inspected. Native
+vertex/topology binding, 360/359/350 non-target object fingerprints and all 303
+camera poses pass; thirteen CPU tests also pass.
+
+Static diagnostics retain approximately 11.97 mm desk/folio penetrations,
+44.55 mm chandelier/ridge-beam penetration, chair open/nonmanifold uncertainty
+and missing explicit scene-facing intent records. No geometry repair, prop
+movement, bounds expansion or quality-driven rerun followed review. Scene and
+placement hashes were frozen before any evaluation. This completes the matched
+alignment stage without granting full physical room acceptance.
+
+The same-parent unblinded authoring limitation, incomplete H3 cost coverage,
+borderline desk enrollment and deferred monitor remain. Next is verification
+of both candidate freezes and exactly the preregistered three evaluation views
+per target. No evaluation image/mask was decoded or rendered in this stage.
+
+Evidence: [A alignment report](../outputs/sam3d-structure-complexity/A-alignment-001/README.md),
+[operation log](../outputs/sam3d-structure-complexity/A-alignment-001/OPERATION_LOG.md),
+[policy audit](../outputs/sam3d-structure-complexity/A-alignment-001/policy-equivalence-audit.json),
+[candidate freeze](../outputs/sam3d-structure-complexity/A-alignment-001/frozen-candidates.json),
+and [shared stage procedure](../experiments/sam3d-structure-complexity/A_ALIGNMENT.md).
+
+### 1.5 November 29: three-object frozen A/B evaluation completed
+
+All eighteen preregistered evaluation RGB/mask pairs are rendered and scored,
+with no post-freeze geometry, placement, source-mask or bounds changes. Each
+entry is the equal-weight mean of three fixed views; B uses one asset, seed 42.
+A is the fresh unblinded procedural realization, not the historical room geometry.
+Do not pool its protocol with Section 1.1.
+
+| Object | A Mask IoU | B Mask IoU | B-A | A Boundary IoU | B Boundary IoU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Desk, score 3 (borderline) | 0.497606 | 0.506274 | +0.008669 | 0.177321 | 0.151139 |
+| Operator chair, score 4 (high) | 0.590724 | 0.646953 | +0.056229 | 0.215155 | 0.249086 |
+| Chandelier, score 5 (high) | 0.251397 | 0.206036 | -0.045360 | 0.251397 | 0.205086 |
+
+Operator-chair Mask IoU improves in all three paired views; recall rises from
+0.671482 to 0.760105, with precision falling from 0.811346 to 0.792608. Boundary
+IoU also improves. This supports a local chair projection improvement (+5.62 IoU
+points), without proving unseen geometry or independent-agent superiority.
+Desk improves in only one view and loses Boundary IoU. Chandelier A exceeds B
+in all three views: B's larger/thicker projected foreground regions reduce
+precision from 0.350431 to 0.247493 despite higher recall. This is a retained
+counterexample for that SAM input/placement outcome. All chandelier reference
+pixels fall inside the seven-pixel boundary band, so its Boundary IoU largely
+repeats Mask IoU. Shape, placement, fixed occlusion and calibration remain coupled.
+
+The existing 0.02 engineering quality gate admits only the operator-chair pair
+(1/3). Desk fails Boundary IoU tolerance and static validity; chandelier fails
+both IoU tolerances and static validity. Unverified facing/volume checks remain
+visible. Full matched A cost is incomplete, so H3 cost ratios and qualified wins
+are unmeasured, not zero. This post-scoring gate implementation uses the existing
+written margins; the pre-result-documentation protocol snapshot is retained.
+
+Both candidate freezes and all six scenes/placements remain unchanged. All 303
+source-camera poses are checked; seventeen CPU tests and all eighteen direct
+primary-IoU cross-checks pass. Actual full-frame/focus source/A/B comparisons
+were inspected. Rendering matches the paired alignment settings.
+
+**Evidence boundary:** outcomes are object-dependent, not a general complexity
+rule. No enrolled low group exists in this subset, so the planned high-minus-low
+H1 interaction is unavailable. One scene, one new seed, hand-reviewed masks,
+source thin/emissive-edge uncertainty and prior-exposed parent-session A authoring
+limit generalization. Views are fixed/preregistered, not strictly unseen tests;
+complete H3 cost and physical room acceptance remain unavailable.
+
+Evidence: [final report](../outputs/sam3d-structure-complexity/evaluation-001/README.md),
+[comparison CSV](../outputs/sam3d-structure-complexity/evaluation-001/metrics/comparison.csv),
+[plot](../outputs/sam3d-structure-complexity/evaluation-001/figures/comparison.png),
+[operation log](../outputs/sam3d-structure-complexity/evaluation-001/OPERATION_LOG.md),
+and [evaluation procedure](../experiments/sam3d-structure-complexity/EVALUATION.md).
+
+### 1.6 December 1: prospective workflow cost collector
+
+Added [costs.py](../scripts/sam3d_objects/costs.py) and its
+[usage guide](../scripts/sam3d_objects/COST_COLLECTION.md) for the adopted fresh-A
+main protocol. The collector records inclusive asset/post clocks, diagnostic
+tool spans, actual raw provider usage/mappings, failed calls and separate manual/
+device observations. Explicit call-count attestations and candidate-freeze hashes
+prevent missing usage or unrelated quality evidence from silently supporting a
+cost-win report. Missing data remain null, not zero.
+
+The B runner has an optional terminal-batch import hook; newly packed bundles
+bind the collector source. Initialization is apportioned over actual attempted
+new requests, including failures. Reports preserve cold estimates, resident costs,
+the enrolled roster and failed/unstarted cases, with separate time/token outcomes
+under the existing 0.02 quality margins and static gate. Runtime-only receipts
+cannot become full workflow clocks.
+
+This is measurement infrastructure, not a new efficiency result. CPU tests cover
+accounting, failure preservation, concurrent writers and the optional B hook.
+No model generation, provider API call, alignment or evaluation was launched.
+An actual isolated-agent/provider integration and measurement rehearsal are still
+needed before a fully instrumented cohort; old missing authoring costs remain
+unmeasured.
+
+### 1.7 December 1: operator-chair cost supplement prepared
+
+Prepared the [single-chair B runbook](../experiments/sam3d-structure-complexity/OPERATOR_CHAIR_COST_B.md)
+and a generation-only one-request bundle at
+`outputs/operator-chair-cost/b-inputs-001`. The packer/runner now accepts a frozen
+case subset, preserving the default three-case route. This supplement uses the
+same operator-chair frame-225 RGB/mask and seed 42, with a new output directory
+and full cold initialization charged to N=1.
+
+Added [codex_usage.py](../scripts/sam3d_objects/codex_usage.py) to capture a fresh
+CLI task's raw stream, prompt, wall time and task-level terminal usage without
+mislabeling it as a single API call. The B dispatch prompt/schema limits evidence
+to the frozen generation packet. CLI dispatch, GPU execution and later native
+review remain separate measured components. This preparation did not run a
+paid CLI task, submit a GPU job, generate a new mesh or change existing scores.
+
+### 1.8 December 2: known-chair quality and asset-cost supplement completed
+
+Completed the new operator-chair pair through native review, matched import and
+alignment on frames 30/270, pre-evaluation scene rechecks/freeze, and fixed-view
+scoring on frames 45/240/302. Mask IoU is A 0.580797 versus B 0.646048; Boundary
+IoU is 0.184254 versus 0.248763. Both improve for B in all three views. Both
+scenes retain 359 checked non-target objects and the full 303-frame camera track.
+Static checks report zero errors/warnings but retain A's facing/open-geometry
+and B's facing unverified entries; neither is fully accepted.
+
+The retrospective [cost summary](../experiments/sam3d-structure-complexity/cost_summary.py)
+verifies the immutable quality/native identities, original cost-ledger chain,
+usage artifacts and terminal task token summaries. It records asset production
+through native technical/LLM review separately from placement and evaluation:
+
+| Recorded endpoint | A | B |
+| --- | ---: | ---: |
+| Asset component seconds, including known failures/recovery and cold startup | 281.499 | 486.690 |
+| Completed CLI task tokens | 451,954 | 71,506 |
+| Successful placement component seconds | 175.240 | 365.080 |
+| Successful evaluation component seconds | 57.759 | 99.852 |
+
+The engineering quality gate passes. B's recorded task tokens fall 84.18%, while
+cold asset component time increases 72.89%; startup is charged fully to one
+attempt and no warm request was measured. Missing failed-task usage and manual/
+supervisory costs remain unmeasured, not zero. Cached/reasoning subsets and nested
+timers are not double-counted. Earlier diagnostic attempts and the interrupted
+render are disclosed separately. A's external support recovery and B's failed
+dispatch validation remain protocol deviations.
+
+This is one new asset realization of a known physical target, not another object
+or a fully autonomous matched trial. No new generation, paid CLI call, alignment
+or rendering was launched during cost synthesis. The [full quality/cost report](OPERATOR_CHAIR_QUALITY_COST_RESULTS.md)
+and [compact cost archive](../experiments/sam3d-structure-complexity/results/operator-chair-cost-summary-001/README.md)
+preserve the bounded conclusion and reproduction command; original five-case
+results and frozen quality archives remain unchanged.
 
 ## 2. Starting point and contribution relative to AHa-3D
 
@@ -72,7 +445,7 @@ Keep these components distinct:
 The SAM 3D additions live primarily in the parent project's `scripts/` and
 `experiments/` directories. This work does not demonstrate an automatically
 selected procedural-versus-generative agent policy, a trained model, or a
-completed geometric feedback/repair loop.
+separately controlled agent feedback/repair study.
 
 ## 3. Development milestones
 
@@ -90,6 +463,8 @@ These are code milestones; commit dates alone do not prove runtime validation.
 | Nov 21 | `43765b1` | Add three-request independent-process versus resident-model experiment |
 | Nov 21 | `13a62b4` | Allow disabling internal timeout after incomplete startup trials |
 | Nov 21–22 | Run evidence below | Complete AB, BA and repeated AB GPU comparisons; add BA validation and guidance |
+| Nov 26 | Local B run and archived records | Generate six chair/cabinet assets in one resident session; align, freeze and score six replacement scenes |
+| Nov 29 | Local A run | Align original procedural geometry under matched policy; freeze, evaluate and compare A/B |
 
 The initial scope and related team research directions are documented in the
 [exploration plan](../Agentic_Real2Sim_Initial_Exploration_Plan.md).
@@ -114,9 +489,9 @@ flowchart TD
 ```
 
 The adapters and review interfaces are implemented. The final verification box
-represents required downstream evaluation, not an already validated automatic
-acceptance system. A complete real video-to-reviewed-room run through every new
-staged entry point has not been established by the evidence summarized here.
+now has fixed Office48 object-level evaluation evidence (Section 1.1), but it is
+not an automatic full-room acceptance system. A complete unattended real
+video-to-accepted-room run through every staged entry point remains unestablished.
 
 ### 4.2 Single-request inference wrapper
 
@@ -528,10 +903,12 @@ diagnose state pollution in the resident session.
 | Wrapper/provenance | Implemented and exercised by real GPU runs | Inputs and outputs can be audited from retained evidence |
 | Full staged workflow | Implemented with CPU tests and import-only smoke evidence | Available orchestration; full real staged end-to-end acceptance remains open |
 | Blender import | Real cabinet import and synthetic behavior checks completed | Assets can be saved/reopened with semantics and supplied transforms |
-| Automatic metric alignment | Not established | Placement remains an explicit external input |
+| Bounded silhouette alignment | Completed on original A and six B Office48 assets | Same development-only numerical policy; no metric-scale or hidden-surface accuracy claim |
+| Fixed original A versus SAM B quality | Two targets evaluated under matched post-asset alignment | Chair improves locally; cabinet has no clear improvement; no independent agent-run comparison |
 | Fresh-process profiling | Five trials plus later independent-worker measurements completed | Startup is dominant and variable |
 | Three-request model reuse | AB, BA and repeat AB completed | Latest pair: approximately 2.6x total-process speedup |
-| Long sequences and mixed inputs | Not completed | No claim of production robustness or absence of state contamination |
+| Mixed-input resident generation | One six-request cabinet/chair batch completed | Feasibility and short-run memory observations; no matched fresh/state-equivalence control |
+| Long sequences | Not completed | No claim of production robustness or absence of long-term leaks |
 | Output quality equivalence | Hash/coarse mesh checks only | No claim of equivalent reconstruction fidelity |
 | GPFS versus local checkpoint experiment | Planned, not completed | No causal claim that GPFS is the bottleneck |
 | Agent tool selection and verification repair | Broader project direction | Not demonstrated by these integration/performance experiments |
@@ -553,33 +930,51 @@ bash -n experiments/sam3d-model-reuse/run.sbatch
 
 ## 9. Next experiments, in priority order
 
-1. **Mixed-input resident session.** Process cabinet, chair, monitor, divider,
-   then cabinet again. Compare against matching independent-process requests.
-   Preserve per-request seeds, input identities and first/last cabinet outputs.
-   This requires extending the current fixed-request experiment to accept a
-   request list; it is not already implemented by the present CLI.
-2. **Output equivalence and usefulness.** Compare fresh-repeat variation against
-   fresh-versus-resident variation using geometry distances and fixed-camera
-   rendered comparisons. Inspect disconnected parts, thin supports, color and
-   materials. Record acceptance rate and manual repair time. Without 3D ground
-   truth, do not label self-consistency as reconstruction accuracy.
-3. **Longer memory stability.** Use approximately 20 serial requests, retain
-   allocated/reserved and device-memory measurements after cleanup, and test
-   both repeated and varying inputs. Separate a one-time plateau from continued
-   growth. A three-request pilot cannot establish a leak rate.
-4. **Controlled startup/storage diagnosis.** In one allocation, compare the same
-   request using shared versus verified node-local checkpoint storage, alternating
-   A/B order for at least three pairs. Hold code/environment/caches/output layout
-   fixed, record staging cost and verify actual resolved weight paths. Split
-   checkpoint reading, deserialization, construction and device transfer. Test
-   code/environment relocation separately if import remains slow.
-5. **Steady-state speed/quality tradeoff.** After equivalence checks, vary one
-   generator's sampling steps at a time from the recorded 25-step settings.
-   The current wrapper does not expose all these controls. Changing export
-   `save_splat` alone is not proof of skipping Gaussian generation internally.
-6. **Scene-level evaluation.** Calibrate scale/orientation/placement, render the
-   asset through source cameras, evaluate silhouettes/contact/collisions, and
-   compare against the procedural/asset baseline under equal review budgets.
+**Active scope update (December 1):** future primary cohorts use the adopted
+[fresh-A main protocol](STATIC_AB_MAIN_PROTOCOL.md). The current
+[quality and cost plan](SAM3D_QUALITY_COST_PLAN.md) recommends complete cost
+instrumentation first, followed by source-preselected new chair designs to
+measure both quality replication and comparable-quality time/token savings.
+The November 29 mixed historical/new shortlist, original low/high 3+3 design
+and four-object/three-seed roadmap below remain planning history. They are not
+additional active allocations. The completed cases retain their original
+baseline/exposure limits and missing costs; they cannot become fresh independent
+trials through relabeling. A formal complexity interaction would still require
+balanced eligible low/high enrollment; no future result is claimed.
+
+
+The earlier roadmap below provides backlog context. The immediate goal is a
+stronger, falsifiable quality conclusion or a verified system improvement, not a
+positive result for every target. The detailed
+[follow-up plan](SAM3D_NEXT_EXPERIMENTS.md) maps the initial five directions onto
+explicit hypotheses, budgets, controls, outcomes and stopping rules.
+
+1. **P0: supplement frozen evidence, no generation.** Add post-hoc Boundary IoU
+   and precision/recall under one fixed protocol; audit cabinet visibility,
+   annotation, occluders and shape without changing the selected experiment.
+2. **P1: new-target replication.** Intake four new physical objects, ideally two
+   chair shapes and two storage objects across at least two additional videos,
+   with verified original A scenes and camera caches. Freeze evidence before
+   generating 12 assets (three seeds each). Fewer feasible targets must be
+   reported honestly. Existing repeated chair instances are not new shape families.
+3. **P2: verification-guided selection.** Freeze a development-only A-versus-B
+   selection rule before new evaluation. Compare always-A, always-SAM and hybrid
+   with the same candidate budget. Use P1 candidates, adding no new generations.
+   Do not use an evaluation oracle or call simulated selection a generation-cost saving.
+4. **P3a: controlled verifier/repair study.** If new A cases are unavailable,
+   inject declared errors into existing assets and compare no-repair, random and
+   verifier-guided repair with matched verification budgets. Keep synthetic
+   projection ground truth separate from real-source fidelity.
+5. **P3b: targeted frame-selection intervention.** Only after an input-view
+   hypothesis is supported, compare two preregistered alternate generation frames
+   with the original frame, using three seeds each and unchanged downstream policy.
+
+Continue using resident generation. Longer memory sequences, fresh/reused quality
+self-consistency, shared versus verified node-local storage, and sampler-step
+tradeoffs remain a systems backlog. The six-request mixed batch does not close
+those questions, but they are not prerequisites for the next quality study.
+Preserve all failed and negative outcomes; do not keep regenerating until a
+winner appears or change metrics after seeing which favors SAM.
 
 ## 10. Material for a report and presentation
 
@@ -593,12 +988,12 @@ bash -n experiments/sam3d-model-reuse/run.sbatch
    Blender placement contract and explicit review boundaries.
 4. **Experimental method:** fixed cabinet/seed/configuration, fresh versus reused
    processes, timing boundaries, memory definitions and AB/BA ordering.
-5. **Results:** five-trial startup breakdown, completed reuse ledger, latest
-   2.58x/2.60x comparisons, stable later inference and short-run memory evidence.
-6. **Limitations:** environmental variability, small sample, one repeated object,
-   nonidentical outputs, unverified alignment/quality and missing causal diagnosis.
-7. **Next steps:** mixed-input sessions, quality comparison, longer sequences and
-   integration with scene verification and tool selection.
+5. **Results:** startup/reuse findings plus matched Office48 A/B quality:
+   chair +0.1814 IoU, cabinet +0.0014 with no clear gain.
+6. **Limitations:** environmental variability, small object set, nonidentical
+   fresh/reused outputs, fixed seen views, open mesh and missing causal diagnosis.
+7. **Next steps:** new-target replication, development-only asset selection,
+   and controlled verifier repair; retain systems questions as a separate backlog.
 
 ### 10.2 Suggested eight-slide narrative
 
@@ -610,8 +1005,8 @@ bash -n experiments/sam3d-model-reuse/run.sbatch
 | 4 | Diagnose where time goes | Five-trial phase table/stacked timing chart |
 | 5 | Test model reuse fairly | Three fresh workers versus one resident worker; AB/BA protocol |
 | 6 | Obtain repeatable total-time savings | Latest AB: 22.04 to 8.53 min; BA: 24.18 to 9.30 min |
-| 7 | Separate speed from correctness | Approximately 12.5 s later inference, stable cleanup memory, nonidentical outputs |
-| 8 | Define remaining research | Mixed inputs, geometric equivalence, long-run memory and scene verification |
+| 7 | Measure quality without hiding the counterexample | Chair 0.6855 to 0.8669; cabinet essentially tied; matched source/A/B panels |
+| 8 | Test the next falsifiable improvement | New objects plus frozen verification-guided tool choice; bounded claims |
 
 ### 10.3 Report-ready results paragraph
 
@@ -624,7 +1019,12 @@ bash -n experiments/sam3d-model-reuse/run.sbatch
 > reducing total process time by approximately 61%. Subsequent inference calls
 > took approximately 12.5 seconds, and post-cleanup allocated GPU memory remained
 > stable across three requests. Output geometry was not bitwise identical, and
-> geometric equivalence, long-term stability and scene-level quality remain open.
+> fresh/reused geometric equivalence and long-term stability remain open. In a
+> separate fixed-room object comparison with matched post-asset alignment, the
+> original procedural chair scored 0.6855 mean visible-mask IoU and three SAM
+> seeds scored 0.8669 +/- 0.0101; the cabinet was essentially tied (0.2572 versus
+> 0.2586 +/- 0.0046). This supports a local chair silhouette improvement, not
+> universal quality gains or a completed independent-agent comparison.
 
 ### 10.4 Claims to avoid
 
@@ -636,16 +1036,19 @@ bash -n experiments/sam3d-model-reuse/run.sbatch
 - "GPFS is proven to be the bottleneck": a controlled storage test is still open.
 - "Reuse preserves identical geometry" or "there is no memory leak": neither
   claim follows from the current output checks and three-request sequences.
-- "The object is correctly placed/physically valid": import/reopen and an
-  identity transform do not establish alignment, contact or collision validity.
-- "SAM 3D improves quality over procedural AHa-3D": no controlled quality
-  comparison has been established by these performance experiments.
+- "Every generated asset is physically valid": B chair-44 has unresolved open
+  volume checks; static diagnostics are not dynamics or full-room certification.
+- "SAM 3D always improves AHa-3D quality": the matched quality study supports one
+  chair silhouette improvement and has a cabinet counterexample; it is not an
+  independent end-to-end agent or 3D ground-truth benchmark.
 
 ## 11. Evidence and reproducibility index
 
 | Topic | Canonical code/protocol | Local run evidence |
 | --- | --- | --- |
 | Initial project scope | [Exploration plan](../Agentic_Real2Sim_Initial_Exploration_Plan.md) | Scope definition, not result evidence |
+| Next quality experiments | [Follow-up plan](SAM3D_NEXT_EXPERIMENTS.md) | Proposed protocols only; no future result claimed |
+| Fixed Office48 A/B | [B protocol](../experiments/office48-sam3d-ab/README.md), [A workflow](../experiments/office48-sam3d-ab/A_WORKFLOW.md) | [A/B report](../outputs/office48-sam3d-ab/a-run-001/README.md), [B report](../outputs/office48-sam3d-ab/agent-run-001/README.md), [generation batch](../outputs/office48-sam3d-ab/generation-001/batch.json) |
 | Inference/runtime | [Wrapper guide](../scripts/sam3d_objects/README.md), [infer.py](../scripts/sam3d_objects/infer.py), [env.sh](../scripts/sam3d_objects/env.sh) | [Official smoke](../outputs/sam3d-official-smoke/official-smoke-0RCFvu/report.json), [cabinet](../outputs/sam3d-objects/office48-cabinet-20261109-215313/report.json) |
 | Staged workflow | [Workflow guide](../scripts/sam3d_objects/WORKFLOW.md), [controller](../scripts/sam3d_objects/workflow.py) | [Import-only smoke](../outputs/sam3d-cases/workflow-import-smoke-001/case.json) |
 | Blender import | [Importer](../scripts/sam3d_objects/import_blender.py), [placement example](../configs/sam3d_placement.example.json) | [Cabinet import](../outputs/sam3d-objects/office48-cabinet-blender-test/run-001/import_report.json), [synthetic checks](../outputs/sam3d-import-functional-001/) |

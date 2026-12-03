@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "checks": {
+    "Raster_ast_equal": true,
+    "placement_matrix_ast_equal": true,
+    "scores_ast_equal": true,
+    "evaluate_ast_equal": true,
+    "differential_evolution_ast_equal": true,
+    "minimize_ast_equal": true,
+    "policy_equal": true,
+    "desk_orientation_equal": true,
+    "occluders-desk.npz_arrays_equal": true,
+    "desk-camera-45.npz_arrays_equal": true,
+    "desk-camera-270.npz_arrays_equal": true,
+    "desk_renderer_unchanged": true,
+    "operator-chair_orientation_equal": true,
+    "occluders-operator-chair.npz_arrays_equal": true,
+    "operator-chair-camera-30.npz_arrays_equal": true,
+    "operator-chair-camera-270.npz_arrays_equal": true,
+    "operator-chair_renderer_unchanged": true,
+    "chandelier_orientation_equal": true,
+    "occluders-chandelier.npz_arrays_equal": true,
+    "chandelier-camera-45.npz_arrays_equal": true,
+    "chandelier-camera-120.npz_arrays_equal": true,
+    "chandelier_renderer_unchanged": true,
+    "raster_source_equal": true
+  },
+  "scope": "Exact B optimizer/objective/transform AST, configuration, orientation bounds, raster source, camera and occluder arrays; same final renderer. Native asset loading differs by route.",
+  "A_native_loader": "Append frozen editable asset hierarchy without mesh/material changes.",
+  "B_native_loader": "Import frozen SAM GLB without geometry changes."
+}
