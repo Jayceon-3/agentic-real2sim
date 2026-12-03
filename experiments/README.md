@@ -13,6 +13,10 @@ runs or evidence of a completed baseline comparison.
 The [Task 4 scale audit](task4-scale-audit/README.md) documents coordinate
 conventions and records controlled Office48 object and TUM trajectory checks.
 
+The [Task 3 frame selection experiment](task3_frame_selection/README.md) picks
+source frames for three TUM objects and checks them against held-out visibility
+masks.
+
 Each run of the real2sim agent is one experiment, with one folder `EXP-NNN-slug/`
 holding `record.md` (from `TEMPLATE.md`) and `env.json`. `index.csv` lists one
 row per experiment.
