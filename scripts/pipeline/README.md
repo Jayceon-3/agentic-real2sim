@@ -17,6 +17,7 @@ reported on separate evaluation views that neither step has seen.
 | [select_asset.py](select_asset.py) | Score candidate scenes of one object, select the highest | Python + Blender, numpy, Pillow, jsonschema |
 | [../repair/repair_object.py](../repair/repair_object.py) | Repair scale and position of the selected object | same |
 | [compare_policies.py](compare_policies.py) | Main comparison: five conditions per object, scored on held-out views | same |
+| [office48_views.py](office48_views.py) | Turn the Office48 five-object bundle into views, mask folders and a manifest | Python, numpy, Pillow |
 | [merge_objects.py](merge_objects.py) | Collect the chosen objects from their rooms into one room | Blender |
 
 ## Select between candidates
@@ -61,10 +62,15 @@ A repair that does not raise the development score keeps the candidate.
 in manifest order, then the mean; `--` where a scene could not be scored).
 The manifest format is in `compare_policies.py --help`.
 
-The score is the Task 2 CPU silhouette IoU, without ignore regions. Task 1's
-published A/B numbers use a Cycles object-index render and ignore regions, so
-they need not match to the last digit; compare the two on the unrepaired
-candidates before reporting.
+For Office48, `office48_views.py --bundle BUNDLE --out outputs/pipeline/office48`
+writes that manifest from Task 1's handoff: alignment views become development
+views, evaluation views stay held out, and B is the seed-42 SAM 3D scene.
+
+The score is the Task 2 CPU silhouette IoU, with the bundle's ignore regions
+(`ignore/NNNNNN.png` in a mask folder) left out of both masks. Task 1's saved
+numbers use a Cycles object-index render. On the ten unrepaired Office48 scenes
+the two agree within 0.003 IoU on 26 of 30 evaluation views; the largest
+difference is 0.019 (operator chair A, frame 45).
 
 ## One room with every chosen object
 
