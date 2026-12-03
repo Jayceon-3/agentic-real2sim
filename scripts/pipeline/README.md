@@ -16,6 +16,7 @@ reported on separate evaluation views that neither step has seen.
 | --- | --- | --- |
 | [select_asset.py](select_asset.py) | Score candidate scenes of one object, select the highest | Python + Blender, numpy, Pillow, jsonschema |
 | [../repair/repair_object.py](../repair/repair_object.py) | Repair scale and position of the selected object | same |
+| [compare_policies.py](compare_policies.py) | Main comparison: five conditions per object, scored on held-out views | same |
 
 ## Select between candidates
 
@@ -34,6 +35,36 @@ wins a tie, so list the editable procedural one first. A candidate whose object
 is missing or not visible is recorded with its error and never selected.
 `select_asset.py --help` describes the inputs.
 
+## Main comparison
+
+```bash
+python3 scripts/pipeline/compare_policies.py --manifest manifest.json --out outputs/pipeline/main-001
+```
+
+For each object the manifest names two candidate scenes (`procedural`, `sam3d`),
+a development mask folder and an evaluation mask folder; the two must not share
+a frame. Five conditions produce a final scene, and each final scene is scored
+once on the evaluation masks:
+
+| Condition | Final scene |
+| --- | --- |
+| `procedural` | Procedural candidate |
+| `sam3d` | SAM 3D candidate |
+| `select` | Candidate chosen by `select_asset.py` on development views |
+| `procedural_repair` | Procedural candidate after `repair_object.py` on development views |
+| `select_repair` | Chosen candidate after repair |
+
+A repair that does not raise the development score keeps the candidate.
+`results.json` holds every score with the selection and repair summaries;
+`table_rows.tex` holds the five rows of the report table (one column per object
+in manifest order, then the mean; `--` where a scene could not be scored).
+The manifest format is in `compare_policies.py --help`.
+
+The score is the Task 2 CPU silhouette IoU, without ignore regions. Task 1's
+published A/B numbers use a Cycles object-index render and ignore regions, so
+they need not match to the last digit; compare the two on the unrepaired
+candidates before reporting.
+
 ## Tests
 
 ```bash
@@ -41,4 +72,4 @@ python3 -m unittest discover -s scripts/pipeline/tests     # CPU; Blender test s
 ```
 
 With `BLENDER_BIN` and `GEOMETRIC_VERIFIER_BASELINE_ROOT` set, the end-to-end
-test also runs on the archived EXP-002 scene (about ten seconds).
+tests also run on the archived EXP-002 scene (about twenty seconds).
