@@ -28,6 +28,7 @@ entry points; experiment-specific guides supply their required run contracts.
 | [codex_session_stats.py](codex_session_stats.py) | Sum tokens, time and API-equivalent cost over Codex session logs | Python standard library |
 | [tum_contact_sheet.py](tum_contact_sheet.py), [tum_to_mp4.py](tum_to_mp4.py) | Pick a TUM RGB-D clip and write it as mp4 plus a frame/timestamp map | OpenCV |
 | [eval_pi3x_tum_ate.py](eval_pi3x_tum_ate.py) | Pi3X camera ATE and Sim(3) scale against TUM ground truth | NumPy |
+| [repair/](repair/README.md) | Verification-guided repair loop: feedback format, bounded scale/position corrections, Blender apply step, mock verifier, Task 2 silhouette verifier adapter | Python with `jsonschema`; background Blender on CPU |
 | Existing `*office48*.py` files below | Historical Office48 baseline authoring and review | See table |
 
 The existing Office48 entry points remain at their original paths because scripts,
