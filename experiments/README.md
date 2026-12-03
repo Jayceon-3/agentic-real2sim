@@ -76,8 +76,10 @@ made before this repository existed; paths inside them refer to an older layout.
    scripts/check_exp_isolation.sh "${IN[@]}" exp-007
    scripts/exp_container.sh --record "$E" "${IN[@]}" exp-007 \
      codex exec --dangerously-bypass-approvals-and-sandbox \
-     --json -o "$PWD/$E/last_message.txt" "$(cat $E/prompt.txt)" > $E/codex.jsonl 2> $E/codex.stderr
+     --json -o "$HOME/.codex/last_message.txt" "$(cat $E/prompt.txt)" > $E/codex.jsonl 2> $E/codex.stderr
    ```
+   `$E` itself is not mounted, so the final message goes to the run's Codex home
+   and lands in `$E/codex-home/last_message.txt`.
    Build the image once with `docker build --build-arg USERNAME=$(id -un) --build-arg USER_UID=$(id -u) -t aha3d-exp:latest docker/`.
    No approval prompts occur, so no human input enters the run. The measurement
    shim is already on PATH; it drops `--ephemeral` from the reviewer's
