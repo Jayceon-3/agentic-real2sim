@@ -66,6 +66,12 @@ shared input freezing, both asset routes, Blender import/alignment, scene review
 and freeze, fixed-view evaluation, and the five-object handoff, with attributed
 links to the upstream AHa-3D agent conventions and individual experiment guides.
 
+Task 2's CPU silhouette verifier reuses existing AHa-3D scenes without running
+reconstruction or GPU inference. See the [geometric verifier guide](scripts/geometric_verifier/README.md)
+and [EXP-002 v6 development results](experiments/geometric-verifier/exp002-v6/README.md).
+Its code, portable configuration and compact evidence are tracked; source archives
+and generated outputs remain in ignored local storage.
+
 For the SAM 3D Objects integration timeline, measured performance, limitations
 and report/presentation material, see the
 [SAM 3D Objects progress summary](docs/SAM3D_OBJECTS_PROGRESS.md).

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual desk annotation</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div><span class="eyebrow">EXP-002 · SOURCE RGB ONLY</span><h1>Label <span id="object-name">desk_front_1</span></h1></div>
+    <div class="frame-picker" aria-label="Source frame">
+      <button id="frame-0" data-frame="0">Frame 000000 <span></span></button>
+      <button id="frame-193" data-frame="193">Frame 000193 <span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="editor" aria-label="Annotation editor">
+      <div class="toolbar">
+        <div class="group"><button id="add" class="active" aria-pressed="true">+ Add polygon</button><button id="erase" aria-pressed="false">− Erase polygon</button></div>
+        <div class="group"><button id="close" disabled>Close polygon ↵</button><button id="cancel" disabled>Cancel</button></div>
+        <div class="group"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><button id="reset">Reset frame</button></div>
+      </div>
+      <div class="viewbar">
+        <div class="group"><button id="zoom-out" aria-label="Zoom out">−</button><label for="zoom">Zoom</label><input id="zoom" type="range" min="25" max="800" step="25" value="100"><output id="zoom-label">100%</output><button id="zoom-in" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
+        <div class="group"><label for="opacity">Mask overlay</label><input id="opacity" type="range" min="0" max="85" value="40"><label><input type="checkbox" id="mask-only"> Mask only</label></div>
+      </div>
+      <div id="viewport"><div id="stage"><canvas id="image" width="574" height="434" tabindex="0" aria-label="Source image. Click polygon vertices, then press Enter to close."></canvas></div></div>
+      <div class="editor-footer"><span id="coordinates">574 × 434 pixels · no resampling</span><span id="foreground">0 foreground pixels</span></div>
+    </section>
+    <aside>
+      <h2>Trace the visible desk</h2>
+      <p>Include this desk’s visible tabletop, legs, and apron. Leave other desks, monitors, chairs, clutter, and hidden surfaces unselected.</p>
+      <ol>
+        <li>Click vertices around a foreground region.</li>
+        <li>Press <kbd>Enter</kbd>, click the first vertex, or choose <strong>Close polygon</strong>.</li>
+        <li>Add more polygons for disconnected regions. Choose <strong>Erase polygon</strong> to cut away mistakes or holes.</li>
+        <li>Save this frame, then annotate the other frame.</li>
+      </ol>
+      <p class="hint"><kbd>Esc</kbd> cancels a polygon. <kbd>Backspace</kbd> removes its last vertex. <kbd>Ctrl/Cmd Z</kbd> undoes. <kbd>Shift Ctrl/Cmd Z</kbd> redoes. Hold <kbd>Space</kbd> and drag to pan; Ctrl/Cmd + wheel zooms.</p>
+      <p class="hint">Zoom changes the display only. Polygon vertices stay in original image coordinates. Drafts stay in this browser automatically; only saved PNGs count as masks.</p>
+      <div id="progress" aria-live="polite"></div>
+      <button id="save" class="primary" disabled>Save 000000.png</button>
+      <a id="download" hidden>Download saved PNG</a>
+      <p id="status" role="status" aria-live="polite">Loading source images…</p>
+      <details><summary>Output location and format</summary><p id="output-path" class="path"></p><p>PNG · 574 × 434 · grayscale<br>Foreground = 255 · background = 0</p></details>
+    </aside>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
