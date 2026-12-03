@@ -143,6 +143,15 @@ that differs in one object, so a run handles one object; `merge_objects.py`
 combines the results afterwards. This condition replaces the desk-only pilot
 (`ours-v1`, [../repair/agent/skill-ours-v1.patch](../repair/agent/skill-ours-v1.patch)).
 
+[office48_agent_run.sh](office48_agent_run.sh) does one such run for an Office48
+object: fresh checkout, given inputs, new EXP record, isolation check, Codex in
+the experiment container, then session statistics and the checkout's outputs
+copied into the record:
+
+```bash
+scripts/pipeline/office48_agent_run.sh outputs/pipeline/office48 chair
+```
+
 ## Tests
 
 ```bash
