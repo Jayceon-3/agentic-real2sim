@@ -70,14 +70,19 @@ class RefusalTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             masks = Path(tmp) / "masks"
             masks.mkdir()
-            self.assertIn("only 'desk_front_1'", self.refuse(
+            self.assertIn("no reference masks", self.refuse(
                 tmp, "--object-id", "chair", "--reference", str(masks)))
-            self.assertIn("reference mask missing", self.refuse(
-                tmp, "--object-id", "desk_front_1", "--reference", str(masks)))
             for name in ("000000.png", "000193.png"):
                 (masks / name).write_bytes(b"")
             self.assertIn("no reconstruction cameras", self.refuse(
-                tmp, "--object-id", "desk_front_1", "--reference", str(masks), "--baseline-root", tmp))
+                tmp, "--object-id", "chair", "--reference", str(masks), "--baseline-root", tmp))
+            views = Path(tmp) / "views"
+            views.mkdir()
+            self.assertIn("no views.json", self.refuse(
+                tmp, "--object-id", "chair", "--reference", str(masks), "--views", str(views)))
+            (views / "views.json").write_text(json.dumps({"views": [{"source_frame": 0}]}))
+            self.assertIn("reference frames [193]", self.refuse(
+                tmp, "--object-id", "chair", "--reference", str(masks), "--views", str(views)))
 
 
 @unittest.skipUnless(BLENDER and BASELINE and SCENE.is_file(),

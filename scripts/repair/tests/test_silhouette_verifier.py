@@ -99,6 +99,43 @@ class ScoringTest(unittest.TestCase):
         self.assertNotIn("centroid_dx_px_f0", record["metrics"])
 
 
+class FrameSelectionTest(unittest.TestCase):
+    def test_frames_come_from_reference_mask_names(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("000045.png", "000270.png", "notes.png", "45.png", "000030.txt"):
+                (Path(tmp) / name).write_bytes(b"")
+            self.assertEqual(sv.mask_frames(tmp), [45, 270])
+            verifier = sv.SilhouetteVerifier("blender", Path(tmp) / "prepared", reference_dir=tmp,
+                                             baseline_root=tmp, object_id="chair")
+            self.assertEqual((verifier.frames, verifier.object_id), ((45, 270), "chair"))
+
+    def test_prepared_views_need_no_archive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            views = Path(tmp) / "views"
+            views.mkdir()
+            with self.assertRaises(RuntimeError):
+                sv.SilhouetteVerifier("blender", views, views=views, baseline_root="")
+            (views / "views.json").write_text(json.dumps({"views": [{"source_frame": 3}, {"source_frame": 9}]}))
+            env = os.environ.pop("GEOMETRIC_VERIFIER_BASELINE_ROOT", None)
+            try:
+                verifier = sv.SilhouetteVerifier("blender", Path(tmp) / "unused", views=views)
+            finally:
+                if env is not None:
+                    os.environ["GEOMETRIC_VERIFIER_BASELINE_ROOT"] = env
+            self.assertEqual((verifier.prepared_dir, verifier.frames), (views.resolve(), (3, 9)))
+
+    @unittest.skipUnless(np is not None, "numpy and Pillow are required")
+    def test_feedback_names_the_object_and_its_frames(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for frame in (45, 270):
+                write_mask(Path(tmp) / "ref", frame, (10, 10, 30, 30))
+                write_mask(Path(tmp) / "out", frame, (10, 10, 30, 30))
+            views, aggregate = sv.score_views(Path(tmp) / "ref", Path(tmp) / "out", (45, 270))
+            record = sv.to_feedback("room.blend", views, aggregate, object_id="chair")["objects"][0]
+            self.assertEqual((record["object_id"], record["views"]), ("chair", ["45", "270"]))
+            self.assertIn("iou_f270", record["metrics"])
+
+
 @unittest.skipUnless(np is not None and BLENDER and BASELINE and SCENE.is_file(),
                      "needs Blender (BLENDER_BIN) and GEOMETRIC_VERIFIER_BASELINE_ROOT")
 class RealSceneTest(unittest.TestCase):
@@ -126,6 +163,19 @@ class RealSceneTest(unittest.TestCase):
             self.assertAlmostEqual(scale["factor"][0], 1 / 1.08, delta=0.02)
             with self.assertRaises(RuntimeError):
                 verifier.verify(SCENE, tmp / "clean")  # outputs are never replaced
+
+    def test_other_object_through_prepared_views(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            first = sv.SilhouetteVerifier(BLENDER, tmp / "prepared", object_id="chair_front_guest")
+            reference = first.render(SCENE, tmp / "reference")
+            report = json.loads((tmp / "reference/render_reports/000000.json").read_text())
+            self.assertEqual(report["authored_instance_id"], "chair_front_guest")
+            verifier = sv.SilhouetteVerifier(BLENDER, tmp / "unused", reference_dir=reference,
+                                             object_id="chair_front_guest", views=tmp / "prepared")
+            record = verifier.verify(SCENE, tmp / "clean")["objects"][0]
+            self.assertEqual((record["object_id"], record["status"], record["score"]),
+                             ("chair_front_guest", "pass", 1.0))
 
 
 if __name__ == "__main__":

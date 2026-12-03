@@ -16,8 +16,10 @@ Two verifiers can drive the loop:
 - **silhouette**: the [Task 2 geometric verifier](../geometric_verifier/README.md).
   It renders the object's visible mask from the source cameras and scores it
   against reference masks. The loop sees 2D measurements only and has to infer
-  the correction. Task 2 currently supports one object, `desk_front_1` in
-  EXP-002 v6, in source frames 0 and 193.
+  the correction. Any authored object can be scored (`--object-id`), in any
+  reconstruction whose source views are prepared (`--views`, see
+  `silhouette_verifier.py --help`). The runs below use `desk_front_1` in
+  EXP-002 v6, source frames 0 and 193, unless stated otherwise.
 
 In both cases the errors are injected into a clean scene and the reference
 comes from that scene, so these are controlled experiments, not evidence about
@@ -95,7 +97,10 @@ python3 scripts/repair/run_loop.py --verifier silhouette --inject /tmp/inject.js
 rendered from that clean scene, so the unedited scene scores 1.0; the pass score
 is mean IoU 0.90, Task 2's development-only cutoff. One verification (box
 export, two rendered views, scoring) takes about four seconds on a laptop CPU.
-The injection must target `desk_front_1`: it is the only object scored.
+The injection must target the scored object (`--object-id`, default
+`desk_front_1`). The same check on `chair_front_guest` (frames 0 and 193,
+prepared views passed with `--views`): +8% scale went from mean IoU 0.711 to
+0.953 in 2 verifications, and a 5 cm X shift from 0.838 to 0.914 in 3.
 
 Task 2 reports measurements and attributes no cause.
 [diagnose_metrics.py](diagnose_metrics.py) adds the diagnosis:
@@ -114,7 +119,8 @@ Task 2 reports measurements and attributes no cause.
 
 Without `--inject` the loop repairs the scene as given, and `--reference DIR`
 replaces the rendered reference with the masks in `DIR` (`000000.png`,
-`000193.png`). Together they run the loop on a real reconstruction against
+`000193.png`; one mask per source frame, named by frame number). Together they
+run the loop on a real reconstruction against
 independent masks:
 
 ```bash
@@ -291,15 +297,17 @@ nothing about a full reconstruction and is not comparable with EXP-002/003.
 
 The skill applies only to objects with masks under
 `references/object_masks/<scene_id>/<object_id>/`; these masks are a given
-input of the experiment. The Task 2 renderer accepts only `desk_front_1` with
-its EXP-002 part names, so the tool works on EXP-002 scenes, not yet on a fresh
-reconstruction where the agent names objects itself.
+input of the experiment. `repair_object.py` accepts any object ID; the frames
+scored are those of the reference masks. With `--views DIR` it works on any
+reconstruction whose source views and cameras are prepared in `DIR`; without it,
+on an AHa-3D TUM reconstruction (`--baseline-root`).
 
 ## Status
 
 Done: feedback format, policy, Blender apply step, mock verifier, automatic
 loop, Task 2 silhouette verifier adapter with diagnosis rules, controlled
-silhouette runs on `desk_front_1`, one repair run against manual source masks.
+silhouette runs on `desk_front_1` and `chair_front_guest`, one repair run against
+manual source masks; any object and prepared views (`--object-id`, `--views`).
 
 Open:
 

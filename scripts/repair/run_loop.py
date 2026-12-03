@@ -12,13 +12,14 @@ scene as given. Needs Blender: pass --blender, set BLENDER_BIN, or have
 --verifier selects who judges a candidate:
 
     mock        object boxes against the clean scene's boxes (knows the answer)
-    silhouette  the Task 2 geometric verifier: rendered masks of desk_front_1 in
-                source frames 0 and 193 against masks rendered from the clean
-                scene. Only EXP-002 v6 is supported; set
-                GEOMETRIC_VERIFIER_BASELINE_ROOT (see silhouette_verifier.py).
-                --source defaults to the archived whitebox_v6.blend.
-                --reference DIR scores against the masks in DIR (000000.png,
-                000193.png) instead, for example manual source masks.
+    silhouette  the Task 2 geometric verifier: rendered masks of one object
+                (--object-id, default desk_front_1) against masks rendered from
+                the clean scene. Views come from --views DIR (a prepared views
+                directory) or the EXP-002 archive under
+                GEOMETRIC_VERIFIER_BASELINE_ROOT (see silhouette_verifier.py);
+                with the archive, --source defaults to whitebox_v6.blend.
+                --reference DIR scores against the masks in DIR (one NNNNNN.png
+                per source frame) instead, for example manual source masks.
 
 --mode sets how much of the diagnosis reaches the policy: `sized` (error type
 and correction size), `typed` (type only) or `score-only`.
@@ -101,22 +102,26 @@ def find_blender(explicit=None):
     return blender
 
 
-def mock_judge(backend, mode, pass_iou, reference=None):
+def mock_judge(backend, mode, pass_iou, reference=None, **_):
     truth = backend.boxes("source/room.blend", "truth.json")
     return (lambda scene, verify_dir, boxes: mock_verifier.verify(truth, boxes, mode, pass_iou),
             mock_verifier.NAME)
 
 
-def silhouette_judge(backend, mode, pass_iou, reference=None):
+def silhouette_judge(backend, mode, pass_iou, reference=None, object_id=None, views=None):
     diagnose = {"sized": diagnose_metrics.diagnose,
                 "typed": lambda views: diagnose_metrics.diagnose(views, sizes=False),
                 "score-only": silhouette_verifier.no_diagnosis}[mode]
     verifier = silhouette_verifier.SilhouetteVerifier(
-        backend.blender, backend.run_dir / "prepared", pass_iou=pass_iou, diagnose=diagnose)
+        backend.blender, backend.run_dir / "prepared", pass_iou=pass_iou, diagnose=diagnose,
+        object_id=object_id or silhouette_verifier.OBJECT_ID, views=views)
     if reference:
+        frames = silhouette_verifier.mask_frames(reference)
+        if not frames:
+            raise ValueError(f"no reference masks (NNNNNN.png) in {reference}")
         verifier.reference_dir = backend.run_dir / "reference"
         verifier.reference_dir.mkdir()
-        for frame in silhouette_verifier.FRAMES:
+        for frame in frames:
             name = silhouette_verifier.mask_name(frame)
             shutil.copyfile(Path(reference) / name, verifier.reference_dir / name)
     else:
@@ -135,7 +140,8 @@ def default_source():
 
 
 def run(source, inject, out, mode="sized", blender=None, pass_iou=None,
-        limits=policy.Limits(), rule=policy.StopRule(), verifier="mock", reference=None):
+        limits=policy.Limits(), rule=policy.StopRule(), verifier="mock", reference=None,
+        object_id=None, views=None):
     """Inject (if a plan is given), repair and log one run. Returns the log dictionary."""
     if verifier not in VERIFIERS:
         raise ValueError(f"verifier must be one of {VERIFIERS}")
@@ -156,7 +162,8 @@ def run(source, inject, out, mode="sized", blender=None, pass_iou=None,
 
     backend = BlenderBackend(blender, out, verifier=None)
     judge = mock_judge if verifier == "mock" else silhouette_judge
-    backend.verifier, verifier_name = judge(backend, mode, pass_iou, reference)
+    backend.verifier, verifier_name = judge(backend, mode, pass_iou, reference,
+                                            object_id=object_id, views=views)
     start = backend.apply("source/room.blend", plan, "candidate-000") if plan else "source/room.blend"
     log = loop.run_loop(backend, start, limits, rule)
 
@@ -195,12 +202,15 @@ def main(argv=None):
     parser.add_argument("--pass-iou", type=float,
                         help="pass score; default 0.95 (mock) or 0.90 (silhouette)")
     parser.add_argument("--max-verifications", type=int, default=policy.StopRule().max_verifications)
+    parser.add_argument("--object-id", help="object to verify (silhouette verifier; default desk_front_1)")
+    parser.add_argument("--views", type=Path, help="prepared views directory (silhouette verifier)")
     parser.add_argument("--blender")
     args = parser.parse_args(argv)
     try:
         log = run(args.source, args.inject, args.out, args.mode, args.blender, args.pass_iou,
                   rule=policy.StopRule(max_verifications=args.max_verifications),
-                  verifier=args.verifier, reference=args.reference)
+                  verifier=args.verifier, reference=args.reference,
+                  object_id=args.object_id, views=args.views)
     except (RuntimeError, OSError, ValueError) as error:
         print(f"run_loop: {error}", file=sys.stderr)
         return 1

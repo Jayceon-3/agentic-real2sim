@@ -15,10 +15,14 @@ the scene as given, then writes into NEW_DIR:
 The source scene is never modified. Only uniform scale and translation of the
 object are corrected; objects resting on it move with it.
 
-MASK_DIR holds the reference masks 000000.png and 000193.png. The verifier
-reads the reconstruction's cameras and cached frames from --baseline-root
-(default: the current directory, or GEOMETRIC_VERIFIER_BASELINE_ROOT), which
-must contain runs/tum_office/reference32/. It supports `desk_front_1` only.
+--object-id is the authored `instance_id` of the object. MASK_DIR holds one
+reference mask per source frame, named by the zero-padded frame number
+(000000.png, 000193.png); those frames are scored. The cameras and source
+frames come from --views DIR, a prepared views directory (views.json,
+source_frames/ and the cameras.json it names). Without --views they come from
+an AHa-3D TUM reconstruction under --baseline-root (default: the current
+directory, or GEOMETRIC_VERIFIER_BASELINE_ROOT), which must contain
+runs/tum_office/reference32/.
 Needs numpy, Pillow, jsonschema and Blender (--blender or BLENDER_BIN).
 """
 import argparse
@@ -40,7 +44,7 @@ NOTE = ("Only uniform scale and translation were tried. A remaining gap can come
 
 def view_scores(feedback):
     metrics = feedback["objects"][0].get("metrics", {})
-    return {str(frame): metrics.get(f"iou_f{frame}") for frame in silhouette_verifier.FRAMES}
+    return {key[len("iou_f"):]: value for key, value in metrics.items() if key.startswith("iou_f")}
 
 
 def build_report(log, feedbacks, object_id, repaired_scene):
@@ -71,23 +75,37 @@ def build_report(log, feedbacks, object_id, repaired_scene):
     }
 
 
+def check_views(views, frames):
+    """The prepared views directory must cover every reference frame."""
+    manifest = Path(views) / "views.json"
+    if not manifest.is_file():
+        raise ValueError(f"no views.json in {views}")
+    prepared = {v["source_frame"] for v in json.loads(manifest.read_text())["views"]}
+    missing = sorted(set(frames) - prepared)
+    if missing:
+        raise ValueError(f"reference frames {missing} are not among the prepared views in {views}")
+
+
 def run(scene, object_id, reference, out, baseline_root=None, blender=None,
-        max_verifications=policy.StopRule().max_verifications):
-    if object_id != silhouette_verifier.OBJECT_ID:
-        raise ValueError(f"only {silhouette_verifier.OBJECT_ID!r} is supported, not {object_id!r}")
+        max_verifications=policy.StopRule().max_verifications, views=None):
     scene, reference, out = Path(scene).resolve(), Path(reference).resolve(), Path(out).resolve()
-    for frame in silhouette_verifier.FRAMES:
-        if not (reference / silhouette_verifier.mask_name(frame)).is_file():
-            raise ValueError(f"reference mask missing: {reference / silhouette_verifier.mask_name(frame)}")
-    root = Path(baseline_root or os.environ.get("GEOMETRIC_VERIFIER_BASELINE_ROOT") or Path.cwd()).resolve()
-    if not (root / "runs/tum_office/reference32/alignment/cameras.json").is_file():
-        raise ValueError(f"no reconstruction cameras under {root}; pass --baseline-root")
+    frames = silhouette_verifier.mask_frames(reference)
+    if not frames:
+        raise ValueError(f"no reference masks (NNNNNN.png) in {reference}")
+    if views:
+        views = Path(views).resolve()
+        check_views(views, frames)
+    else:
+        root = Path(baseline_root or os.environ.get("GEOMETRIC_VERIFIER_BASELINE_ROOT") or Path.cwd()).resolve()
+        if not (root / "runs/tum_office/reference32/alignment/cameras.json").is_file():
+            raise ValueError(f"no reconstruction cameras under {root}; pass --views or --baseline-root")
+        os.environ["GEOMETRIC_VERIFIER_BASELINE_ROOT"] = str(root)
     if out.exists():
         raise ValueError(f"output already exists: {out}")
-    os.environ["GEOMETRIC_VERIFIER_BASELINE_ROOT"] = str(root)
 
     log = run_loop.run(scene, None, out / "loop", blender=blender, verifier="silhouette",
-                       reference=reference, rule=policy.StopRule(max_verifications=max_verifications))
+                       reference=reference, rule=policy.StopRule(max_verifications=max_verifications),
+                       object_id=object_id, views=views)
     feedbacks = [json.loads(p.read_text()) for p in sorted((out / "loop").glob("verify-*/feedback.json"))]
     report = build_report(log, feedbacks, object_id, out / "repaired.blend")
     if report["improved"]:
@@ -102,13 +120,14 @@ def main(argv=None):
     parser.add_argument("--object-id", required=True)
     parser.add_argument("--reference", type=Path, required=True, help="directory of reference masks")
     parser.add_argument("--out", type=Path, required=True, help="new directory for the results")
-    parser.add_argument("--baseline-root", type=Path, help="directory holding runs/tum_office/reference32")
+    parser.add_argument("--views", type=Path, help="prepared views directory (views.json, source_frames/)")
+    parser.add_argument("--baseline-root", type=Path, help="TUM reconstruction holding runs/tum_office/reference32")
     parser.add_argument("--max-verifications", type=int, default=policy.StopRule().max_verifications)
     parser.add_argument("--blender")
     args = parser.parse_args(argv)
     try:
         report = run(args.scene, args.object_id, args.reference, args.out, args.baseline_root,
-                     args.blender, args.max_verifications)
+                     args.blender, args.max_verifications, args.views)
     except (RuntimeError, OSError, ValueError) as error:
         print(f"repair_object: {error}", file=sys.stderr)
         return 1

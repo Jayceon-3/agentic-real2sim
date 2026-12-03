@@ -8,14 +8,21 @@ Task 2 reports measurements only; the diagnoses come from diagnose_metrics.py.
     python3 scripts/repair/silhouette_verifier.py --scene CANDIDATE.blend \\
         --reference REFERENCE_DIR --out NEW_DIR
 
-REFERENCE_DIR holds one binary PNG per frame (000000.png, 000193.png): either
-masks rendered from a trusted scene (`--render-reference`) or independent
-manual source masks. The score is the equal-view mean silhouette IoU.
+REFERENCE_DIR holds one binary PNG per source frame, named by the zero-padded
+frame number (000000.png, 000193.png): either masks rendered from a trusted
+scene (`--render-reference`) or independent manual source masks. The frames
+scored are those with a reference mask. The score is the equal-view mean
+silhouette IoU.
 
-The Task 2 component currently supports `desk_front_1` in EXP-002 v6 with source
-frames 0 and 193, and reads the archived cameras and cached frames. Set
-GEOMETRIC_VERIFIER_BASELINE_ROOT to the EXP-002 `worktree_outputs` directory
-(see scripts/geometric_verifier/README.md) and BLENDER_BIN to Blender.
+--object-id names the authored `instance_id` root of the object (default
+desk_front_1). The source views come from one of:
+
+    --views DIR   a prepared views directory (views.json, source_frames/ and the
+                  cameras.json it names), for any reconstruction
+    (default)     the EXP-002 archive: set GEOMETRIC_VERIFIER_BASELINE_ROOT to its
+                  `worktree_outputs` directory (scripts/geometric_verifier/README.md)
+
+Set BLENDER_BIN to Blender or pass --blender.
 """
 import argparse
 import json
@@ -32,7 +39,7 @@ import diagnose_metrics  # noqa: E402
 import feedback as feedback_schema  # noqa: E402
 
 NAME, VERSION = "task2-silhouette", "1"
-OBJECT_ID = "desk_front_1"
+OBJECT_ID = "desk_front_1"  # default object and frames: the EXP-002 v6 study
 FRAMES = (0, 193)
 PASS_IOU = 0.90  # Task 2's development-only cutoff on mean IoU against rendered references
 VIEW_METRICS = {  # feedback metric name -> key in score_masks output
@@ -53,6 +60,12 @@ def _task2():
 
 def mask_name(frame):
     return f"{frame:06d}.png"
+
+
+def mask_frames(directory):
+    """Source frames that have a mask in `directory` (files named NNNNNN.png)."""
+    return sorted(int(p.stem) for p in Path(directory).glob("*.png")
+                  if p.stem.isdigit() and p.name == mask_name(int(p.stem)))
 
 
 def score_views(reference_dir, rendered_dir, frames=FRAMES):
@@ -104,19 +117,40 @@ class SilhouetteVerifier:
     """Runs the Task 2 renderer on candidate scenes and scores them."""
 
     def __init__(self, blender, prepared_dir, reference_dir=None, pass_iou=PASS_IOU,
-                 diagnose=diagnose_metrics.diagnose, baseline_root=None):
+                 diagnose=diagnose_metrics.diagnose, baseline_root=None,
+                 object_id=OBJECT_ID, frames=None, views=None):
+        """`views` is an already prepared views directory; without it the EXP-002
+        archive under `baseline_root` is prepared into `prepared_dir`. `frames`
+        defaults to the frames of the reference masks, else FRAMES."""
         self.blender = str(blender)
-        self.prepared_dir = Path(prepared_dir).resolve()
+        self.views = Path(views).resolve() if views else None
+        self.prepared_dir = self.views or Path(prepared_dir).resolve()
         self.reference_dir = Path(reference_dir).resolve() if reference_dir else None
         self.pass_iou, self.diagnose = pass_iou, diagnose
+        self.object_id = object_id
+        self._frames = tuple(frames) if frames else None
         self.baseline_root = baseline_root or os.environ.get("GEOMETRIC_VERIFIER_BASELINE_ROOT")
-        if not self.baseline_root:
-            raise RuntimeError("set GEOMETRIC_VERIFIER_BASELINE_ROOT to the EXP-002 "
-                               "worktree_outputs directory (scripts/geometric_verifier/README.md)")
+        if self.views is not None:
+            if not (self.views / "views.json").is_file():
+                raise RuntimeError(f"no views.json in {self.views}")
+        elif not self.baseline_root:
+            raise RuntimeError("pass a prepared views directory, or set GEOMETRIC_VERIFIER_BASELINE_ROOT "
+                               "to the EXP-002 worktree_outputs directory (scripts/geometric_verifier/README.md)")
+
+    @property
+    def frames(self):
+        if self._frames:
+            return self._frames
+        found = mask_frames(self.reference_dir) if self.reference_dir else []
+        if not found and self.views:
+            found = [v["source_frame"] for v in
+                     json.loads((self.views / "views.json").read_text())["views"]]
+        return tuple(found) or FRAMES
 
     def _run(self, what, command, run_root):
-        env = {**os.environ, "GEOMETRIC_VERIFIER_BASELINE_ROOT": str(self.baseline_root),
-               "GEOMETRIC_VERIFIER_RUN_ROOT": str(run_root), "BLENDER_BIN": self.blender}
+        env = {**os.environ, "GEOMETRIC_VERIFIER_RUN_ROOT": str(run_root), "BLENDER_BIN": self.blender}
+        if self.baseline_root:
+            env["GEOMETRIC_VERIFIER_BASELINE_ROOT"] = str(self.baseline_root)
         done = subprocess.run(command, capture_output=True, text=True, env=env)
         if done.returncode != 0:
             tail = "\n".join((done.stdout + done.stderr).strip().splitlines()[-8:])
@@ -127,8 +161,9 @@ class SilhouetteVerifier:
         """Extract the source frames and view manifest the Task 2 renderer checks against."""
         if not (self.prepared_dir / "views.json").is_file():
             self.prepared_dir.mkdir(parents=True, exist_ok=True)
-            self._run("prepare_views.py", [sys.executable, "-B", str(TASK2 / "prepare_views.py")],
-                      self.prepared_dir)
+            self._run("prepare_views.py", [sys.executable, "-B", str(TASK2 / "prepare_views.py"),
+                                           "--frames", ",".join(map(str, self.frames)),
+                                           "--object-id", self.object_id], self.prepared_dir)
         return self.prepared_dir
 
     def render(self, scene, out_dir):
@@ -140,10 +175,14 @@ class SilhouetteVerifier:
         out_dir.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(self.prepared_dir / "views.json", out_dir / "views.json")
         shutil.copytree(self.prepared_dir / "source_frames", out_dir / "source_frames")
-        self._run("render_masks_blender.py", [self.blender, "--background", "--factory-startup", "--disable-autoexec",
+        command = [self.blender, "--background", "--factory-startup", "--disable-autoexec",
                    "--python-exit-code", "1", "--python", str(TASK2 / "render_masks_blender.py"),
-                   "--", "--scene", str(Path(scene).resolve()), "--object-id", OBJECT_ID,
-                   "--frames", ",".join(map(str, FRAMES)), "--out", str(out_dir)], out_dir)
+                   "--", "--scene", str(Path(scene).resolve()), "--object-id", self.object_id,
+                   "--frames", ",".join(map(str, self.frames)), "--out", str(out_dir)]
+        cameras = json.loads((self.prepared_dir / "views.json").read_text()).get("cameras")
+        if cameras and Path(cameras).is_file():
+            command += ["--cameras", str(Path(cameras).resolve())]
+        self._run("render_masks_blender.py", command, out_dir)
         return out_dir / "rendered_masks"
 
     def verify(self, scene, out_dir, revision=None):
@@ -151,8 +190,9 @@ class SilhouetteVerifier:
         if self.reference_dir is None:
             raise RuntimeError("no reference masks: pass reference_dir or render them first")
         rendered = self.render(scene, out_dir)
-        views, aggregate = score_views(self.reference_dir, rendered)
-        return to_feedback(scene, views, aggregate, self.pass_iou, self.diagnose, revision=revision)
+        views, aggregate = score_views(self.reference_dir, rendered, self.frames)
+        return to_feedback(scene, views, aggregate, self.pass_iou, self.diagnose,
+                           object_id=self.object_id, revision=revision)
 
 
 def find_blender(explicit=None):
@@ -169,14 +209,19 @@ def main(argv=None):
     parser.add_argument("--reference", type=Path, help="directory of reference masks")
     parser.add_argument("--render-reference", action="store_true",
                         help="only render --scene's masks into --out, for use as a reference")
+    parser.add_argument("--object-id", default=OBJECT_ID, help="authored instance_id of the object")
+    parser.add_argument("--frames", help="comma-separated source frames; default: those of --reference")
+    parser.add_argument("--views", type=Path, help="prepared views directory (views.json, source_frames/)")
     parser.add_argument("--pass-iou", type=float, default=PASS_IOU)
     parser.add_argument("--blender")
     args = parser.parse_args(argv)
+    frames = [int(f) for f in args.frames.split(",")] if args.frames else None
     try:
         if args.out.exists():
             raise RuntimeError(f"output already exists: {args.out}")
         verifier = SilhouetteVerifier(find_blender(args.blender), args.out / "prepared",
-                                      args.reference, args.pass_iou)
+                                      args.reference, args.pass_iou, object_id=args.object_id,
+                                      frames=frames, views=args.views)
         if args.render_reference:
             print(f"silhouette_verifier: reference masks -> {verifier.render(args.scene, args.out)}")
             return 0
