@@ -70,14 +70,19 @@ class RefusalTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             masks = Path(tmp) / "masks"
             masks.mkdir()
-            self.assertIn("only 'desk_front_1'", self.refuse(
+            self.assertIn("no reference masks", self.refuse(
                 tmp, "--object-id", "chair", "--reference", str(masks)))
-            self.assertIn("reference mask missing", self.refuse(
-                tmp, "--object-id", "desk_front_1", "--reference", str(masks)))
             for name in ("000000.png", "000193.png"):
                 (masks / name).write_bytes(b"")
             self.assertIn("no reconstruction cameras", self.refuse(
-                tmp, "--object-id", "desk_front_1", "--reference", str(masks), "--baseline-root", tmp))
+                tmp, "--object-id", "chair", "--reference", str(masks), "--baseline-root", tmp))
+            views = Path(tmp) / "views"
+            views.mkdir()
+            self.assertIn("no views.json", self.refuse(
+                tmp, "--object-id", "chair", "--reference", str(masks), "--views", str(views)))
+            (views / "views.json").write_text(json.dumps({"views": [{"source_frame": 0}]}))
+            self.assertIn("reference frames [193]", self.refuse(
+                tmp, "--object-id", "chair", "--reference", str(masks), "--views", str(views)))
 
 
 @unittest.skipUnless(BLENDER and BASELINE and SCENE.is_file(),
@@ -102,6 +107,35 @@ class ArchivedSceneTest(unittest.TestCase):
             self.assertFalse((tmp / "out/repaired.blend").exists())
             self.assertIn("keep the original scene", done.stdout)
         self.assertEqual(hashlib.sha256(SCENE.read_bytes()).hexdigest(), before)
+
+    def test_ignore_regions_reach_the_loop(self):
+        """A reference mask damaged inside its ignore region still scores 1.0 in the loop."""
+        import numpy as np
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            made = subprocess.run([sys.executable, str(SCRIPT.parent / "silhouette_verifier.py"),
+                                   "--scene", str(SCENE), "--out", str(tmp / "ref"),
+                                   "--render-reference", "--blender", BLENDER], capture_output=True, text=True)
+            self.assertEqual(made.returncode, 0, made.stderr)
+            masks = tmp / "ref/rendered_masks"
+            with Image.open(masks / "000000.png") as image:
+                mask = np.asarray(image.convert("L")).copy()
+            columns = np.flatnonzero(mask.any(axis=0))
+            middle = int(columns[len(columns) // 2])
+            ignore = np.zeros_like(mask)
+            ignore[:, :middle] = 255
+            self.assertGreater(int(mask[:, :middle].sum()), 0)
+            mask[:, :middle] = 0  # the annotation loses the left half of the desk...
+            Image.fromarray(mask).save(masks / "000000.png")
+            (masks / "ignore").mkdir()
+            Image.fromarray(ignore).save(masks / "ignore/000000.png")  # ...which is not scored
+
+            report = repair_object.run(SCENE, "desk_front_1", masks, tmp / "out",
+                                       baseline_root=BASELINE, blender=BLENDER)
+            self.assertEqual((report["score_before"], report["improved"], report["verifications"]),
+                             (1.0, False, 1))
+            self.assertTrue((tmp / "out/loop/reference/ignore/000000.png").is_file())
 
 
 if __name__ == "__main__":

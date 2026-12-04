@@ -86,11 +86,11 @@ python -B scripts/geometric_verifier/validate_masks.py
 ```bash
 "$BLENDER_BIN" --background --factory-startup --disable-autoexec \
   --python-exit-code 1 --python scripts/geometric_verifier/render_masks_blender.py \
-  -- --frames 0 --self-test
+  -- --frames 0 --self-test --check-archived-desk
 # Inspect the nonempty mask and report, then render the second view.
 "$BLENDER_BIN" --background --factory-startup --disable-autoexec \
   --python-exit-code 1 --python scripts/geometric_verifier/render_masks_blender.py \
-  -- --frames 193
+  -- --frames 193 --check-archived-desk
 python -B scripts/geometric_verifier/diagnose_masks.py
 python -B scripts/geometric_verifier/validate_rendered_masks.py
 ```
@@ -102,6 +102,16 @@ OpenCV camera axes are converted with `c2w @ diag(1,-1,-1,1)`. JSON K uses
 integer-index pixel centers; Blender boundary principal points add 0.5 exactly
 once. No extra world transform is applied. Projection tests include off-center K.
 Masks preserve holes and disconnected regions without contour simplification.
+
+### Other objects and scenes
+
+The renderer is not limited to the development case. `--object-id` selects any
+authored `instance_id` root; its own mesh and all descendant meshes are the
+target. `--frames` defaults to every view in `views.json`, the raster size comes
+from `cameras.json`, and `--cameras` defaults to the file named in `views.json`.
+A frame in which the object is not visible fails with "empty target
+projection". `--check-archived-desk` restores the EXP-002 v6 `desk_front_1`
+part-name and 1,128-triangle checks used by the commands above.
 
 ## Stages 3-5: evaluation, controlled sensitivity, failure analysis
 

@@ -16,7 +16,8 @@ DIR="$PROJ/experiments/$ID-$SLUG"
 mkdir -p "$DIR"
 
 commit=$(git -C "$WT" rev-parse HEAD)
-ref=$(git -C "$WT" describe --tags --always "$commit")
+# Experiment checkouts carry no tags; name the commit from the dev checkout.
+ref=$(git -C "$PROJ/third_party/aha-3d" describe --tags --always "$commit" 2>/dev/null || echo "$commit")
 if [[ -z "$(git -C "$WT" status --porcelain)" ]]; then clean=yes; else clean="NO — $(git -C "$WT" status --porcelain | wc -l) changed paths"; fi
 codex_v=$(codex --version 2>/dev/null | awk '{print $2}')
 model=$(sed -n 's/^model *= *"\(.*\)"/\1/p' ~/.codex/config.toml 2>/dev/null | head -1)

@@ -67,6 +67,7 @@ third_party/aha-3d/  Upstream baseline pinned as a Git submodule
 | 3 | Source-frame selection | [experiments/task3_frame_selection/](experiments/task3_frame_selection/README.md) | [report](experiments/task3_frame_selection/REPORT.md) |
 | 4 | Scale and placement audit | [scripts/audit_blender_placement.py](scripts/audit_blender_placement.py), [scripts/eval_pi3x_tum_ate.py](scripts/eval_pi3x_tum_ate.py) | [Task 4 scale audit](experiments/task4-scale-audit/README.md) |
 | 5 | Verifier-guided repair loop | [scripts/repair/](scripts/repair/README.md) | [repair README](scripts/repair/README.md) |
+| All | Integrated selection, repair and main comparison | [scripts/pipeline/](scripts/pipeline/README.md) | [pipeline README](scripts/pipeline/README.md#office48-result) |
 
 ## Experiment records
 

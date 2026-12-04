@@ -22,7 +22,9 @@ from mathutils.bvhtree import BVHTree
 
 from component_paths import WORKSPACE, BASELINE, DEFAULT_OUTPUT as OUTPUT, ensure_output_path
 AXIS_CONVERSION = np.diag([1., -1., -1., 1.])
-EXPECTED_PARTS = {"desk_front_1 top", "desk_front_1 apron", "desk_front_1 leg",
+# Archived EXP-002 v6 desk_front_1 geometry, checked only with --check-archived-desk.
+ARCHIVED_DESK_TRIANGLES = 1128
+ARCHIVED_DESK_PARTS = {"desk_front_1 top", "desk_front_1 apron", "desk_front_1 leg",
                   "desk_front_1 leg.001", "desk_front_1 leg.002", "desk_front_1 leg.003"}
 
 
@@ -117,10 +119,17 @@ def configure_camera(scene, row, size):
     }
 
 
-def collect_geometry(scene, root):
+def target_meshes(root):
+    """Mesh components of one authored instance: the root itself and its descendants."""
+    return {o.name for o in [root, *root.children_recursive] if o.type == "MESH"}
+
+
+def collect_geometry(scene, root, expected_parts=None, excluded=()):
+    """`excluded`: name prefixes of collections to treat as hidden from render."""
     allowed = set()
     def visit(collection, hidden=False):
-        hidden = hidden or collection.hide_render
+        hidden = (hidden or collection.hide_render
+                  or collection.name.startswith(tuple(excluded)))
         if not hidden:
             allowed.update(o.name for o in collection.objects)
         for child in collection.children:
@@ -128,8 +137,10 @@ def collect_geometry(scene, root):
     visit(scene.collection)
     meshes = sorted((o for o in scene.objects if o.type == "MESH"
                      and not o.hide_render and o.name in allowed), key=lambda o: o.name)
-    target_names = {o.name for o in root.children_recursive if o.type == "MESH"}
-    if target_names != EXPECTED_PARTS:
+    target_names = target_meshes(root)
+    if not target_names:
+        raise ValueError(f"Instance {root.name!r} has no mesh components")
+    if expected_parts is not None and target_names != expected_parts:
         raise ValueError(f"Unexpected target components: {sorted(target_names)}")
     if not target_names.issubset({o.name for o in meshes}):
         raise ValueError("Some target components are not render-visible")
@@ -225,16 +236,27 @@ def self_test(scene):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scene", type=Path, default=BASELINE / "scenes/tum_office/blender/whitebox_v6.blend")
-    parser.add_argument("--cameras", type=Path, default=BASELINE / "runs/tum_office/reference32/alignment/cameras.json")
-    parser.add_argument("--object-id", default="desk_front_1", choices=["desk_front_1"])
-    parser.add_argument("--frames", default="0,193")
+    parser.add_argument("--cameras", type=Path,
+                        help="cameras.json; default: the file named in views.json, else the EXP-002 archive")
+    parser.add_argument("--object-id", default="desk_front_1", help="authored instance_id of the target root")
+    parser.add_argument("--frames", help="comma-separated source frames; default: every prepared view")
+    parser.add_argument("--check-archived-desk", action="store_true",
+                        help="also require the archived EXP-002 v6 desk_front_1 parts and triangle count")
+    parser.add_argument("--exclude-collection", action="append", default=[], metavar="PREFIX",
+                        help="treat collections whose name starts with PREFIX as hidden, e.g. reference-only geometry (repeatable)")
     parser.add_argument("--out", type=Path, default=OUTPUT)
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    frames = [int(f) for f in args.frames.split(",")]
-    if len(set(frames)) != len(frames) or not set(frames).issubset({0,193}):
-        raise ValueError("Select unique source frames from 0 and 193")
     ensure_output_path(args.out)
+    views = json.loads((args.out / "views.json").read_text())
+    prepared_frames = [v["source_frame"] for v in views["views"]]
+    frames = [int(f) for f in args.frames.split(",")] if args.frames else prepared_frames
+    if len(set(frames)) != len(frames) or not set(frames).issubset(prepared_frames):
+        raise ValueError(f"Select unique source frames from the prepared views {prepared_frames}")
+    if args.cameras is None:
+        named = Path(views.get("cameras", ""))
+        args.cameras = (named if views.get("cameras") and named.is_file()
+                        else BASELINE / "runs/tum_office/reference32/alignment/cameras.json")
     scene_hash, cameras_hash = sha(args.scene), sha(args.cameras)
     if Path(bpy.data.filepath).resolve() != args.scene.resolve():
         bpy.ops.wm.open_mainfile(filepath=str(args.scene.resolve()), use_scripts=False)
@@ -247,15 +269,19 @@ def main():
         raise ValueError(f"Expected one authored instance_id root, found {len(roots)}")
     root = roots[0]
     cameras = json.loads(args.cameras.read_text())
-    if cameras["processed_size_wh"] != [574,434] or "OpenCV" not in cameras["convention"]:
+    size = [int(v) for v in cameras["processed_size_wh"]]
+    if len(size) != 2 or min(size) <= 0 or "OpenCV" not in cameras["convention"]:
         raise ValueError("Unexpected camera raster/convention")
-    views = json.loads((args.out / "views.json").read_text())
+    if views.get("image_size_wh", size) != size:
+        raise ValueError("Prepared views and cameras disagree on the raster size")
     if views["cameras_sha256"] != cameras_hash:
         raise ValueError("Prepared RGB provenance refers to different cameras")
     start = time.monotonic()
-    bvh, solo, face_ids, target_ids, components, transforms = collect_geometry(scene, root)
+    bvh, solo, face_ids, target_ids, components, transforms = collect_geometry(
+        scene, root, ARCHIVED_DESK_PARTS if args.check_archived_desk else None,
+        args.exclude_collection)
     target_parts = [c for c in components if c["target"]]
-    if sum(c["triangles"] for c in target_parts) != 1128:
+    if args.check_archived_desk and sum(c["triangles"] for c in target_parts) != ARCHIVED_DESK_TRIANGLES:
         raise ValueError("Evaluated desk differs from archived 1,128-triangle export")
     print(f"INSTANCE: {root.name}; {len(target_parts)} target components; {len(components)} scene meshes retained", flush=True)
     for frame in frames:
@@ -266,10 +292,10 @@ def main():
         row = rows[0]
         if sha(args.out / prepared[0]["image"]) != prepared[0]["image_sha256"]:
             raise ValueError("Prepared source RGB changed")
-        camera, camera_report = configure_camera(scene, row, [574,434])
+        camera, camera_report = configure_camera(scene, row, size)
         frame_start = time.monotonic()
         mask, hits, depth, alone = cast_pixels(bvh, solo, face_ids, target_ids, camera,
-                                              np.asarray(row["intrinsics"]), [574,434])
+                                              np.asarray(row["intrinsics"]), size)
         count = int(np.count_nonzero(mask))
         if not count:
             raise ValueError(f"Frame {frame}: empty target projection")
@@ -294,9 +320,9 @@ def main():
             "scene_sha256_after": sha(args.scene), "cameras_sha256": cameras_hash,
             "authored_instance_id": root["instance_id"], "root_name": root.name,
             "target_components": target_parts, "scene_components": components,
-            "all_geometry_occludes": True, "shader_transparency": "Opaque first-hit surfaces",
+            "all_geometry_occludes": True, "excluded_collections": args.exclude_collection, "shader_transparency": "Opaque first-hit surfaces",
             "world_transform_applied": False, "original_mesh_transforms_unchanged": True,
-            "image_size_wh": [574,434], "frame_in_blend": 1, "camera": camera_report,
+            "image_size_wh": size, "frame_in_blend": 1, "camera": camera_report,
             "target_foreground_pixels": count, "target_alone_pixels": int(alone.sum()),
             "occluded_target_pixels": int(alone.sum()) - count,
             "mask": str(destination.relative_to(args.out)), "mask_sha256": sha(destination),

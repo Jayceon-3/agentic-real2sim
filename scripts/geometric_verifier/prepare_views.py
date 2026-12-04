@@ -14,8 +14,7 @@ from component_paths import WORKSPACE, BASELINE, DEFAULT_OUTPUT
 def prepare(inputs, cameras, out, frames=(0, 193), object_id="desk_front_1"):
     inputs, cameras, out = map(Path, (inputs, cameras, out))
     camera_data = json.loads(cameras.read_text())
-    if camera_data["processed_size_wh"] != [574, 434]:
-        raise ValueError("Expected camera resolution 574 x 434")
+    width, height = (int(v) for v in camera_data["processed_size_wh"])
     if len(set(frames)) != len(frames):
         raise ValueError("Requested source-frame IDs must be unique")
     selected = []
@@ -23,8 +22,8 @@ def prepare(inputs, cameras, out, frames=(0, 193), object_id="desk_front_1"):
         ids, rgb = archive["frame_indices"], archive["rgb"]
         if ids.ndim != 1 or len(set(ids.tolist())) != len(ids):
             raise ValueError("frame_indices must be a unique one-dimensional mapping")
-        if rgb.shape != (len(ids), 434, 574, 3) or rgb.dtype != np.uint8:
-            raise ValueError("Expected uint8 RGB with shape (N, 434, 574, 3)")
+        if rgb.shape != (len(ids), height, width, 3) or rgb.dtype != np.uint8:
+            raise ValueError(f"Expected uint8 RGB with shape (N, {height}, {width}, 3)")
         for frame in frames:
             slots = np.flatnonzero(ids == frame)
             rows = [r for r in camera_data["frames"] if r["source_frame"] == frame]
@@ -58,9 +57,9 @@ def prepare(inputs, cameras, out, frames=(0, 193), object_id="desk_front_1"):
         views.append({"source_frame": frame, "array_slot": slot, "image": name,
                       "image_sha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
                       "camera": camera})
-        print(f"Frame {frame}: slot {slot} -> {destination} (574 x 434, exact RGB)")
+        print(f"Frame {frame}: slot {slot} -> {destination} ({width} x {height}, exact RGB)")
     manifest = {
-        "schema_version": 1, "object_id": object_id, "image_size_wh": [574, 434],
+        "schema_version": 1, "object_id": object_id, "image_size_wh": [width, height],
         "inputs": str(inputs.resolve()), "cameras": str(cameras.resolve()),
         "inputs_sha256": hashlib.sha256(inputs.read_bytes()).hexdigest(),
         "cameras_sha256": hashlib.sha256(cameras.read_bytes()).hexdigest(),
