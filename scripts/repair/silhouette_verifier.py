@@ -49,6 +49,7 @@ VIEW_METRICS = {  # feedback metric name -> key in score_masks output
     "recall": "recall", "centroid_dx_px": "centroid_dx_pixels",
     "centroid_dy_px": "centroid_dy_pixels", "bbox_dw_px": "bbox_width_difference_pixels",
     "bbox_dh_px": "bbox_height_difference_pixels",
+    "intersection_px": "intersection_pixels", "union_px": "union_pixels",
 }
 
 

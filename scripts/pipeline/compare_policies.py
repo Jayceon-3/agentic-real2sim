@@ -79,9 +79,14 @@ class BlenderOps:
             return {"iou": None, "error": str(error).strip().splitlines()[-1]}
         if record["status"] == "unknown":
             return {"iou": None, "error": "no view with a valid reference and rendered mask"}
-        return {"iou": record["score"],
-                "view_iou": {key[len("iou_f"):]: value for key, value
-                             in record["metrics"].items() if key.startswith("iou_f")}}
+        def per_view(name):
+            prefix = f"{name}_f"
+            return {key[len(prefix):]: value for key, value in record["metrics"].items()
+                    if key.startswith(prefix)}
+        union = per_view("union_px")
+        return {"iou": record["score"], "view_iou": per_view("iou"),
+                "intersection_px": int(sum(per_view("intersection_px").values())),
+                "union_px": int(sum(union.values()))}
 
     def select(self, candidates, object_id, masks, out):
         return select_asset.select(candidates, object_id, masks, out, views=self.views,
