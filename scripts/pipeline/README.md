@@ -2,11 +2,12 @@
 
 Tools that connect the tasks into one procedure: build each object more than
 one way (Task 1), choose between the candidates with the silhouette verifier
-(Task 2), put the chosen ones in one room and repair their placement (Task 5).
+(Task 2) and put the chosen ones in one room; placement repair (Task 5) is an
+optional step on the result.
 
 ```text
-candidate scenes ──> select_asset ──> merge_objects ──> repair_object ──> final room
- (procedural, SAM 3D)   (dev views)     (one room)        (dev views)
+candidate scenes ──> select_asset ──> merge_objects ──> final room
+ (procedural, SAM 3D)   (dev views)     (one room)        └─ repair_object (optional, dev views)
 ```
 
 Both steps score against masks of **development views** only. Quality is
@@ -16,7 +17,7 @@ reported on separate evaluation views that neither step has seen.
 | --- | --- | --- |
 | [select_asset.py](select_asset.py) | Score candidate scenes of one object, select the highest | Python + Blender, numpy, Pillow, jsonschema |
 | [../repair/repair_object.py](../repair/repair_object.py) | Repair scale and position of the selected object | same |
-| [compare_rooms.py](compare_rooms.py) | Main comparison: four whole rooms, every object scored on held-out views | same |
+| [compare_rooms.py](compare_rooms.py) | Main comparison: whole rooms, every object scored on held-out views | same |
 | [compare_policies.py](compare_policies.py) | Supporting comparison: five conditions per object, each in its own room | same |
 | [office48_views.py](office48_views.py) | Turn the Office48 five-object bundle into views, mask folders and a manifest | Python, numpy, Pillow |
 | [view_count_study.py](view_count_study.py) | Held-out IoU of repair against the number of fitting views | Python + Blender, numpy, Pillow, jsonschema |
@@ -49,41 +50,50 @@ python3 scripts/pipeline/compare_rooms.py --manifest outputs/pipeline/office48/m
 For each object the manifest names two candidate scenes (`procedural`, `sam3d`),
 a development mask folder and an evaluation mask folder; the two must not share
 a frame. The base room is the room as the reconstruction agent first built it.
-Four rooms are built from it, and every object is scored in each on its
-evaluation masks, with the other objects present:
+Rooms are built from it, and every object is scored in each on its evaluation
+masks, with the other objects present. Three rooms make the report table:
 
 | Room | Content |
 | --- | --- |
 | `base` | The base room as it is |
-| `base_repair` | The base room after `repair_object.py` on each object in turn |
 | `sam3d` | Every object replaced by its SAM 3D candidate |
-| `full` | Every object replaced by the candidate `select_asset.py` picks, then repaired in turn |
+| `select` | Every object replaced by the candidate `select_asset.py` picks |
 
-Repair handles the objects in manifest order, each in the room the previous
-repair left, and keeps a change only if the development score rose.
+Two more show what `repair_object.py` does to a room and are not table rows:
+`base_repair` and `select_repair`. Repair handles the objects in manifest order,
+each in the room the previous repair left, and keeps a change only if the
+development score rose.
+
 `results.json` holds every room's scores with the selection and repair
-summaries; `table_rows.tex` holds the four rows of the report table (one column
+summaries; `table_rows.tex` holds the three rows of the report table (one column
 per object in manifest order, their mean, then the room's pooled IoU:
 intersection pixels over union pixels summed over every object and evaluation
-view, so large objects count more). On Office48 the candidates were
-already aligned to the development views by Task 1, so repair changes the base
-room and leaves the `full` room as selected.
+view, so large objects count more).
 
 ### Office48 result
 
 Five annotated objects, SAM 3D seed 42, one run; held-out silhouette IoU with
-all objects in one room (`outputs/pipeline/rooms-002`, not in git):
+all objects in one room (`outputs/pipeline/rooms-003`, not in git):
 
 | Room | cabinet | chair | desk | operator chair | chandelier | Mean | Pooled |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `base` | 0.196 | 0.756 | 0.519 | 0.502 | 0.143 | 0.423 | 0.537 |
-| `base_repair` | 0.262 | 0.758 | 0.505 | 0.511 | 0.157 | 0.439 | 0.547 |
 | `sam3d` | 0.300 | 0.877 | 0.545 | 0.659 | 0.206 | 0.517 | 0.615 |
-| `full` | 0.300 | 0.877 | 0.545 | 0.659 | 0.253 | 0.527 | 0.628 |
+| `select` | 0.300 | 0.877 | 0.545 | 0.659 | 0.253 | 0.527 | 0.628 |
 
 Selection takes the SAM 3D candidate for four objects and the procedural one for
-the chandelier. Repair keeps a change on all five objects of the base room and
-on none of the `full` room.
+the chandelier.
+
+Repair, outside the table:
+
+| Room | cabinet | chair | desk | operator chair | chandelier | Mean | Pooled |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `base_repair` | 0.262 | 0.758 | 0.505 | 0.511 | 0.157 | 0.439 | 0.547 |
+| `select_repair` | 0.300 | 0.877 | 0.545 | 0.659 | 0.253 | 0.527 | 0.628 |
+
+It keeps a change on all five objects of the base room and on none of the
+selected room, whose candidates Task 1 had already aligned to the same
+development views.
 
 ### Per object, each in its own room
 
