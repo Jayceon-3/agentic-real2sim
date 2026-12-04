@@ -1,12 +1,12 @@
 # Integrated pipeline: select, verify, repair
 
-Tools that connect the tasks into one object-level procedure: build an object
-more than one way (Task 1), choose between the candidates with the silhouette
-verifier (Task 2), then repair the chosen one (Task 5).
+Tools that connect the tasks into one procedure: build each object more than
+one way (Task 1), choose between the candidates with the silhouette verifier
+(Task 2), put the chosen ones in one room and repair their placement (Task 5).
 
 ```text
-candidate scenes ──> select_asset ──> repair_object ──> final scene
- (procedural, SAM 3D)   (dev views)     (dev views)
+candidate scenes ──> select_asset ──> merge_objects ──> repair_object ──> final room
+ (procedural, SAM 3D)   (dev views)     (one room)        (dev views)
 ```
 
 Both steps score against masks of **development views** only. Quality is
@@ -16,7 +16,8 @@ reported on separate evaluation views that neither step has seen.
 | --- | --- | --- |
 | [select_asset.py](select_asset.py) | Score candidate scenes of one object, select the highest | Python + Blender, numpy, Pillow, jsonschema |
 | [../repair/repair_object.py](../repair/repair_object.py) | Repair scale and position of the selected object | same |
-| [compare_policies.py](compare_policies.py) | Main comparison: five conditions per object, scored on held-out views | same |
+| [compare_rooms.py](compare_rooms.py) | Main comparison: four whole rooms, every object scored on held-out views | same |
+| [compare_policies.py](compare_policies.py) | Supporting comparison: five conditions per object, each in its own room | same |
 | [office48_views.py](office48_views.py) | Turn the Office48 five-object bundle into views, mask folders and a manifest | Python, numpy, Pillow |
 | [view_count_study.py](view_count_study.py) | Held-out IoU of repair against the number of fitting views | Python + Blender, numpy, Pillow, jsonschema |
 | [merge_objects.py](merge_objects.py) | Collect the chosen objects from their rooms into one room | Blender |
@@ -41,12 +42,39 @@ is missing or not visible is recorded with its error and never selected.
 ## Main comparison
 
 ```bash
-python3 scripts/pipeline/compare_policies.py --manifest manifest.json --out outputs/pipeline/main-001
+python3 scripts/pipeline/compare_rooms.py --manifest outputs/pipeline/office48/manifest.json \
+    --base /path/to/furnished-v006/room.blend --out outputs/pipeline/rooms-001
 ```
 
 For each object the manifest names two candidate scenes (`procedural`, `sam3d`),
 a development mask folder and an evaluation mask folder; the two must not share
-a frame. Five conditions produce a final scene, and each final scene is scored
+a frame. The base room is the room as the reconstruction agent first built it.
+Four rooms are built from it, and every object is scored in each on its
+evaluation masks, with the other objects present:
+
+| Room | Content |
+| --- | --- |
+| `base` | The base room as it is |
+| `base_repair` | The base room after `repair_object.py` on each object in turn |
+| `sam3d` | Every object replaced by its SAM 3D candidate |
+| `full` | Every object replaced by the candidate `select_asset.py` picks, then repaired in turn |
+
+Repair handles the objects in manifest order, each in the room the previous
+repair left, and keeps a change only if the development score rose.
+`results.json` holds every room's scores with the selection and repair
+summaries; `table_rows.tex` holds the four rows of the report table (one column
+per object in manifest order, then the mean). On Office48 the candidates were
+already aligned to the development views by Task 1, so repair changes the base
+room and leaves the `full` room as selected.
+
+### Per object, each in its own room
+
+```bash
+python3 scripts/pipeline/compare_policies.py --manifest manifest.json --out outputs/pipeline/main-001
+```
+
+This earlier comparison scores each object in its candidate rooms, without
+merging. Five conditions produce a final scene, and each final scene is scored
 once on the evaluation masks:
 
 | Condition | Final scene |
@@ -105,10 +133,9 @@ blender -b base/room.blend --python scripts/pipeline/merge_objects.py -- \
 Each taken object replaces the object with the same `instance_id` in the base
 room, keeping its parts, materials and world placement; `merge_log.json` records
 the sources. Nothing else in the base room changes: an object resting on a
-replaced one stays where the base room had it. The merged room is for
-presentation. Scores in the comparison come from the per-object rooms, and
-objects can occlude each other differently once merged, so score the merged
-room again before quoting a number for it.
+replaced one stays where the base room had it. `compare_rooms.py` builds and
+scores its rooms this way. Objects occlude each other differently once merged,
+so a merged room's scores differ from those of the per-object rooms.
 
 ## Use by the reconstruction agent
 
