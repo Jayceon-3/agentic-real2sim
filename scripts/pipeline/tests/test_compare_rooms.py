@@ -91,27 +91,28 @@ class CompareRoomsTest(unittest.TestCase):
         # Repairs chain: the lamp is repaired in the room the chair repair left.
         self.assertEqual(rooms["base_repair"]["scene"], base + "+chair+lamp")
         self.assertIn(("repair", base + "+chair", "id/lamp", "dev"), self.ops.calls)
-        self.assertEqual((rooms["full"]["scene"], rooms["full"]["selected_room"]),
-                         ("/rooms/selected+lamp", "/rooms/selected"))
-        self.assertEqual([r["improved"] for r in rooms["full"]["repairs"]], [False, True])
+        self.assertEqual((rooms["select"]["scene"], rooms["select_repair"]["scene"]),
+                         ("/rooms/selected", "/rooms/selected+lamp"))
+        self.assertEqual([r["improved"] for r in rooms["select_repair"]["repairs"]], [False, True])
         # Repair never sees evaluation masks.
         self.assertTrue(all(call[3] == "dev" for call in self.ops.calls if call[0] == "repair"))
 
         self.assertAlmostEqual(rooms["base"]["mean_eval_iou"], 0.4)
         self.assertAlmostEqual(rooms["base_repair"]["mean_eval_iou"], 0.45)
         self.assertAlmostEqual(rooms["sam3d"]["mean_eval_iou"], 0.6)
-        self.assertAlmostEqual(rooms["full"]["objects"]["lamp"]["eval"]["iou"], 0.75)
-        self.assertAlmostEqual(rooms["full"]["mean_eval_iou"], 0.725)
+        self.assertAlmostEqual(rooms["select"]["mean_eval_iou"], 0.7)
+        self.assertAlmostEqual(rooms["select_repair"]["objects"]["lamp"]["eval"]["iou"], 0.75)
+        self.assertAlmostEqual(rooms["select_repair"]["mean_eval_iou"], 0.725)
         # Pooled over pixels: (0.70 * 1000 + 0.75 * 3000) / 4000.
-        self.assertAlmostEqual(rooms["full"]["room_eval_iou"], 0.7375)
+        self.assertAlmostEqual(rooms["select_repair"]["room_eval_iou"], 0.7375)
         self.assertAlmostEqual(rooms["base"]["room_eval_iou"], 0.4)
         self.assertEqual(json.loads((out / "results.json").read_text()), results)
 
         rows = (out / "table_rows.tex").read_text().splitlines()
-        self.assertEqual(len(rows), 1 + len(cr.ROOMS))
-        self.assertEqual(rows[1], r"1 & AHa-3D room &  &  &  & 0.400 & 0.400 & 0.400 & 0.400 \\")
-        self.assertEqual(rows[4], r"4 & + selection and repair (full) & \checkmark & \checkmark & "
-                                  r"\checkmark & 0.700 & 0.750 & 0.725 & 0.738 \\")
+        self.assertEqual(len(rows), 1 + len(cr.TABLE))  # repaired rooms are not table rows
+        self.assertEqual(rows[1], r"1 & AHa-3D room &  &  & 0.400 & 0.400 & 0.400 & 0.400 \\")
+        self.assertEqual(rows[3], r"3 & + verifier selection (full) & \checkmark & \checkmark & "
+                                  r"0.700 & 0.700 & 0.700 & 0.700 \\")
 
     def test_refusals(self):
         with self.assertRaisesRegex(ValueError, "no base room"):
