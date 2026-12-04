@@ -67,8 +67,22 @@ REC="$(cd -- "$REC" && pwd -P)"
 CH="$REC/codex-home"
 [[ ! -e "$CH" ]] || { echo "$CH exists; use a new --record directory" >&2; exit 1; }
 mkdir -p "$CH"
-cp "$H/.codex/auth.json" "$CH/auth.json"
+finish() {
+  # Keep the host login valid if Codex refreshed its token during the run.
+  if [[ -f "$CH/auth.json" ]] && ! cmp -s "$CH/auth.json" "$H/.codex/auth.json"; then
+    if [[ "$(sha256sum "$H/.codex/auth.json" | cut -d' ' -f1)" == "$auth_at_start" ]]; then
+      cp "$CH/auth.json" "$H/.codex/auth.json"
+    else
+      echo "Warning: ~/.codex/auth.json changed on the host during the run; kept the host copy." >&2
+    fi
+  fi
+  # The record is shared with the team; it must not carry the login token.
+  rm -f "$CH/auth.json"
+  echo "Codex home of this run: $CH" >&2
+}
 auth_at_start="$(sha256sum "$H/.codex/auth.json" | cut -d' ' -f1)"
+trap finish EXIT  # also when the run is interrupted
+cp "$H/.codex/auth.json" "$CH/auth.json"
 # Top-level settings only (model, reasoning effort, ...); tables such as
 # [projects."..."] and [tui] are left out.
 awk '/^\[/{exit} /^[A-Za-z_][A-Za-z0-9_]* *=/' "$H/.codex/config.toml" > "$CH/config.toml"
@@ -101,16 +115,4 @@ docker run --rm "${tty[@]}" --gpus all --init \
   -v "$CH:$H/.codex" \
   -v "$H/.cache/huggingface:$H/.cache/huggingface" \
   -w "$WT" "$IMAGE" "${@:-bash}" || status=$?
-
-# Keep the host login valid if Codex refreshed its token during the run.
-if ! cmp -s "$CH/auth.json" "$H/.codex/auth.json"; then
-  if [[ "$(sha256sum "$H/.codex/auth.json" | cut -d' ' -f1)" == "$auth_at_start" ]]; then
-    cp "$CH/auth.json" "$H/.codex/auth.json"
-  else
-    echo "Warning: ~/.codex/auth.json changed on the host during the run; kept the host copy." >&2
-  fi
-fi
-# The record is shared with the team; it must not carry the login token.
-rm -f "$CH/auth.json"
-echo "Codex home of this run: $CH" >&2
 exit "$status"
