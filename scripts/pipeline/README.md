@@ -67,6 +67,22 @@ per object in manifest order, then the mean). On Office48 the candidates were
 already aligned to the development views by Task 1, so repair changes the base
 room and leaves the `full` room as selected.
 
+### Office48 result
+
+Five annotated objects, SAM 3D seed 42, one run; held-out silhouette IoU with
+all objects in one room (`outputs/pipeline/rooms-001`, not in git):
+
+| Room | cabinet | chair | desk | operator chair | chandelier | Mean |
+| --- | --- | --- | --- | --- | --- | --- |
+| `base` | 0.196 | 0.756 | 0.519 | 0.502 | 0.143 | 0.423 |
+| `base_repair` | 0.262 | 0.758 | 0.505 | 0.511 | 0.157 | 0.439 |
+| `sam3d` | 0.300 | 0.877 | 0.545 | 0.659 | 0.206 | 0.517 |
+| `full` | 0.300 | 0.877 | 0.545 | 0.659 | 0.253 | 0.527 |
+
+Selection takes the SAM 3D candidate for four objects and the procedural one for
+the chandelier. Repair keeps a change on all five objects of the base room and
+on none of the `full` room.
+
 ### Per object, each in its own room
 
 ```bash
