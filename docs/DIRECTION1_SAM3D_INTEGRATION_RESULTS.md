@@ -1,6 +1,6 @@
 # Direction 1 results: SAM 3D Objects integration and five-object evaluation
 
-Updated December 2, 2026 (America/New_York).
+Updated December 2, 2026.
 
 This is the Direction 1 results document for the
 [initial exploration plan](../Agentic_Real2Sim_Initial_Exploration_Plan.md).
@@ -29,11 +29,11 @@ serial requests without reloading the model for every object.
 
 The asset-production fork is the main intervention:
 
-| Stage | A: procedural asset | B: SAM asset |
-| --- | --- | --- |
-| Asset production | Code-authored target, historical or newly authored as labeled below | RGB/mask reconstruction, seed 42 in the main table |
-| Scene integration | Whole-object normalization, import and bounded placement | Same paired placement rules |
-| Evaluation | Frozen scene, fixed source cameras, visible-object masks | Same views, reference masks, occluders and scoring within each pair |
+| Stage             | A: procedural asset                                                 | B: SAM asset                                                        |
+| ----------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Asset production  | Code-authored target, historical or newly authored as labeled below | RGB/mask reconstruction, seed 42 in the main table                  |
+| Scene integration | Whole-object normalization, import and bounded placement            | Same paired placement rules                                         |
+| Evaluation        | Frozen scene, fixed source cameras, visible-object masks            | Same views, reference masks, occluders and scoring within each pair |
 
 Common postprocessing gives the assets a controlled placement opportunity and
 allows their downstream visible-geometry effects to be compared. It does not
@@ -42,13 +42,13 @@ The [pipeline guide](STATIC_AB_PIPELINE.md) links the implementation stages.
 
 ## 2. Five main cases and evaluation conditions
 
-| Main case | Scene target ID | A asset origin | B main endpoint | Evaluation frames |
-| --- | --- | --- | --- | --- |
-| Floor cabinet | `furniture/cabinet` | Historical procedural geometry from the original furnished room | Existing seed 42 | 210, 255, 285 |
-| Guest chair | `furniture/chair-guest-1` | Historical procedural geometry from the original furnished room | Existing seed 42 | 30, 195, 240 |
-| Desk | `furniture/desk` | Fresh standalone procedural authoring, unblinded parent context | Existing seed 42 | 15, 240, 302 |
-| Operator chair | `furniture/chair-operator` | Fresh standalone procedural authoring, unblinded parent context | Existing seed 42 | 45, 240, 302 |
-| Chandelier | `lighting/chandelier` | Fresh standalone procedural authoring, unblinded parent context | Existing seed 42 | 30, 90, 146 |
+| Main case      | Scene target ID              | A asset origin                                                  | B main endpoint  | Evaluation frames |
+| -------------- | ---------------------------- | --------------------------------------------------------------- | ---------------- | ----------------- |
+| Floor cabinet  | `furniture/cabinet`        | Historical procedural geometry from the original furnished room | Existing seed 42 | 210, 255, 285     |
+| Guest chair    | `furniture/chair-guest-1`  | Historical procedural geometry from the original furnished room | Existing seed 42 | 30, 195, 240      |
+| Desk           | `furniture/desk`           | Fresh standalone procedural authoring, unblinded parent context | Existing seed 42 | 15, 240, 302      |
+| Operator chair | `furniture/chair-operator` | Fresh standalone procedural authoring, unblinded parent context | Existing seed 42 | 45, 240, 302      |
+| Chandelier     | `lighting/chandelier`      | Fresh standalone procedural authoring, unblinded parent context | Existing seed 42 | 30, 90, 146       |
 
 All five cases are from one physical scene. Each uses one generation frame, two
 alignment frames and three distinct evaluation frames. Alignment and evaluation
@@ -78,13 +78,13 @@ masks after the fixed valid/ignore policy. Higher values indicate closer agreeme
 with the source-visible region. Deltas below are absolute IoU differences, not
 relative percentages. For example, +0.192804 is about +19.28 percentage points.
 
-| Object | A provenance | A Mask IoU | B Mask IoU | B minus A | Interpretation |
-| --- | --- | ---: | ---: | ---: | --- |
-| Floor cabinet | Historical procedural | 0.257198 | 0.254622 | -0.002575 | No clear improvement; low absolute overlap |
-| Guest chair | Historical procedural | 0.685508 | 0.878312 | +0.192804 | Substantial local silhouette improvement |
-| Desk | Fresh procedural, unblinded | 0.497606 | 0.506274 | +0.008669 | Small region-IoU gain; mixed secondary/view results |
-| Operator chair | Fresh procedural, unblinded | 0.590724 | 0.646953 | +0.056229 | Improvement in all three evaluation views |
-| Chandelier | Fresh procedural, unblinded | 0.251397 | 0.206036 | -0.045360 | Regression; A has higher Mask IoU in all three views |
+| Object         | A provenance                | A Mask IoU | B Mask IoU | B minus A | Interpretation                                       |
+| -------------- | --------------------------- | ---------: | ---------: | --------: | ---------------------------------------------------- |
+| Floor cabinet  | Historical procedural       |   0.257198 |   0.254622 | -0.002575 | No clear improvement; low absolute overlap           |
+| Guest chair    | Historical procedural       |   0.685508 |   0.878312 | +0.192804 | Substantial local silhouette improvement             |
+| Desk           | Fresh procedural, unblinded |   0.497606 |   0.506274 | +0.008669 | Small region-IoU gain; mixed secondary/view results  |
+| Operator chair | Fresh procedural, unblinded |   0.590724 |   0.646953 | +0.056229 | Improvement in all three evaluation views            |
+| Chandelier     | Fresh procedural, unblinded |   0.251397 |   0.206036 | -0.045360 | Regression; A has higher Mask IoU in all three views |
 
 The two chair cases support a bounded observation: SAM can improve source-visible
 chair reconstruction in this pipeline. The cabinet, desk and chandelier show
@@ -104,10 +104,10 @@ Source derivation:
 A later fresh asset pair, using frame 225 for generation, frames 30/270 for
 alignment and the same fixed evaluation frames 45/240/302, reports:
 
-| Metric | New A | New B seed 42 | B minus A |
-| --- | ---: | ---: | ---: |
-| Mask IoU | 0.580797 | 0.646048 | +0.065250 |
-| Boundary IoU | 0.184254 | 0.248763 | +0.064509 |
+| Metric       |    New A | New B seed 42 | B minus A |
+| ------------ | -------: | ------------: | --------: |
+| Mask IoU     | 0.580797 |      0.646048 | +0.065250 |
+| Boundary IoU | 0.184254 |      0.248763 | +0.064509 |
 
 B improves both metrics in all three views. Both scenes retain 359 checked
 non-target objects, native topology and the full camera track. Static checks
@@ -127,13 +127,13 @@ penalizes predicted target area outside the reference; recall measures coverage
 of the reference target. All values below are three-view means under the same
 seed-42 reporting convention.
 
-| Object | A Boundary IoU | B Boundary IoU | A precision | B precision | A recall | B recall |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Floor cabinet | 0.168809 | 0.169677 | 0.403831 | 0.403820 | 0.433133 | 0.423272 |
-| Guest chair | 0.158551 | 0.410331 | 0.939841 | 0.909757 | 0.716119 | 0.961941 |
-| Desk | 0.177321 | 0.151139 | 0.572646 | 0.590361 | 0.760886 | 0.778603 |
-| Operator chair | 0.215155 | 0.249086 | 0.811346 | 0.792608 | 0.671482 | 0.760105 |
-| Chandelier | 0.251397 | 0.205086 | 0.350431 | 0.247493 | 0.468150 | 0.549653 |
+| Object         | A Boundary IoU | B Boundary IoU | A precision | B precision | A recall | B recall |
+| -------------- | -------------: | -------------: | ----------: | ----------: | -------: | -------: |
+| Floor cabinet  |       0.168809 |       0.169677 |    0.403831 |    0.403820 | 0.433133 | 0.423272 |
+| Guest chair    |       0.158551 |       0.410331 |    0.939841 |    0.909757 | 0.716119 | 0.961941 |
+| Desk           |       0.177321 |       0.151139 |    0.572646 |    0.590361 | 0.760886 | 0.778603 |
+| Operator chair |       0.215155 |       0.249086 |    0.811346 |    0.792608 | 0.671482 | 0.760105 |
+| Chandelier     |       0.251397 |       0.205086 |    0.350431 |    0.247493 | 0.468150 | 0.549653 |
 
 Both chairs improve boundary agreement and recall while losing some precision:
 more of the reference silhouette is recovered, with some extra predicted area.
@@ -163,10 +163,10 @@ Keep actual source/render/mask comparisons alongside numeric scores.
 
 ### Original three-seed results remain supplementary evidence
 
-| Object | Fixed A Mask IoU | B three-seed mean | Sample seed SD | Mean B minus A |
-| --- | ---: | ---: | ---: | ---: |
-| Floor cabinet | 0.257198 | 0.258628 | 0.004557 | +0.001431 |
-| Guest chair | 0.685508 | 0.866870 | 0.010135 | +0.181362 |
+| Object        | Fixed A Mask IoU | B three-seed mean | Sample seed SD | Mean B minus A |
+| ------------- | ---------------: | ----------------: | -------------: | -------------: |
+| Floor cabinet |         0.257198 |          0.258628 |       0.004557 |      +0.001431 |
+| Guest chair   |         0.685508 |          0.866870 |       0.010135 |      +0.181362 |
 
 Seeds are 42, 43 and 44. The original +0.1814 guest-chair result and the main
 table's +0.1928 are both correct for their respective aggregation. The cabinet's
@@ -184,11 +184,11 @@ the downstream effect of the generated assets under matched placement.
 
 The completed three-object B batch supplies the following runtime evidence:
 
-| Object | Inference seconds | Request wall seconds including cleanup | Runtime state |
-| --- | ---: | ---: | --- |
-| Desk | 42.60 | 435.89 | First request; includes runtime/model startup |
-| Operator chair | 16.25 | 26.47 | Same resident model |
-| Chandelier | 11.27 | 13.34 | Same resident model |
+| Object         | Inference seconds | Request wall seconds including cleanup | Runtime state                                 |
+| -------------- | ----------------: | -------------------------------------: | --------------------------------------------- |
+| Desk           |             42.60 |                                 435.89 | First request; includes runtime/model startup |
+| Operator chair |             16.25 |                                  26.47 | Same resident model                           |
+| Chandelier     |             11.27 |                                  13.34 | Same resident model                           |
 
 Runtime import plus model initialization took **380.40 seconds**, once in this
 batch. Total batch wall time was **476.25 seconds** (about 7.94 minutes), from
@@ -213,13 +213,13 @@ and [reuse protocol](../experiments/sam3d-model-reuse/README.md).
 The new quality-qualified supplement joins actual asset-phase receipts through
 native inspection/review, excluding room placement and evaluation:
 
-| Recorded endpoint | A procedural | B SAM |
-| --- | ---: | ---: |
-| Asset-production component seconds | 281.499 | 486.690 |
-| Completed CLI task tokens, including cached input | 451,954 | 71,506 |
-| Uncached input + output, unweighted diagnostic | 84,850 | 47,954 |
-| Successful placement component seconds, separate | 175.240 | 365.080 |
-| Successful evaluation component seconds, separate | 57.759 | 99.852 |
+| Recorded endpoint                                 | A procedural |   B SAM |
+| ------------------------------------------------- | -----------: | ------: |
+| Asset-production component seconds                |      281.499 | 486.690 |
+| Completed CLI task tokens, including cached input |      451,954 |  71,506 |
+| Uncached input + output, unweighted diagnostic    |       84,850 |  47,954 |
+| Successful placement component seconds, separate  |      175.240 | 365.080 |
+| Successful evaluation component seconds, separate |       57.759 |  99.852 |
 
 B uses **84.18% fewer recorded task tokens**, while its cold asset-production
 component time is **72.89% longer**. All known asset failure/recovery clocks and
@@ -241,13 +241,13 @@ downstream failures and untimed stages are disclosed in the
 
 ### Remaining cost evidence boundaries
 
-| Endpoint | Available evidence | Supported reporting |
-| --- | --- | --- |
-| SAM runtime breakdown | Existing stage/batch receipts | Report measured import/init/inference/export/handling costs with boundaries |
-| Reuse benefit | Existing fresh-worker/resident-worker comparison | Report the observed workload-specific reduction in repeated startup costs |
-| Procedural A versus SAM asset-production time | Historical case costs remain incomplete; known-chair supplement records 281.499/486.690 s | Cold component comparison is slower for B; complete clocks remain unmeasured |
-| A versus B token cost | Known-chair completed task sums are 451,954/71,506; historical and supervisory usage remain incomplete | 84.18% reduction in recorded task scope; no complete or monetary saving claim |
-| Whole reconstruction workflow cost | No complete matched agent/post-stage accounting | No end-to-end cost-saving claim |
+| Endpoint                                      | Available evidence                                                                                     | Supported reporting                                                           |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| SAM runtime breakdown                         | Existing stage/batch receipts                                                                          | Report measured import/init/inference/export/handling costs with boundaries   |
+| Reuse benefit                                 | Existing fresh-worker/resident-worker comparison                                                       | Report the observed workload-specific reduction in repeated startup costs     |
+| Procedural A versus SAM asset-production time | Historical case costs remain incomplete; known-chair supplement records 281.499/486.690 s              | Cold component comparison is slower for B; complete clocks remain unmeasured  |
+| A versus B token cost                         | Known-chair completed task sums are 451,954/71,506; historical and supervisory usage remain incomplete | 84.18% reduction in recorded task scope; no complete or monetary saving claim |
+| Whole reconstruction workflow cost            | No complete matched agent/post-stage accounting                                                        | No end-to-end cost-saving claim                                               |
 
 Executing an already-written A builder is not the cost of authoring that asset.
 SAM neural inference itself makes no LLM call, but orchestration/review may;
@@ -297,14 +297,14 @@ Report-ready statement:
 
 ## 6. Evidence index and current scope
 
-| Evidence | Location |
-| --- | --- |
-| Integration/workflow code and interfaces | [Pipeline guide](STATIC_AB_PIPELINE.md), [wrapper/workflow](../scripts/sam3d_objects/README.md), [native importer](../scripts/sam3d_objects/import_blender.py) |
-| Original cabinet/guest-chair result archive | [Fixed-A comparison](../experiments/office48-sam3d-ab/results/a-run-001/README.md), [B archive](../experiments/office48-sam3d-ab/results/agent-run-001/README.md) |
-| Desk/operator-chair/chandelier result archive | [Three-object report](../experiments/sam3d-structure-complexity/results/evaluation-001/README.md), [operation log](../experiments/sam3d-structure-complexity/results/evaluation-001/OPERATION_LOG.md) |
-| Known-chair metered quality/cost supplement | [Synthesis](OPERATOR_CHAIR_QUALITY_COST_RESULTS.md), [quality archive](../experiments/sam3d-structure-complexity/results/operator-chair-cost-evaluation-002/README.md), [cost archive](../experiments/sam3d-structure-complexity/results/operator-chair-cost-summary-001/README.md) |
-| Exact baseline/protocol differences | [Compatibility audit](STATIC_AB_PROTOCOL_AUDIT.md) |
-| Performance history and failure evidence | [Progress report](SAM3D_OBJECTS_PROGRESS.md) |
+| Evidence                                      | Location                                                                                                                                                                                                                                                                         |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Integration/workflow code and interfaces      | [Pipeline guide](STATIC_AB_PIPELINE.md), [wrapper/workflow](../scripts/sam3d_objects/README.md), [native importer](../scripts/sam3d_objects/import_blender.py)                                                                                                                      |
+| Original cabinet/guest-chair result archive   | [Fixed-A comparison](../experiments/office48-sam3d-ab/results/a-run-001/README.md), [B archive](../experiments/office48-sam3d-ab/results/agent-run-001/README.md)                                                                                                                  |
+| Desk/operator-chair/chandelier result archive | [Three-object report](../experiments/sam3d-structure-complexity/results/evaluation-001/README.md), [operation log](../experiments/sam3d-structure-complexity/results/evaluation-001/OPERATION_LOG.md)                                                                              |
+| Known-chair metered quality/cost supplement   | [Synthesis](OPERATOR_CHAIR_QUALITY_COST_RESULTS.md), [quality archive](../experiments/sam3d-structure-complexity/results/operator-chair-cost-evaluation-002/README.md), [cost archive](../experiments/sam3d-structure-complexity/results/operator-chair-cost-summary-001/README.md) |
+| Exact baseline/protocol differences           | [Compatibility audit](STATIC_AB_PROTOCOL_AUDIT.md)                                                                                                                                                                                                                                |
+| Performance history and failure evidence      | [Progress report](SAM3D_OBJECTS_PROGRESS.md)                                                                                                                                                                                                                                      |
 
 The immediate deliverable uses the existing five cases, seed-42 primary tables,
 secondary metrics, visual evidence, measured runtime records and the completed
